@@ -1176,19 +1176,28 @@
             }
           })
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      } else if (window.location.protocol === 'http:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-        const res = await fetch(`http://127.0.0.1:8080/api/sync`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error("Could not reach local sync server on port 8080.");
+        if (!res.ok) throw new Error(`GitHub Cloud error: HTTP ${res.status}`);
       } else {
-        throw new Error("To push to GitHub Cloud from web, enter your GitHub Token below (or tap '🔑 Sync Key' for 1-tap transfer).");
+        // Try local Mac sync server (server.py on port 8080 -> auto-pushes to GitHub Gist via gh CLI)
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3000);
+        try {
+          const res = await fetch(`http://127.0.0.1:8080/api/sync`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: controller.signal
+          });
+          clearTimeout(timeoutId);
+          if (!res.ok) throw new Error("Local Mac sync server returned an error.");
+        } catch (localErr) {
+          clearTimeout(timeoutId);
+          throw new Error("Enter your GitHub Push Token below (or start server.py on Mac / use Sync Key).");
+        }
       }
 
       const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      localStorage.setItem('sai_last_cloud_sync', nowTime);
       if (elements.cloudLastSynced) {
         elements.cloudLastSynced.textContent = `Last pushed: Today at ${nowTime}`;
       }
@@ -1196,7 +1205,7 @@
       showToast("Progress saved to Cloud! ✓", "🌟");
     } catch (err) {
       console.error(err);
-      updateCloudStatus("Save Failed", "error");
+      updateCloudStatus(err.message.includes("Token") ? "Push Token or Mac Sync Needed" : "Save Failed", "error");
       showToast(err.message, "⚠️");
     }
   }
