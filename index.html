@@ -180,6 +180,7 @@
           <div class="card-eyebrow">
             <span class="pulsing-dot"></span>
             <span>TODAY'S DAILY READING</span>
+            <span id="thursday-sacred-pill" class="thursday-pill hidden">🪔 Thursday • Baba's Day</span>
           </div>
           
           <div class="chapter-card-body">
@@ -225,7 +226,10 @@
       <div class="parayan-progress-card spotlight-card">
         <div class="progress-card-header">
           <div>
-            <h3 class="progress-title">Nitya Parayan Progress</h3>
+            <div class="progress-title-row">
+              <h3 class="progress-title">Nitya Parayan Progress</h3>
+              <span id="completed-cycles-badge" class="cycles-badge hidden">0 Parayans Completed</span>
+            </div>
             <p class="progress-sub" id="progress-text">1 of 48 chapters completed (2%)</p>
           </div>
           <button id="btn-reset-parayan" class="btn-text-subtle">Reset Cycle</button>
@@ -251,6 +255,9 @@
         </div>
 
         <div class="reader-tools-right">
+          <button id="btn-reader-listen" class="reader-nav-btn" title="Listen to this chapter (Offline Voice)" aria-label="Listen to chapter">
+            🔊 Listen
+          </button>
           <button id="btn-toggle-find" class="reader-nav-btn" title="Find in text (Cmd+F)">
             🔍 Find
           </button>
@@ -522,6 +529,39 @@
     </section>
 
   </main>
+
+  <!-- Parayan Cycle Completion & Reset Modal -->
+  <div id="parayan-cycle-modal" class="modal-overlay hidden">
+    <div class="modal-card parayan-cycle-modal-card">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <span class="modal-icon" id="cycle-modal-icon">🎉</span>
+          <div>
+            <h3 id="cycle-modal-title">Parayan Cycle Complete!</h3>
+            <p class="modal-subtitle" id="cycle-modal-subtitle">Om Sai Ram — May Baba's grace be upon you</p>
+          </div>
+        </div>
+        <button id="btn-close-cycle-modal" class="btn-close-modal">✕</button>
+      </div>
+      <div class="cycle-modal-body">
+        <p id="cycle-modal-message" class="cycle-modal-message">
+          You have completed all 48 reading sections (51 chapters) of Sri Sai Satcharitra! Would you like to start a fresh Parayan cycle from Chapter 1?
+        </p>
+        <div id="cycle-modal-stats" class="cycle-modal-stats">
+          <span class="cycle-stat-pill" id="cycle-stat-count">Parayans Completed: 1</span>
+          <span class="cycle-stat-pill" id="cycle-stat-streak">Streak: 1 Day</span>
+        </div>
+        <div class="cycle-modal-actions">
+          <button id="btn-confirm-cycle-reset" class="btn-primary-cycle">
+            🪔 Start New Parayan Cycle (Ch 1)
+          </button>
+          <button id="btn-cancel-cycle-modal" class="btn-secondary-cycle">
+            Keep Current Progress
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Keyboard Shortcuts Modal -->
   <div id="shortcuts-modal" class="modal-overlay hidden">

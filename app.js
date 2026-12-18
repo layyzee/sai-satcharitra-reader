@@ -14,6 +14,9 @@
     currentDailyChapter: 1, // 1 to 48
     activeReadingChapter: 1,
     completedChapters: [],  // list of completed chapter IDs
+    completedCycles: 0,     // total completed Parayan cycles
+    cycleNumber: 1,         // monotonic cycle counter for safe cross-device sync
+    cycleResetAt: null,     // ISO timestamp of last cycle reset
     streak: 1,
     lastReadDate: null,
     theme: 'sepia',
@@ -244,9 +247,22 @@
     dailyChapMeaning: document.getElementById('daily-chap-meaning'),
     btnReadToday: document.getElementById('btn-read-today'),
     btnMarkTodayComplete: document.getElementById('btn-mark-today-complete'),
+    thursdaySacredPill: document.getElementById('thursday-sacred-pill'),
     progressText: document.getElementById('progress-text'),
     overallProgressFill: document.getElementById('overall-progress-fill'),
+    completedCyclesBadge: document.getElementById('completed-cycles-badge'),
     btnResetParayan: document.getElementById('btn-reset-parayan'),
+    parayanCycleModal: document.getElementById('parayan-cycle-modal'),
+    cycleModalIcon: document.getElementById('cycle-modal-icon'),
+    cycleModalTitle: document.getElementById('cycle-modal-title'),
+    cycleModalSubtitle: document.getElementById('cycle-modal-subtitle'),
+    cycleModalMessage: document.getElementById('cycle-modal-message'),
+    cycleModalStats: document.getElementById('cycle-modal-stats'),
+    cycleStatCount: document.getElementById('cycle-stat-count'),
+    cycleStatStreak: document.getElementById('cycle-stat-streak'),
+    btnCloseCycleModal: document.getElementById('btn-close-cycle-modal'),
+    btnConfirmCycleReset: document.getElementById('btn-confirm-cycle-reset'),
+    btnCancelCycleModal: document.getElementById('btn-cancel-cycle-modal'),
     btnBrandHome: document.getElementById('btn-brand-home'),
     btnOpenLifeGuide: document.getElementById('btn-open-life-guide'),
     btnOpenJournal: document.getElementById('btn-open-journal'),
@@ -260,6 +276,7 @@
     btnChapterKeepsake: document.getElementById('btn-chapter-keepsake'),
     readerChapterDropdown: document.getElementById('reader-chapter-dropdown'),
     btnToggleFind: document.getElementById('btn-toggle-find'),
+    btnReaderListen: document.getElementById('btn-reader-listen'),
     readerFindBar: document.getElementById('reader-find-bar'),
     readerFindInput: document.getElementById('reader-find-input'),
     readerFindCount: document.getElementById('reader-find-count'),
@@ -721,7 +738,11 @@
       const chapters = window.SAI_CHAPTERS || [];
       const chapObj = chapters.find(c => c.id === lastChap) || chapters[0];
       if (chapObj && elements.resumeChapterName) {
-        elements.resumeChapterName.textContent = `Chapter ${chapObj.id}: ${chapObj.title}`;
+        const cleanTitle = decodeHtml(chapObj.title.replace(/^Sai Satcharitra /i, ''));
+        const hasChapPrefix = /^Chapter\s+\d+/i.test(cleanTitle);
+        elements.resumeChapterName.textContent = hasChapPrefix
+          ? cleanTitle
+          : `Chapter ${chapObj.id}: ${cleanTitle}`;
         elements.resumeReadingContainer.style.display = 'flex';
       }
     }
@@ -865,6 +886,9 @@
       currentDailyChapter: state.currentDailyChapter,
       activeReadingChapter: state.activeReadingChapter,
       completedChapters: state.completedChapters || [],
+      completedCycles: state.completedCycles || 0,
+      cycleNumber: state.cycleNumber || 1,
+      cycleResetAt: state.cycleResetAt || null,
       streak: state.streak || 1,
       lastReadDate: state.lastReadDate,
       lastReadChapter: state.lastReadChapter || state.activeReadingChapter,
@@ -880,20 +904,53 @@
   function mergeSyncStates(local, remote) {
     if (!remote || remote.empty) return local;
 
-    // Union of completed chapters
-    const completedSet = new Set([
-      ...(local.completedChapters || []),
-      ...(remote.completedChapters || [])
-    ]);
+    const localCycle = local.cycleNumber || 1;
+    const remoteCycle = remote.cycleNumber || 1;
+
+    // Respect newer Parayan cycle resets so syncing never resurrects chapters from a finished cycle
+    let mergedCompletedChapters;
+    let mergedBookmarks;
+    let mergedActiveChapter;
+    let mergedLastChapter;
+    let winningCycleNumber;
+    let winningCycleResetAt;
+
+    if (localCycle > remoteCycle) {
+      mergedCompletedChapters = [...(local.completedChapters || [])].sort((a, b) => a - b);
+      mergedBookmarks = { ...(local.bookmarks || {}) };
+      mergedActiveChapter = local.activeReadingChapter || 1;
+      mergedLastChapter = local.lastReadChapter || mergedActiveChapter;
+      winningCycleNumber = localCycle;
+      winningCycleResetAt = local.cycleResetAt || null;
+    } else if (remoteCycle > localCycle) {
+      mergedCompletedChapters = [...(remote.completedChapters || [])].sort((a, b) => a - b);
+      mergedBookmarks = { ...(remote.bookmarks || {}) };
+      mergedActiveChapter = remote.activeReadingChapter || 1;
+      mergedLastChapter = remote.lastReadChapter || mergedActiveChapter;
+      winningCycleNumber = remoteCycle;
+      winningCycleResetAt = remote.cycleResetAt || null;
+    } else {
+      // Same cycle: union completed chapters and merge bookmarks
+      const completedSet = new Set([
+        ...(local.completedChapters || []),
+        ...(remote.completedChapters || [])
+      ]);
+      mergedCompletedChapters = Array.from(completedSet).sort((a, b) => a - b);
+      mergedBookmarks = { ...(local.bookmarks || {}), ...(remote.bookmarks || {}) };
+      const localTime = local.updatedAt ? new Date(local.updatedAt).getTime() : 0;
+      const remoteTime = remote.updatedAt ? new Date(remote.updatedAt).getTime() : 0;
+      const preferRemotePos = remoteTime > localTime;
+      mergedActiveChapter = preferRemotePos ? (remote.activeReadingChapter || local.activeReadingChapter) : local.activeReadingChapter;
+      mergedLastChapter = preferRemotePos ? (remote.lastReadChapter || local.lastReadChapter) : (local.lastReadChapter || remote.lastReadChapter);
+      winningCycleNumber = localCycle;
+      winningCycleResetAt = local.cycleResetAt || remote.cycleResetAt || null;
+    }
 
     // Union of favorites
     const favSet = new Set([
       ...(local.favorites || []),
       ...(remote.favorites || [])
     ]);
-
-    // Merge bookmarks
-    const mergedBookmarks = { ...(local.bookmarks || {}), ...(remote.bookmarks || {}) };
 
     // Merge reflections
     const mergedReflections = { ...(local.reflections || {}) };
@@ -905,21 +962,24 @@
       });
     }
 
-    // Determine latest reading position based on timestamps or chapter progress
+    // Determine latest reading preferences based on timestamps
     const localTime = local.updatedAt ? new Date(local.updatedAt).getTime() : 0;
     const remoteTime = remote.updatedAt ? new Date(remote.updatedAt).getTime() : 0;
     const preferRemote = remoteTime > localTime;
 
     return {
       ...local,
-      completedChapters: Array.from(completedSet).sort((a,b) => a - b),
+      completedChapters: mergedCompletedChapters,
+      completedCycles: Math.max(local.completedCycles || 0, remote.completedCycles || 0),
+      cycleNumber: winningCycleNumber,
+      cycleResetAt: winningCycleResetAt,
       favorites: Array.from(favSet),
       bookmarks: mergedBookmarks,
       reflections: mergedReflections,
       saptahStartDate: preferRemote ? (remote.saptahStartDate || local.saptahStartDate) : (local.saptahStartDate || remote.saptahStartDate),
       streak: Math.max(local.streak || 1, remote.streak || 1),
-      activeReadingChapter: preferRemote ? (remote.activeReadingChapter || local.activeReadingChapter) : local.activeReadingChapter,
-      lastReadChapter: preferRemote ? (remote.lastReadChapter || local.lastReadChapter) : (local.lastReadChapter || remote.lastReadChapter),
+      activeReadingChapter: mergedActiveChapter,
+      lastReadChapter: mergedLastChapter,
       lastReadDate: preferRemote ? (remote.lastReadDate || local.lastReadDate) : local.lastReadDate,
       theme: preferRemote ? (remote.theme || local.theme) : local.theme,
       fontSize: preferRemote ? (remote.fontSize || local.fontSize) : local.fontSize,
@@ -1270,6 +1330,9 @@
     if (elements.currentDateBadge) {
       elements.currentDateBadge.textContent = today.toLocaleDateString('en-US', options);
     }
+    if (elements.thursdaySacredPill) {
+      elements.thursdaySacredPill.classList.toggle('hidden', today.getDay() !== 4);
+    }
   }
 
   // ==========================================================================
@@ -1324,6 +1387,10 @@
       elements.readerFloatingPill.style.display = (viewName === 'reader') ? 'inline-flex' : 'none';
     }
 
+    if (viewName !== 'reader') {
+      stopChapterSpeech();
+    }
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     if (viewName !== 'reader') {
@@ -1373,6 +1440,13 @@
   // Streak & Daily Calculation
   // ==========================================================================
 
+  function getLocalDateStr(date = new Date()) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const d = String(date.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
   function computeDailyChapter() {
     const now = new Date();
     const start = new Date(now.getFullYear(), 0, 0);
@@ -1385,17 +1459,15 @@
   }
 
   function checkAndUpdateStreak() {
-    const todayStr = new Date().toISOString().slice(0, 10);
+    const todayStr = getLocalDateStr();
     if (!state.lastReadDate) {
       state.streak = 1;
     } else {
-      const last = new Date(state.lastReadDate);
-      const today = new Date(todayStr);
-      const diffDays = Math.floor((today - last) / (1000 * 60 * 60 * 24));
+      const last = new Date(state.lastReadDate + 'T00:00:00');
+      const today = new Date(todayStr + 'T00:00:00');
+      const diffDays = Math.round((today - last) / (1000 * 60 * 60 * 24));
       
-      if (diffDays === 1) {
-        // Consecutive day
-      } else if (diffDays > 1) {
+      if (diffDays > 1) {
         state.streak = 1; // reset streak if missed
       }
     }
@@ -1408,6 +1480,7 @@
     const completedCount = state.completedChapters.length;
     const remainingCount = Math.max(0, totalCount - completedCount);
     const percent = Math.round((completedCount / totalCount) * 100);
+    const isAllDone = completedCount >= totalCount;
 
     // Stats
     elements.statCompletedCount.textContent = completedCount;
@@ -1416,7 +1489,29 @@
 
     // Progress Bar
     elements.overallProgressFill.style.width = `${percent}%`;
-    elements.progressText.textContent = `${completedCount} of ${totalCount} Chapters Completed (${percent}%)`;
+    elements.progressText.textContent = isAllDone
+      ? `🎉 All ${totalCount} of ${totalCount} Chapters Completed (100%) — Parayan Complete!`
+      : `${completedCount} of ${totalCount} Chapters Completed (${percent}%)`;
+
+    if (elements.completedCyclesBadge) {
+      const cycles = state.completedCycles || 0;
+      if (cycles > 0) {
+        elements.completedCyclesBadge.textContent = `🪔 ${cycles} ${cycles === 1 ? 'Parayan' : 'Parayans'} Completed`;
+        elements.completedCyclesBadge.classList.remove('hidden');
+      } else {
+        elements.completedCyclesBadge.classList.add('hidden');
+      }
+    }
+
+    if (elements.btnResetParayan) {
+      if (isAllDone) {
+        elements.btnResetParayan.textContent = '🎉 Start New Cycle';
+        elements.btnResetParayan.className = 'btn-start-new-cycle';
+      } else {
+        elements.btnResetParayan.textContent = 'Reset Cycle';
+        elements.btnResetParayan.className = 'btn-text-subtle';
+      }
+    }
 
     // Today Chapter Focus Card
     const dailyChap = chapters.find(c => c.id === state.currentDailyChapter) || chapters[0];
@@ -1469,13 +1564,94 @@
     }
   }
 
+  function openCycleModal(mode = 'celebrate') {
+    if (!elements.parayanCycleModal) return;
+    const totalCount = (window.SAI_CHAPTERS || []).length || 48;
+    const completedCount = state.completedChapters.length;
+    const isAllDone = completedCount >= totalCount;
+    const nextCycleDisplay = (state.completedCycles || 0) + (isAllDone ? 1 : 0);
+
+    if (mode === 'celebrate' || isAllDone) {
+      if (elements.cycleModalIcon) elements.cycleModalIcon.textContent = '🎉';
+      if (elements.cycleModalTitle) elements.cycleModalTitle.textContent = 'Parayan Cycle Complete!';
+      if (elements.cycleModalSubtitle) elements.cycleModalSubtitle.textContent = 'Om Sai Ram — May Baba\'s divine grace be upon you';
+      if (elements.cycleModalMessage) {
+        elements.cycleModalMessage.textContent = `Congratulations! You have completed all ${totalCount} reading sections (51 chapters) of Sri Sai Satcharitra. Ready to reset your progress and begin a fresh Parayan cycle from Chapter 1?`;
+      }
+      if (elements.btnConfirmCycleReset) elements.btnConfirmCycleReset.textContent = '🪔 Start New Parayan Cycle (Ch 1)';
+      if (elements.btnCancelCycleModal) elements.btnCancelCycleModal.textContent = 'Keep 100% View for Now';
+      if (elements.cycleStatCount) {
+        elements.cycleStatCount.textContent = `Parayans Completed: ${Math.max(1, nextCycleDisplay)}`;
+        elements.cycleStatCount.style.display = 'inline-flex';
+      }
+    } else {
+      if (elements.cycleModalIcon) elements.cycleModalIcon.textContent = '🪔';
+      if (elements.cycleModalTitle) elements.cycleModalTitle.textContent = 'Reset Parayan Cycle?';
+      if (elements.cycleModalSubtitle) elements.cycleModalSubtitle.textContent = 'Start a fresh reading cycle from Chapter 1';
+      if (elements.cycleModalMessage) {
+        elements.cycleModalMessage.textContent = `You have currently completed ${completedCount} of ${totalCount} chapters in this cycle. Resetting will clear chapter checkmarks and bookmarks (your Spiritual Journal reflections and Favorites are kept safe).`;
+      }
+      if (elements.btnConfirmCycleReset) elements.btnConfirmCycleReset.textContent = '🔄 Reset & Start Fresh from Ch 1';
+      if (elements.btnCancelCycleModal) elements.btnCancelCycleModal.textContent = 'Cancel';
+      if (elements.cycleStatCount) {
+        elements.cycleStatCount.textContent = `Past Parayans: ${state.completedCycles || 0}`;
+        elements.cycleStatCount.style.display = (state.completedCycles || 0) > 0 ? 'inline-flex' : 'none';
+      }
+    }
+
+    if (elements.cycleStatStreak) {
+      elements.cycleStatStreak.textContent = `Streak: ${state.streak || 1} ${(state.streak || 1) === 1 ? 'Day' : 'Days'} 🔥`;
+    }
+
+    elements.parayanCycleModal.classList.remove('hidden');
+  }
+
+  function closeCycleModal() {
+    if (elements.parayanCycleModal) {
+      elements.parayanCycleModal.classList.add('hidden');
+    }
+  }
+
+  function resetParayanCycle() {
+    const totalCount = (window.SAI_CHAPTERS || []).length || 48;
+    const wasAllDone = state.completedChapters.length >= totalCount;
+    if (wasAllDone) {
+      state.completedCycles = (state.completedCycles || 0) + 1;
+    }
+    state.cycleNumber = (state.cycleNumber || 1) + 1;
+    state.cycleResetAt = new Date().toISOString();
+    state.completedChapters = [];
+    state.bookmarks = {};
+    state.activeReadingChapter = 1;
+    state.lastReadChapter = 1;
+    saveState();
+
+    updateDashboardUI();
+    updateBookmarkUI();
+    updateRibbonState(1);
+    updateReaderCompletionButton(1);
+    populateReaderDropdown();
+    renderChaptersDirectory();
+    renderSaptahSchedule();
+
+    closeCycleModal();
+    showToast(`Parayan Cycle #${state.cycleNumber} started! Ready from Chapter 1 🙏`, '🪔');
+  }
+
   function markChapterComplete(chapterId) {
+    const totalCount = (window.SAI_CHAPTERS || []).length || 48;
     if (!state.completedChapters.includes(chapterId)) {
       state.completedChapters.push(chapterId);
       
-      const todayStr = new Date().toISOString().slice(0, 10);
-      if (state.lastReadDate !== todayStr) {
-        state.streak = (state.streak || 0) + 1;
+      const todayStr = getLocalDateStr();
+      if (!state.lastReadDate) {
+        state.streak = 1;
+        state.lastReadDate = todayStr;
+      } else if (state.lastReadDate !== todayStr) {
+        const last = new Date(state.lastReadDate + 'T00:00:00');
+        const today = new Date(todayStr + 'T00:00:00');
+        const diffDays = Math.round((today - last) / (1000 * 60 * 60 * 24));
+        state.streak = diffDays === 1 ? (state.streak || 0) + 1 : 1;
         state.lastReadDate = todayStr;
       }
 
@@ -1483,8 +1659,13 @@
       playTempleBell();
       showToast(`Chapter ${chapterId} Completed! May Sai Baba bless you 🙏`, '🌸');
       updateDashboardUI();
+      populateReaderDropdown();
       renderChaptersDirectory();
       renderSaptahSchedule();
+
+      if (state.completedChapters.length >= totalCount) {
+        openCycleModal('celebrate');
+      }
     }
   }
 
@@ -1504,10 +1685,58 @@
   }
 
   // ==========================================================================
+  // Offline Audio Reader (Web Speech API)
+  // ==========================================================================
+
+  let isSpeakingChapter = false;
+
+  function stopChapterSpeech() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    isSpeakingChapter = false;
+    if (elements.btnReaderListen) {
+      elements.btnReaderListen.classList.remove('speaking');
+      elements.btnReaderListen.textContent = '🔊 Listen';
+    }
+  }
+
+  function toggleChapterSpeech() {
+    if (!('speechSynthesis' in window)) {
+      showToast('Audio reading is not supported in this browser', '⚠️');
+      return;
+    }
+    if (isSpeakingChapter) {
+      stopChapterSpeech();
+      showToast('Audio reading paused', '🔇');
+      return;
+    }
+    const titleText = elements.readerTitle ? elements.readerTitle.textContent.trim() : '';
+    const bodyText = elements.readerBody ? elements.readerBody.innerText.trim() : '';
+    const fullText = `${titleText}. ${bodyText}`;
+    if (!fullText) return;
+
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(fullText);
+    utterance.rate = 0.95;
+    utterance.onend = () => stopChapterSpeech();
+    utterance.onerror = () => stopChapterSpeech();
+
+    isSpeakingChapter = true;
+    if (elements.btnReaderListen) {
+      elements.btnReaderListen.classList.add('speaking');
+      elements.btnReaderListen.textContent = '⏹ Stop';
+    }
+    window.speechSynthesis.speak(utterance);
+    showToast('Listening to chapter (Offline Voice)', '🔊');
+  }
+
+  // ==========================================================================
   // Reader View Logic
   // ==========================================================================
 
   function openChapter(chapterId) {
+    stopChapterSpeech();
     const chapters = window.SAI_CHAPTERS || [];
     const chapter = chapters.find(c => c.id === chapterId);
     if (!chapter) return;
@@ -2457,13 +2686,18 @@
     }
     if (elements.btnPillComplete) {
       elements.btnPillComplete.addEventListener('click', () => {
-        markChapterComplete(state.activeReadingChapter);
         const chapters = window.SAI_CHAPTERS || [];
+        const totalCount = chapters.length || 48;
+        const willBeAllDone = !state.completedChapters.includes(state.activeReadingChapter) &&
+          (state.completedChapters.length + 1 >= totalCount);
+        markChapterComplete(state.activeReadingChapter);
         if (state.activeReadingChapter < chapters.length) {
           openChapter(state.activeReadingChapter + 1);
         } else {
-          alert("🎉 Congratulations! You have completed all 48 chapters of Sri Sai Satcharitra! May Sai Baba's grace be upon you. Om Sai Ram!");
           switchView('daily');
+          if (!willBeAllDone && state.completedChapters.length >= totalCount) {
+            openCycleModal('celebrate');
+          }
         }
       });
     }
@@ -2605,16 +2839,28 @@
     });
 
     elements.btnResetParayan.addEventListener('click', () => {
-      if (confirm("Reset reading progress and start a fresh Parayan cycle?")) {
-        state.completedChapters = [];
-        state.bookmarks = {};
-        saveState();
-        updateDashboardUI();
-        renderChaptersDirectory();
-        renderSaptahSchedule();
-        showToast("Parayan reset for a fresh blessed cycle 🙏", "🪔");
-      }
+      const totalCount = (window.SAI_CHAPTERS || []).length || 48;
+      const mode = state.completedChapters.length >= totalCount ? 'celebrate' : 'reset';
+      openCycleModal(mode);
     });
+
+    if (elements.btnCloseCycleModal) {
+      elements.btnCloseCycleModal.addEventListener('click', closeCycleModal);
+    }
+    if (elements.btnCancelCycleModal) {
+      elements.btnCancelCycleModal.addEventListener('click', closeCycleModal);
+    }
+    if (elements.parayanCycleModal) {
+      elements.parayanCycleModal.addEventListener('click', (e) => {
+        if (e.target === elements.parayanCycleModal) closeCycleModal();
+      });
+    }
+    if (elements.btnConfirmCycleReset) {
+      elements.btnConfirmCycleReset.addEventListener('click', () => {
+        resetParayanCycle();
+        switchView('daily');
+      });
+    }
 
     // Reader Actions
     elements.btnBackToDaily.addEventListener('click', () => switchView('daily'));
@@ -2627,6 +2873,10 @@
       toggleChapterComplete(state.activeReadingChapter);
     });
 
+    if (elements.btnReaderListen) {
+      elements.btnReaderListen.addEventListener('click', toggleChapterSpeech);
+    }
+
     elements.btnPrevChapter.addEventListener('click', () => {
       if (state.activeReadingChapter > 1) {
         openChapter(state.activeReadingChapter - 1);
@@ -2634,13 +2884,18 @@
     });
 
     elements.btnCompleteAndNext.addEventListener('click', () => {
-      markChapterComplete(state.activeReadingChapter);
       const chapters = window.SAI_CHAPTERS || [];
+      const totalCount = chapters.length || 48;
+      const willBeAllDone = !state.completedChapters.includes(state.activeReadingChapter) &&
+        (state.completedChapters.length + 1 >= totalCount);
+      markChapterComplete(state.activeReadingChapter);
       if (state.activeReadingChapter < chapters.length) {
         openChapter(state.activeReadingChapter + 1);
       } else {
-        alert("🎉 Congratulations! You have completed all 48 chapters of Sri Sai Satcharitra! May Sai Baba's divine grace and blessings be upon you and your family. Om Sai Ram!");
         switchView('daily');
+        if (!willBeAllDone && state.completedChapters.length >= totalCount) {
+          openCycleModal('celebrate');
+        }
       }
     });
 
@@ -2815,6 +3070,7 @@
         if (elements.settingsModal) elements.settingsModal.classList.add('hidden');
         if (elements.journalModal) elements.journalModal.classList.add('hidden');
         if (elements.darshanLightboxModal) elements.darshanLightboxModal.classList.add('hidden');
+        closeCycleModal();
         closeFindBar();
         switchView('daily');
       }

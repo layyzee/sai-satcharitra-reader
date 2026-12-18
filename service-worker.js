@@ -1,5 +1,5 @@
 // Sri Sai Satcharitra - Offline Service Worker
-const CACHE_NAME = 'sai-satcharitra-v1.8.1';
+const CACHE_NAME = 'sai-satcharitra-v1.8.2';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -55,10 +55,14 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
-  const isHtmlNavigation = event.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/');
+  const isAppShellCode = event.request.mode === 'navigate'
+    || url.pathname.endsWith('.html')
+    || url.pathname.endsWith('/')
+    || url.pathname.endsWith('/app.js')
+    || url.pathname.endsWith('/style.css');
 
-  if (isHtmlNavigation) {
-    // Network-First strategy for HTML: always load latest if online, fall back to cache when offline
+  if (isAppShellCode) {
+    // Network-First strategy for app shell (HTML, CSS, JS): always load latest if online, fall back to cache when offline
     event.respondWith(
       fetch(event.request).then(networkResponse => {
         if (networkResponse && networkResponse.status === 200) {
