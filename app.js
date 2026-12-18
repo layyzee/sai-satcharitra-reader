@@ -379,6 +379,7 @@
     btnDoWifiSync: document.getElementById('btn-do-wifi-sync'),
     syncAutoLaunch: document.getElementById('sync-auto-launch'),
     btnCopySyncKey: document.getElementById('btn-copy-sync-key'),
+    syncQrCode: document.getElementById('sync-qr-code'),
     syncKeyInput: document.getElementById('sync-key-input'),
     btnApplySyncKey: document.getElementById('btn-apply-sync-key'),
     btnDownloadBackup: document.getElementById('btn-download-backup'),
@@ -1207,6 +1208,22 @@
       console.error(err);
       updateCloudStatus(err.message.includes("Token") ? "Push Token or Mac Sync Needed" : "Save Failed", "error");
       showToast(err.message, "⚠️");
+    }
+  }
+
+  function renderSyncQRCode() {
+    if (!elements.syncQrCode || typeof window.qrcode !== 'function') return;
+    try {
+      const payload = getSyncPayload();
+      const jsonStr = JSON.stringify(payload);
+      const b64Key = btoa(unescape(encodeURIComponent(jsonStr)));
+      const syncUrl = `https://layyzee.github.io/sai-satcharitra-reader/#sync=${b64Key}`;
+      const qr = window.qrcode(0, 'L');
+      qr.addData(syncUrl);
+      qr.make();
+      elements.syncQrCode.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 0, scalable: true });
+    } catch (err) {
+      console.warn('QR generation warning:', err);
     }
   }
 
@@ -2872,6 +2889,7 @@
     // Sync Modal Open / Close & Actions
     if (elements.btnSyncModal && elements.syncModal) {
       elements.btnSyncModal.addEventListener('click', () => {
+        renderSyncQRCode();
         elements.syncModal.classList.remove('hidden');
       });
     }
@@ -2891,6 +2909,7 @@
           elements.syncTabBtns.forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           const tabKey = btn.getAttribute('data-tab');
+          if (tabKey === 'key') renderSyncQRCode();
           if (elements.syncTabPanels) {
             elements.syncTabPanels.forEach(panel => {
               panel.classList.toggle('active', panel.id === `sync-panel-${tabKey}`);

@@ -12,6 +12,7 @@ const ASSETS_TO_CACHE = [
   './data/devotional.json',
   './assets/icon.png',
   './assets/icon-192.png',
+  './assets/qrcode.min.js',
   './assets/saibaba.jpg',
   './assets/darshan/01_seated_stone.jpg',
   './assets/darshan/02_satka_baton.jpg',

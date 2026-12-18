@@ -939,6 +939,47 @@ body {
   align-items: center;
 }
 
+.sync-qr-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-color);
+}
+
+.sync-qr-code {
+  flex-shrink: 0;
+  background: #fff;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  line-height: 0;
+}
+
+.sync-qr-code svg,
+.sync-qr-code img {
+  width: 120px;
+  height: 120px;
+  display: block;
+}
+
+.sync-qr-info strong {
+  display: block;
+  font-size: 13.5px;
+  margin-bottom: 4px;
+  color: var(--text-main);
+}
+
+.sync-qr-info p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin: 0;
+}
+
 .progress-title-row {
   display: flex;
   align-items: center;

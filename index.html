@@ -677,7 +677,7 @@
         <!-- Tab Switcher for Sync Options -->
         <div class="sync-tabs">
           <button class="sync-tab-btn active" data-tab="cloud">☁️ Cloud Sync</button>
-          <button class="sync-tab-btn" data-tab="key">🔑 Sync Key & Link</button>
+          <button class="sync-tab-btn" data-tab="key">🔑 Sync Key & QR</button>
           <button class="sync-tab-btn" data-tab="wifi">📶 Local Wi-Fi</button>
           <button class="sync-tab-btn" data-tab="backup">💾 File Backup</button>
         </div>
@@ -750,10 +750,16 @@
           </div>
         </div>
 
-        <!-- Panel 2: Portable Base64 Key & Direct Sync Link -->
+        <!-- Panel 2: Instant QR Code & Portable Sync Link -->
         <div class="sync-tab-panel" id="sync-panel-key">
-          <p class="sync-panel-desc">Transfer your reading position to any device without needing Wi-Fi or accounts.</p>
-          
+          <div class="sync-qr-card">
+            <div id="sync-qr-code" class="sync-qr-code" aria-label="QR Code to sync progress to Tablet or Phone"></div>
+            <div class="sync-qr-info">
+              <strong>📱 Scan with Tablet or Phone Camera</strong>
+              <p>Point your camera at this QR code to open the app on your Tablet with your exact chapter, cycle, streak, and notes—zero typing or copy-paste.</p>
+            </div>
+          </div>
+
           <div class="sync-key-actions" style="display: flex; gap: 8px; flex-wrap: wrap;">
             <button id="btn-copy-sync-key" class="btn-secondary-sync" style="flex: 1;">📋 Copy Sync Key</button>
             <button id="btn-copy-sync-link" class="btn-secondary-sync" style="flex: 1;">🔗 Copy Sync Link</button>
@@ -953,6 +959,7 @@
   </nav>
 
   <!-- Load bundled local data -->
+  <script src="assets/qrcode.min.js"></script>
   <script src="data/bundle.js"></script>
   <!-- Main Application Logic -->
   <script src="app.js?v=1.8.1"></script>
