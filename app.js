@@ -17,6 +17,9 @@
     completedCycles: 0,     // total completed Parayan cycles
     cycleNumber: 1,         // monotonic cycle counter for safe cross-device sync
     cycleResetAt: null,     // ISO timestamp of last cycle reset
+    cycleHistory: [],       // [{ cycle: 1, completedAt: 'YYYY-MM-DD' }]
+    dailyMode: 'sequential', // 'sequential' (Ch 1->48) or 'calendar'
+    speechRate: 1,
     streak: 1,
     lastReadDate: null,
     theme: 'sepia',
@@ -247,6 +250,7 @@
     dailyChapMeaning: document.getElementById('daily-chap-meaning'),
     btnReadToday: document.getElementById('btn-read-today'),
     btnMarkTodayComplete: document.getElementById('btn-mark-today-complete'),
+    btnDailyMode: document.getElementById('btn-daily-mode'),
     thursdaySacredPill: document.getElementById('thursday-sacred-pill'),
     progressText: document.getElementById('progress-text'),
     overallProgressFill: document.getElementById('overall-progress-fill'),
@@ -262,7 +266,9 @@
     cycleStatStreak: document.getElementById('cycle-stat-streak'),
     btnCloseCycleModal: document.getElementById('btn-close-cycle-modal'),
     btnConfirmCycleReset: document.getElementById('btn-confirm-cycle-reset'),
+    btnCycleKeepsake: document.getElementById('btn-cycle-keepsake'),
     btnCancelCycleModal: document.getElementById('btn-cancel-cycle-modal'),
+    cycleHistoryList: document.getElementById('cycle-history-list'),
     btnBrandHome: document.getElementById('btn-brand-home'),
     btnOpenLifeGuide: document.getElementById('btn-open-life-guide'),
     btnOpenJournal: document.getElementById('btn-open-journal'),
@@ -277,6 +283,7 @@
     readerChapterDropdown: document.getElementById('reader-chapter-dropdown'),
     btnToggleFind: document.getElementById('btn-toggle-find'),
     btnReaderListen: document.getElementById('btn-reader-listen'),
+    btnAudioSpeed: document.getElementById('btn-audio-speed'),
     readerFindBar: document.getElementById('reader-find-bar'),
     readerFindInput: document.getElementById('reader-find-input'),
     readerFindCount: document.getElementById('reader-find-count'),
@@ -889,6 +896,8 @@
       completedCycles: state.completedCycles || 0,
       cycleNumber: state.cycleNumber || 1,
       cycleResetAt: state.cycleResetAt || null,
+      cycleHistory: state.cycleHistory || [],
+      dailyMode: state.dailyMode || 'sequential',
       streak: state.streak || 1,
       lastReadDate: state.lastReadDate,
       lastReadChapter: state.lastReadChapter || state.activeReadingChapter,
@@ -967,12 +976,20 @@
     const remoteTime = remote.updatedAt ? new Date(remote.updatedAt).getTime() : 0;
     const preferRemote = remoteTime > localTime;
 
+    const mergedHistoryMap = new Map();
+    [...(local.cycleHistory || []), ...(remote.cycleHistory || [])].forEach(entry => {
+      if (entry && entry.cycle) mergedHistoryMap.set(entry.cycle, entry);
+    });
+    const mergedHistory = Array.from(mergedHistoryMap.values()).sort((a, b) => a.cycle - b.cycle);
+
     return {
       ...local,
       completedChapters: mergedCompletedChapters,
       completedCycles: Math.max(local.completedCycles || 0, remote.completedCycles || 0),
       cycleNumber: winningCycleNumber,
       cycleResetAt: winningCycleResetAt,
+      cycleHistory: mergedHistory,
+      dailyMode: local.dailyMode || remote.dailyMode || 'sequential',
       favorites: Array.from(favSet),
       bookmarks: mergedBookmarks,
       reflections: mergedReflections,
@@ -1448,13 +1465,17 @@
   }
 
   function computeDailyChapter() {
+    const chapters = window.SAI_CHAPTERS || [];
+    const chaptersCount = chapters.length || 48;
+    if ((state.dailyMode || 'sequential') === 'sequential') {
+      const nextUnread = chapters.find(c => !state.completedChapters.includes(c.id));
+      return nextUnread ? nextUnread.id : 1;
+    }
     const now = new Date();
     const start = new Date(now.getFullYear(), 0, 0);
     const diff = now - start;
     const oneDay = 1000 * 60 * 60 * 24;
     const dayOfYear = Math.floor(diff / oneDay);
-    
-    const chaptersCount = (window.SAI_CHAPTERS || []).length || 48;
     return (dayOfYear % chaptersCount) + 1;
   }
 
@@ -1477,6 +1498,7 @@
   function updateDashboardUI() {
     const chapters = window.SAI_CHAPTERS || [];
     const totalCount = chapters.length || 48;
+    state.currentDailyChapter = computeDailyChapter();
     const completedCount = state.completedChapters.length;
     const remainingCount = Math.max(0, totalCount - completedCount);
     const percent = Math.round((completedCount / totalCount) * 100);
@@ -1511,6 +1533,12 @@
         elements.btnResetParayan.textContent = 'Reset Cycle';
         elements.btnResetParayan.className = 'btn-text-subtle';
       }
+    }
+
+    if (elements.btnDailyMode) {
+      elements.btnDailyMode.textContent = (state.dailyMode || 'sequential') === 'sequential'
+        ? 'Mode: Sequential'
+        : 'Mode: Calendar';
     }
 
     // Today Chapter Focus Card
@@ -1603,6 +1631,24 @@
       elements.cycleStatStreak.textContent = `Streak: ${state.streak || 1} ${(state.streak || 1) === 1 ? 'Day' : 'Days'} 🔥`;
     }
 
+    if (elements.btnCycleKeepsake) {
+      elements.btnCycleKeepsake.classList.toggle('hidden', !isAllDone);
+    }
+
+    if (elements.cycleHistoryList) {
+      const history = state.cycleHistory || [];
+      if (history.length > 0) {
+        elements.cycleHistoryList.innerHTML = history
+          .slice()
+          .reverse()
+          .map(h => `<div class="cycle-history-item"><span>🪔 Parayan #${h.cycle}</span><span>${h.completedAt}</span></div>`)
+          .join('');
+        elements.cycleHistoryList.classList.remove('hidden');
+      } else {
+        elements.cycleHistoryList.classList.add('hidden');
+      }
+    }
+
     elements.parayanCycleModal.classList.remove('hidden');
   }
 
@@ -1617,6 +1663,11 @@
     const wasAllDone = state.completedChapters.length >= totalCount;
     if (wasAllDone) {
       state.completedCycles = (state.completedCycles || 0) + 1;
+      if (!Array.isArray(state.cycleHistory)) state.cycleHistory = [];
+      state.cycleHistory.push({
+        cycle: state.completedCycles,
+        completedAt: getLocalDateStr()
+      });
     }
     state.cycleNumber = (state.cycleNumber || 1) + 1;
     state.cycleResetAt = new Date().toISOString();
@@ -1688,6 +1739,7 @@
   // Offline Audio Reader (Web Speech API)
   // ==========================================================================
 
+  const speechRates = [0.85, 1, 1.15];
   let isSpeakingChapter = false;
 
   function stopChapterSpeech() {
@@ -1699,6 +1751,33 @@
       elements.btnReaderListen.classList.remove('speaking');
       elements.btnReaderListen.textContent = '🔊 Listen';
     }
+    if (elements.btnAudioSpeed) {
+      elements.btnAudioSpeed.classList.add('hidden');
+    }
+  }
+
+  function startChapterSpeech() {
+    const titleText = elements.readerTitle ? elements.readerTitle.textContent.trim() : '';
+    const bodyText = elements.readerBody ? elements.readerBody.innerText.trim() : '';
+    const fullText = `${titleText}. ${bodyText}`;
+    if (!fullText) return;
+
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(fullText);
+    utterance.rate = state.speechRate || 1;
+    utterance.onend = () => stopChapterSpeech();
+    utterance.onerror = () => stopChapterSpeech();
+
+    isSpeakingChapter = true;
+    if (elements.btnReaderListen) {
+      elements.btnReaderListen.classList.add('speaking');
+      elements.btnReaderListen.textContent = '⏹ Stop';
+    }
+    if (elements.btnAudioSpeed) {
+      elements.btnAudioSpeed.textContent = `${state.speechRate || 1}×`;
+      elements.btnAudioSpeed.classList.remove('hidden');
+    }
+    window.speechSynthesis.speak(utterance);
   }
 
   function toggleChapterSpeech() {
@@ -1711,24 +1790,22 @@
       showToast('Audio reading paused', '🔇');
       return;
     }
-    const titleText = elements.readerTitle ? elements.readerTitle.textContent.trim() : '';
-    const bodyText = elements.readerBody ? elements.readerBody.innerText.trim() : '';
-    const fullText = `${titleText}. ${bodyText}`;
-    if (!fullText) return;
+    startChapterSpeech();
+    showToast(`Listening at ${state.speechRate || 1}× speed`, '🔊');
+  }
 
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(fullText);
-    utterance.rate = 0.95;
-    utterance.onend = () => stopChapterSpeech();
-    utterance.onerror = () => stopChapterSpeech();
-
-    isSpeakingChapter = true;
-    if (elements.btnReaderListen) {
-      elements.btnReaderListen.classList.add('speaking');
-      elements.btnReaderListen.textContent = '⏹ Stop';
+  function cycleSpeechRate() {
+    const currentIdx = speechRates.indexOf(state.speechRate || 1);
+    const nextRate = speechRates[(currentIdx + 1) % speechRates.length];
+    state.speechRate = nextRate;
+    saveState();
+    if (elements.btnAudioSpeed) {
+      elements.btnAudioSpeed.textContent = `${nextRate}×`;
     }
-    window.speechSynthesis.speak(utterance);
-    showToast('Listening to chapter (Offline Voice)', '🔊');
+    if (isSpeakingChapter && 'speechSynthesis' in window) {
+      startChapterSpeech();
+      showToast(`Audio speed set to ${nextRate}×`, '🔊');
+    }
   }
 
   // ==========================================================================
@@ -2838,6 +2915,33 @@
       toggleChapterComplete(state.currentDailyChapter);
     });
 
+    if (elements.btnDailyMode) {
+      elements.btnDailyMode.addEventListener('click', () => {
+        state.dailyMode = (state.dailyMode || 'sequential') === 'sequential' ? 'calendar' : 'sequential';
+        saveState();
+        updateDashboardUI();
+        showToast(
+          state.dailyMode === 'sequential'
+            ? 'Daily Reading: Sequential (Ch 1 → 48) 📖'
+            : 'Daily Reading: Calendar Day 📅',
+          '🪔'
+        );
+      });
+    }
+
+    if (elements.btnCycleKeepsake) {
+      elements.btnCycleKeepsake.addEventListener('click', () => {
+        const totalCount = (window.SAI_CHAPTERS || []).length || 48;
+        const completedCount = (state.completedCycles || 0) + (state.completedChapters.length >= totalCount ? 1 : 0);
+        closeCycleModal();
+        openKeepsakeModal({
+          title: `Parayan #${Math.max(1, completedCount)} Complete!`,
+          quote: 'Whoever reads or hears these sacred stories with Shraddha and Saburi will have all their anxieties dissolved and attain peace.',
+          context: `All ${totalCount} Sections (51 Chapters) • Sri Sai Satcharitra`
+        });
+      });
+    }
+
     elements.btnResetParayan.addEventListener('click', () => {
       const totalCount = (window.SAI_CHAPTERS || []).length || 48;
       const mode = state.completedChapters.length >= totalCount ? 'celebrate' : 'reset';
@@ -2875,6 +2979,9 @@
 
     if (elements.btnReaderListen) {
       elements.btnReaderListen.addEventListener('click', toggleChapterSpeech);
+    }
+    if (elements.btnAudioSpeed) {
+      elements.btnAudioSpeed.addEventListener('click', cycleSpeechRate);
     }
 
     elements.btnPrevChapter.addEventListener('click', () => {

@@ -187,6 +187,9 @@
             <div class="chapter-header-info">
               <span class="chap-badge" id="daily-chap-badge">Chapter 1</span>
               <span class="read-time-badge" id="daily-read-time">~10 min read</span>
+              <button id="btn-daily-mode" class="btn-daily-mode" title="Switch between Sequential (Ch 1→48) and Calendar daily chapter">
+                Mode: Sequential
+              </button>
             </div>
             <h2 class="daily-chap-title" id="daily-chap-title">The Story of Grinding Wheat and Its Philosophical Significance</h2>
             <div class="daily-topics-list" id="daily-chap-topics">
@@ -257,6 +260,9 @@
         <div class="reader-tools-right">
           <button id="btn-reader-listen" class="reader-nav-btn" title="Listen to this chapter (Offline Voice)" aria-label="Listen to chapter">
             🔊 Listen
+          </button>
+          <button id="btn-audio-speed" class="reader-nav-btn hidden" title="Change reading speed" aria-label="Audio speed">
+            1×
           </button>
           <button id="btn-toggle-find" class="reader-nav-btn" title="Find in text (Cmd+F)">
             🔍 Find
@@ -551,9 +557,13 @@
           <span class="cycle-stat-pill" id="cycle-stat-count">Parayans Completed: 1</span>
           <span class="cycle-stat-pill" id="cycle-stat-streak">Streak: 1 Day</span>
         </div>
+        <div id="cycle-history-list" class="cycle-history-list hidden"></div>
         <div class="cycle-modal-actions">
           <button id="btn-confirm-cycle-reset" class="btn-primary-cycle">
             🪔 Start New Parayan Cycle (Ch 1)
+          </button>
+          <button id="btn-cycle-keepsake" class="btn-secondary-cycle hidden">
+            ✨ Save Parayan Completion Keepsake
           </button>
           <button id="btn-cancel-cycle-modal" class="btn-secondary-cycle">
             Keep Current Progress
