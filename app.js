@@ -2301,6 +2301,7 @@
     }
     if (elements.dailyJournalCount) {
       elements.dailyJournalCount.textContent = notesCount;
+      elements.dailyJournalCount.classList.toggle('hidden', notesCount === 0);
     }
   }
 
