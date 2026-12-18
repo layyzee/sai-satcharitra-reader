@@ -20,6 +20,7 @@
     cycleHistory: [],       // [{ cycle: 1, completedAt: 'YYYY-MM-DD' }]
     dailyMode: 'sequential', // 'sequential' (Ch 1->48) or 'calendar'
     speechRate: 1,
+    speechVoiceName: null,
     streak: 1,
     lastReadDate: null,
     theme: 'sepia',
@@ -391,6 +392,7 @@
     fontScaleBtns: document.querySelectorAll('.font-scale-btn'),
     btnSettingsTanpura: document.getElementById('btn-settings-tanpura'),
     btnSettingsBell: document.getElementById('btn-settings-bell'),
+    settingsVoiceSelect: document.getElementById('settings-voice-select'),
 
     // Hallmark Keepsake Card Elements
     keepsakeModal: document.getElementById('keepsake-modal'),
@@ -1756,6 +1758,66 @@
     }
   }
 
+  function getPreferredVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    if (voices.length === 0) return null;
+
+    if (state.speechVoiceName) {
+      const saved = voices.find(v => v.name === state.speechVoiceName);
+      if (saved) return saved;
+    }
+
+    const femalePriority = ['isha', 'veena', 'neerja', 'heera', 'kavya', 'samantha', 'ava', 'zoe', 'karen', 'victoria', 'fiona', 'moira', 'tessa', 'google uk english female', 'zira', 'jenny', 'aria', 'libby', 'siri'];
+    const excludeRoboticOrMale = ['alex', 'daniel', 'fred', 'rishi', 'albert', 'bad news', 'bahh', 'bells', 'boing', 'bubbles', 'cellos', 'deranged', 'good news', 'hysterical', 'jester', 'junior', 'organ', 'ralph', 'superstar', 'trinoids', 'whisper', 'wobble', 'zarvox'];
+
+    let bestVoice = null;
+    let bestScore = -999;
+
+    voices.forEach(v => {
+      const nameLow = (v.name || '').toLowerCase();
+      const langLow = (v.lang || '').toLowerCase();
+      if (!langLow.startsWith('en')) return;
+
+      let score = 0;
+      if (/enhanced|premium|natural|neural/i.test(v.name)) score += 100;
+      if (langLow === 'en-in') score += 40;
+      if (femalePriority.some(f => nameLow.includes(f))) score += 70;
+      if (/female|woman/i.test(v.name)) score += 50;
+      if (excludeRoboticOrMale.some(m => nameLow.includes(m))) score -= 150;
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestVoice = v;
+      }
+    });
+
+    return bestVoice || voices.find(v => (v.lang || '').toLowerCase().startsWith('en')) || voices[0];
+  }
+
+  function populateVoiceSelect() {
+    if (!elements.settingsVoiceSelect || !('speechSynthesis' in window)) return;
+    const voices = (window.speechSynthesis.getVoices() || []).filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+    const preferred = getPreferredVoice();
+    elements.settingsVoiceSelect.innerHTML = '';
+
+    if (voices.length === 0) {
+      const opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = 'Default System Voice';
+      elements.settingsVoiceSelect.appendChild(opt);
+      return;
+    }
+
+    voices.forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v.name;
+      opt.textContent = `${v.name} (${v.lang})`;
+      if (preferred && v.name === preferred.name) opt.selected = true;
+      elements.settingsVoiceSelect.appendChild(opt);
+    });
+  }
+
   function startChapterSpeech() {
     const titleText = elements.readerTitle ? elements.readerTitle.textContent.trim() : '';
     const bodyText = elements.readerBody ? elements.readerBody.innerText.trim() : '';
@@ -1764,7 +1826,10 @@
 
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(fullText);
+    const selectedVoice = getPreferredVoice();
+    if (selectedVoice) utterance.voice = selectedVoice;
     utterance.rate = state.speechRate || 1;
+    utterance.pitch = 1.0;
     utterance.onend = () => stopChapterSpeech();
     utterance.onerror = () => stopChapterSpeech();
 
@@ -2905,6 +2970,14 @@
         showToast("Om Sai Ram", "🔔");
       });
     }
+    if (elements.settingsVoiceSelect) {
+      elements.settingsVoiceSelect.addEventListener('change', (e) => {
+        state.speechVoiceName = e.target.value || null;
+        saveState();
+        showToast(`Voice set to ${e.target.value || 'Auto'} 🎙️`, '🔊');
+        if (isSpeakingChapter) startChapterSpeech();
+      });
+    }
 
     // Daily View Actions
     elements.btnReadToday.addEventListener('click', () => {
@@ -3506,6 +3579,12 @@
 
     // Initialize notifications
     initNotificationSystem();
+
+    // Populate offline speech voices
+    populateVoiceSelect();
+    if ('speechSynthesis' in window && 'onvoiceschanged' in window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = populateVoiceSelect;
+    }
 
     // Bind all events
     bindEvents();
