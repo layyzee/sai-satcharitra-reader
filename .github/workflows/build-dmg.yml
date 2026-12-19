@@ -32,7 +32,7 @@ jobs:
 
       - name: Build macOS DMG
         run: |
-          pake "file://$(pwd)/index.html" \
+          pake "https://layyzee.github.io/sai-satcharitra-reader/" \
             --name "SaiSatcharitra" \
             --icon assets/icon.icns \
             --width 1200 \
