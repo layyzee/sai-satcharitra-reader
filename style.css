@@ -420,7 +420,7 @@ body {
   border: 1px solid var(--primary);
   border-radius: var(--radius-full);
   padding: 12px 22px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   font-size: 14.5px;
   font-weight: 600;
   transform: translateY(100px);
@@ -712,7 +712,7 @@ body {
 #btn-ambient-tanpura.playing {
   background: var(--primary-light);
   border-color: var(--primary);
-  animation: dronePulse 2s infinite ease-in-out;
+  /* calm static indicator when drone is playing */
 }
 
 @keyframes dronePulse {
@@ -749,7 +749,7 @@ body {
   height: 8px;
   border-radius: 50%;
   background-color: var(--accent-saffron);
-  animation: pulse 1.8s infinite;
+  /* calm static indicator */
 }
 
 @keyframes pulse {
@@ -2114,7 +2114,7 @@ body.font-size-xl .reader-body-content { font-size: 25px;   line-height: 1.95; }
   padding: 28px;
   max-width: 440px;
   width: 90%;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
 }
 
 .modal-header {
@@ -2554,7 +2554,7 @@ kbd {
   padding: 24px;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-color);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
 }
 
 .modal-header-title {
@@ -3344,7 +3344,7 @@ kbd {
   padding: 24px;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-color);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
 }
 
 .journal-toolbar {
@@ -3568,7 +3568,7 @@ kbd {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
 .lightbox-close-btn {
@@ -3654,7 +3654,7 @@ kbd {
   max-height: 72vh;
   object-fit: contain;
   border-radius: var(--radius-sm);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
 }
 
 .lightbox-details-drawer {
@@ -3849,7 +3849,7 @@ kbd {
   max-width: 360px;
   height: auto;
   border-radius: var(--radius-sm);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
