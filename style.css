@@ -804,19 +804,21 @@ body {
 
 .daily-action-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 
 .btn-primary-read {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
   background: linear-gradient(135deg, var(--accent-saffron), var(--primary));
   color: #ffffff;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 600;
-  padding: 12px 24px;
+  padding: 11px 20px;
   border-radius: var(--radius-full);
   border: none;
   cursor: pointer;
@@ -1138,6 +1140,26 @@ body {
    VIEW 2: IMMERSIVE CHAPTER READER
    ========================================================================== */
 
+.reader-scroll-progress {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--accent-saffron), var(--primary));
+  transform-origin: left center;
+  transform: scaleX(var(--reader-progress, 0));
+  z-index: 95;
+  pointer-events: none;
+  transition: transform 80ms linear;
+}
+
+@media (max-width: 900px) {
+  .reader-scroll-progress {
+    top: 56px;
+  }
+}
+
 .reader-toolbar {
   position: sticky;
   top: 60px;
@@ -1271,7 +1293,7 @@ body {
 .reader-article-container {
   max-width: 720px;
   margin: 0 auto;
-  padding: 20px 0 60px;
+  padding: 20px 0 104px;
 }
 
 .reader-header {
@@ -1340,6 +1362,11 @@ body.font-size-md .reader-body-content { font-size: 19px;   line-height: 1.82; }
 body.font-size-lg .reader-body-content { font-size: 22px;   line-height: 1.88; }
 body.font-size-xl .reader-body-content { font-size: 25px;   line-height: 1.95; }
 
+body.font-family-sans .reader-body-content,
+body.font-family-sans .reader-title {
+  font-family: var(--font-ui);
+}
+
 .reader-body-content p {
   margin-bottom: 1.45em;
   text-align: justify;
@@ -1364,6 +1391,10 @@ body.font-size-xl .reader-body-content { font-size: 25px;   line-height: 1.95; }
 
 .reader-body-content li {
   margin-bottom: 0.6em;
+}
+
+.reader-body-content li::marker {
+  color: var(--accent-saffron);
 }
 
 .reader-body-content blockquote {
@@ -1487,6 +1518,7 @@ body.font-size-xl .reader-body-content { font-size: 25px;   line-height: 1.95; }
 
 .filter-pills-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 24px;
 }
@@ -1495,6 +1527,7 @@ body.font-size-xl .reader-body-content { font-size: 25px;   line-height: 1.95; }
   padding: 6px 16px;
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
   border-radius: var(--radius-full);
   background-color: var(--bg-surface);
   color: var(--text-muted);
@@ -2290,10 +2323,18 @@ kbd {
     display: none; /* Keep header clean on small screens */
   }
   .header-right {
-    gap: 6px;
+    gap: 4px;
+    flex-shrink: 0;
   }
   .app-main {
     padding: 16px 14px 84px !important; /* Reserve space for bottom nav */
+  }
+  .reader-floating-pill {
+    bottom: calc(70px + env(safe-area-inset-bottom));
+    max-width: calc(100vw - 24px);
+  }
+  .reader-article-container {
+    padding-bottom: 140px;
   }
 }
 
@@ -2445,6 +2486,61 @@ kbd {
 @media (max-width: 680px) {
   .hero-actions-toolbar {
     grid-template-columns: 1fr;
+  }
+  .header-left {
+    flex: 1;
+    min-width: 0;
+  }
+  .main-title {
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .grouped-icon-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+  }
+  .reader-scroll-progress {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--accent-saffron), var(--primary));
+  transform-origin: left center;
+  transform: scaleX(var(--reader-progress, 0));
+  z-index: 95;
+  pointer-events: none;
+  transition: transform 80ms linear;
+}
+
+@media (max-width: 900px) {
+  .reader-scroll-progress {
+    top: 56px;
+  }
+}
+
+.reader-toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+  }
+  .reader-chapter-select-wrapper {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+  .reader-nav-btn,
+  .reader-complete-btn {
+    padding: 5px 10px;
+    font-size: 12.5px;
+  }
+  .filter-pill {
+    padding: 6px 12px;
+    font-size: 12.5px;
   }
 }
 
@@ -2781,7 +2877,7 @@ kbd {
 
 .theme-options-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 10px;
 }
 
@@ -2836,7 +2932,8 @@ kbd {
   gap: 8px;
 }
 
-.font-scale-btn {
+.font-scale-btn,
+.font-family-btn {
   flex: 1;
   background: var(--bg-surface-elevated);
   border: 1px solid var(--border-color);
@@ -2849,12 +2946,14 @@ kbd {
   transition: all var(--transition-fast);
 }
 
-.font-scale-btn:hover {
+.font-scale-btn:hover,
+.font-family-btn:hover {
   border-color: var(--primary);
   color: var(--text-main);
 }
 
-.font-scale-btn.active {
+.font-scale-btn.active,
+.font-family-btn.active {
   background: var(--primary-light);
   border-color: var(--primary);
   color: var(--primary);
@@ -3933,4 +4032,20 @@ kbd {
   color: #ffffff;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+}
+
+@media (max-width: 900px) {
+  html, body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+  .brand-title,
+  .brand-text {
+    min-width: 0;
+    overflow: hidden;
+  }
+  .reader-floating-pill {
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    max-width: calc(100vw - 24px);
+  }
 }

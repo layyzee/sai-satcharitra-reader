@@ -246,6 +246,7 @@
 
     <!-- VIEW 2: CHAPTER READER (Immersive focused reading) -->
     <section id="view-reader" class="view-panel">
+      <div id="reader-scroll-progress" class="reader-scroll-progress" aria-hidden="true"></div>
       <!-- Reader Floating Top Navigation -->
       <div class="reader-toolbar">
         <button id="btn-back-to-daily" class="reader-nav-btn">
@@ -844,12 +845,16 @@
 
         <!-- Font Size Adjuster -->
         <div class="settings-section">
-          <h4 class="settings-section-title">Reading Font Size</h4>
+          <h4 class="settings-section-title">Reading Font Size &amp; Style</h4>
           <div class="font-scale-row">
             <button class="font-scale-btn" data-size="font-size-sm">Small</button>
             <button class="font-scale-btn active" data-size="font-size-md">Normal</button>
             <button class="font-scale-btn" data-size="font-size-lg">Large</button>
             <button class="font-scale-btn" data-size="font-size-xl">Extra Large</button>
+          </div>
+          <div class="font-scale-row" style="margin-top: 10px;">
+            <button class="font-family-btn active" data-family="serif">Classic Serif</button>
+            <button class="font-family-btn" data-family="sans">Clean Sans</button>
           </div>
         </div>
 
@@ -862,6 +867,18 @@
               <p>Continuous sacred meditative humming (432Hz C#)</p>
             </div>
             <button id="btn-settings-tanpura" class="btn-pill-toggle">Toggle Drone 🪕</button>
+          </div>
+          <div class="settings-toggle-row" style="margin-top: 10px;">
+            <div>
+              <strong>Meditation Sleep Timer</strong>
+              <p id="tanpura-timer-status">Auto-fade out Tanpura drone gently</p>
+            </div>
+            <select id="tanpura-sleep-select" class="chapter-select-dropdown" style="max-width: 140px;" aria-label="Meditation Sleep Timer">
+              <option value="0">Off</option>
+              <option value="15">15 min</option>
+              <option value="30">30 min</option>
+              <option value="60">60 min</option>
+            </select>
           </div>
           <div class="settings-toggle-row" style="margin-top: 10px;">
             <div>

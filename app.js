@@ -25,6 +25,7 @@
     lastReadDate: null,
     theme: 'sepia',
     fontSize: 'font-size-md',
+    fontFamily: 'serif',
     bookmarks: {}, // { chapterId: scrollPercent }
     soundEnabled: true,
     favorites: [],
@@ -391,7 +392,11 @@
     btnCloseSettingsModal: document.getElementById('btn-close-settings-modal'),
     themeCardOptions: document.querySelectorAll('.theme-card-option'),
     fontScaleBtns: document.querySelectorAll('.font-scale-btn'),
+    fontFamilyBtns: document.querySelectorAll('.font-family-btn'),
     btnSettingsTanpura: document.getElementById('btn-settings-tanpura'),
+    tanpuraSleepSelect: document.getElementById('tanpura-sleep-select'),
+    tanpuraTimerStatus: document.getElementById('tanpura-timer-status'),
+    readerScrollProgress: document.getElementById('reader-scroll-progress'),
     btnSettingsBell: document.getElementById('btn-settings-bell'),
     settingsVoiceSelect: document.getElementById('settings-voice-select'),
 
@@ -490,6 +495,7 @@
 
   let isTanpuraPlaying = false;
   let tanpuraTimer = null;
+  let tanpuraSleepTimeout = null;
   let tanpuraGainNode = null;
   let tanpuraStringIndex = 0;
 
@@ -537,6 +543,47 @@
     osc2.stop(now + stringData.decay);
   }
 
+  function clearTanpuraSleepTimer() {
+    if (tanpuraSleepTimeout) {
+      clearTimeout(tanpuraSleepTimeout);
+      tanpuraSleepTimeout = null;
+    }
+    if (elements.tanpuraTimerStatus) {
+      elements.tanpuraTimerStatus.textContent = 'Auto-fade out Tanpura drone gently';
+    }
+  }
+
+  function scheduleTanpuraSleepTimer() {
+    clearTanpuraSleepTimer();
+    if (!isTanpuraPlaying || !elements.tanpuraSleepSelect) return;
+    const mins = parseInt(elements.tanpuraSleepSelect.value, 10) || 0;
+    if (mins <= 0) return;
+    if (elements.tanpuraTimerStatus) {
+      elements.tanpuraTimerStatus.textContent = `Auto-fades out in ${mins} min`;
+    }
+    tanpuraSleepTimeout = setTimeout(() => {
+      if (!isTanpuraPlaying) return;
+      try {
+        const ctx = getAudioContext();
+        if (tanpuraGainNode) {
+          tanpuraGainNode.gain.setTargetAtTime(0.001, ctx.currentTime, 0.8);
+        }
+      } catch (_) {}
+      setTimeout(() => {
+        if (isTanpuraPlaying) {
+          toggleAmbientDrone();
+          if (tanpuraGainNode) {
+            try {
+              const ctx = getAudioContext();
+              tanpuraGainNode.gain.setValueAtTime(0.4, ctx.currentTime);
+            } catch (_) {}
+          }
+          showToast('Meditation timer complete — Tanpura faded out 🪕', '🪕');
+        }
+      }, 2400);
+    }, mins * 60 * 1000);
+  }
+
   function toggleAmbientDrone() {
     try {
       const ctx = getAudioContext();
@@ -546,12 +593,15 @@
           tanpuraGainNode = ctx.createGain();
           tanpuraGainNode.gain.setValueAtTime(0.4, ctx.currentTime);
           tanpuraGainNode.connect(ctx.destination);
+        } else {
+          tanpuraGainNode.gain.setValueAtTime(0.4, ctx.currentTime);
         }
         if (elements.btnAmbientTanpura) {
           elements.btnAmbientTanpura.classList.add('playing');
           elements.btnAmbientTanpura.title = "Pause Ambient Tanpura Drone (M)";
         }
         showToast("Tanpura Meditation Drone Active 🪕", "🪕");
+        scheduleTanpuraSleepTimer();
 
         tanpuraStringIndex = 0;
         pluckTanpuraString(ctx, TANPURA_STRINGS[tanpuraStringIndex]);
@@ -566,6 +616,7 @@
         isTanpuraPlaying = false;
         clearInterval(tanpuraTimer);
         tanpuraTimer = null;
+        clearTanpuraSleepTimer();
         if (elements.btnAmbientTanpura) {
           elements.btnAmbientTanpura.classList.remove('playing');
           elements.btnAmbientTanpura.title = "Play Ambient Tanpura Drone (M)";
@@ -1088,6 +1139,7 @@
       updateBookmarkUI();
       applyTheme(state.theme);
       applyFontSize(state.fontSize);
+    applyFontFamily(state.fontFamily || 'serif');
       renderChaptersDirectory();
       renderSaptahSchedule();
 
@@ -1140,6 +1192,7 @@
       updateBookmarkUI();
       applyTheme(state.theme);
       applyFontSize(state.fontSize);
+    applyFontFamily(state.fontFamily || 'serif');
       renderChaptersDirectory();
       renderSaptahSchedule();
 
@@ -1274,6 +1327,7 @@
         updateBookmarkUI();
         applyTheme(state.theme);
         applyFontSize(state.fontSize);
+    applyFontFamily(state.fontFamily || 'serif');
         renderChaptersDirectory();
         renderSaptahSchedule();
         showToast(`Progress restored! Chapter ${state.activeReadingChapter} (Streak: ${state.streak} days)`, "🌟");
@@ -1322,6 +1376,7 @@
       updateBookmarkUI();
       applyTheme(state.theme);
       applyFontSize(state.fontSize);
+    applyFontFamily(state.fontFamily || 'serif');
       renderChaptersDirectory();
       renderSaptahSchedule();
       showToast("Progress successfully restored from Sync Key! ✓", "🌟");
@@ -1358,6 +1413,7 @@
         updateBookmarkUI();
         applyTheme(state.theme);
         applyFontSize(state.fontSize);
+    applyFontFamily(state.fontFamily || 'serif');
         renderChaptersDirectory();
         renderSaptahSchedule();
         showToast("Backup restored successfully! ✓", "🌟");
@@ -1476,6 +1532,18 @@
     if (elements.fontScaleBtns) {
       elements.fontScaleBtns.forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-size') === sizeClass);
+      });
+    }
+    saveState();
+  }
+
+  function applyFontFamily(family) {
+    const isSans = family === 'sans';
+    elements.body.classList.toggle('font-family-sans', isSans);
+    state.fontFamily = isSans ? 'sans' : 'serif';
+    if (elements.fontFamilyBtns) {
+      elements.fontFamilyBtns.forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-family') === state.fontFamily);
       });
     }
     saveState();
@@ -1954,6 +2022,10 @@
     updateReaderCompletionButton(chapter.id);
     switchView('reader');
 
+    if (elements.readerScrollProgress) {
+      elements.readerScrollProgress.style.setProperty('--reader-progress', '0');
+    }
+
     // Restore scroll bookmark if exists (and not already completed/at the end)
     const savedScroll = state.bookmarks[chapter.id];
     if (savedScroll && savedScroll > 0 && savedScroll < 92) {
@@ -1980,7 +2052,11 @@
     chapters.forEach(c => {
       const opt = document.createElement('option');
       opt.value = c.id;
-      opt.textContent = `${c.short_title} - ${c.title.replace(/^Sai Satcharitra /i, '').slice(0, 42)}...`;
+      const cleanTitle = c.title.replace(/^(Sai Satcharitra\s+)?Chapter\s+[\d\s&and]+(\s*[-–:]\s*)?/i, '').trim();
+      const sub = cleanTitle || (c.topics && c.topics[0] ? c.topics[0] : '');
+      opt.textContent = sub
+        ? `${c.short_title} - ${sub.slice(0, 38)}${sub.length > 38 ? '...' : ''}`
+        : c.short_title;
       elements.readerChapterDropdown.appendChild(opt);
     });
   }
@@ -2990,6 +3066,20 @@
         });
       });
     }
+    if (elements.fontFamilyBtns) {
+      elements.fontFamilyBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyFontFamily(btn.getAttribute('data-family'));
+        });
+      });
+    }
+    if (elements.tanpuraSleepSelect) {
+      elements.tanpuraSleepSelect.addEventListener('change', () => {
+        if (isTanpuraPlaying) {
+          scheduleTanpuraSleepTimer();
+        }
+      });
+    }
     if (elements.btnSettingsTanpura) {
       elements.btnSettingsTanpura.addEventListener('click', toggleAmbientDrone);
     }
@@ -3139,6 +3229,9 @@
         if (scrollable > 0) {
           const percent = Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100));
           elements.readingProgressFill.style.width = `${percent}%`;
+          if (elements.readerScrollProgress) {
+            elements.readerScrollProgress.style.setProperty('--reader-progress', (percent / 100).toFixed(4));
+          }
 
           clearTimeout(scrollTimeout);
           scrollTimeout = setTimeout(() => {
