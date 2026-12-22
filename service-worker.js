@@ -1,5 +1,5 @@
 // Sri Sai Satcharitra - Offline Service Worker
-const CACHE_NAME = 'sai-satcharitra-v1.8.2';
+const CACHE_NAME = 'sai-satcharitra-v1.8.4';
 
 const ASSETS_TO_CACHE = [
   './',
