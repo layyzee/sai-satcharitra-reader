@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="sepia">
+<html lang="en" data-theme="parchment">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,20 +14,30 @@
     --read-size:19px; --read-lh:1.85;
     --bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
-  html[data-theme="sepia"]{
-    --bg:#f3ead9; --bg2:#eadfc8; --paper:#fbf6ea; --ink:#3b2d1e; --ink2:#6d5a41; --faint:#9a8563;
-    --line:#ddcdaa; --accent:#b35c1e; --accent2:#8f4512; --gold:#c08a2d; --soft:#f0e3c8;
-    --mark:#f6d67c; --good:#5d7a3a; --shadow:0 10px 30px rgba(90,60,20,.14); color-scheme:light;
+  /* Canonical themes from the previous app — every colour is a token. */
+  html[data-theme="parchment"]{ /* Sacred Parchment · ivory & gold */
+    --bg:#f4ecdb; --bg2:#eadfc6; --paper:#fdf8ec; --ink:#3a2c1c; --ink2:#6d5940; --faint:#97825f;
+    --line:#ddcdaa; --accent:#a85418; --accent2:#87400f; --gold:#b8862b; --soft:#f0e4c9;
+    --mark:#f6d67c; --good:#5d7a3a; --bad:#b03a2e; --on-accent:#fff8ec; --knob:#fffdf6;
+    --shadow:0 10px 30px rgba(90,60,20,.14); color-scheme:light;
   }
-  html[data-theme="light"]{
-    --bg:#f6f4ef; --bg2:#ece8df; --paper:#ffffff; --ink:#29241d; --ink2:#5d564b; --faint:#8d8577;
-    --line:#e0dacb; --accent:#b35c1e; --accent2:#8f4512; --gold:#b07f24; --soft:#f3eee2;
-    --mark:#ffe08a; --good:#55703a; --shadow:0 10px 30px rgba(60,50,30,.10); color-scheme:light;
+  html[data-theme="dusk"]{ /* Dwarakamai Dusk · lamplight brown & amber */
+    --bg:#241812; --bg2:#2e1f16; --paper:#34251a; --ink:#f0dfc2; --ink2:#cdb28c; --faint:#a08664;
+    --line:#4d3826; --accent:#e08a3c; --accent2:#eda35c; --gold:#d9a441; --soft:#3f2c1e;
+    --mark:#7a5a16; --good:#a8c078; --bad:#e88a7a; --on-accent:#2a1a0c; --knob:#f7ead2;
+    --shadow:0 10px 30px rgba(0,0,0,.45); color-scheme:dark;
   }
-  html[data-theme="night"]{
-    --bg:#161210; --bg2:#1e1814; --paper:#211a15; --ink:#ead9bd; --ink2:#c3ab84; --faint:#8d795c;
-    --line:#3a2f24; --accent:#e08a3c; --accent2:#eda35c; --gold:#d9a441; --soft:#2a211a;
-    --mark:#7a5a16; --good:#9db873; --shadow:0 10px 30px rgba(0,0,0,.45); color-scheme:dark;
+  html[data-theme="midnight"]{ /* Midnight Shirdi · deep blue night, gold */
+    --bg:#0e1420; --bg2:#141c2c; --paper:#182236; --ink:#e8e3d3; --ink2:#b6bcc9; --faint:#828da0;
+    --line:#2a3752; --accent:#d9a441; --accent2:#e8bc66; --gold:#d9a441; --soft:#1f2b44;
+    --mark:#6b5518; --good:#8fc48a; --bad:#e88a7a; --on-accent:#1a1408; --knob:#eef1f6;
+    --shadow:0 10px 30px rgba(0,0,0,.5); color-scheme:dark;
+  }
+  html[data-theme="slate"]{ /* Modern Slate · cool grey, saffron accent */
+    --bg:#eef0f2; --bg2:#e1e6ea; --paper:#ffffff; --ink:#232a31; --ink2:#55606a; --faint:#7f8b96;
+    --line:#d3dae0; --accent:#b35c1e; --accent2:#8f4512; --gold:#b07f24; --soft:#e8ecf0;
+    --mark:#ffe08a; --good:#4f7a45; --bad:#b03a2e; --on-accent:#ffffff; --knob:#ffffff;
+    --shadow:0 10px 30px rgba(40,50,60,.12); color-scheme:light;
   }
   html,body{height:100%}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
@@ -80,7 +90,7 @@
   .ch-row.current{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
   .ch-num{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--accent);background:var(--soft);
     border:1px solid var(--line);border-radius:9px;min-width:38px;height:32px;display:grid;place-items:center;padding:0 4px;flex:none}
-  .ch-row.current .ch-num{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .ch-row.current .ch-num{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
   .ch-meta{min-width:0;flex:1}
   .ch-meta b{display:block;font-size:13.5px;font-weight:600;line-height:1.35}
   .ch-meta span{font-size:11.5px;color:var(--faint)}
@@ -97,16 +107,16 @@
   .blessing .k{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 8px}
   .blessing blockquote{font-family:var(--serif);font-size:clamp(19px,3.4vw,24px);line-height:1.5;margin:0;font-style:italic;max-width:620px}
   .blessing cite{display:block;margin-top:10px;font-style:normal;font-size:12.5px;color:var(--faint)}
-  .today-card{background:linear-gradient(150deg,var(--accent),var(--accent2));color:#fff;border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+  .today-card{background:linear-gradient(150deg,var(--accent),var(--accent2));color:var(--on-accent);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
   .today-card .k{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.85;font-weight:700;margin:0 0 8px}
   .today-card h2{font-family:var(--serif);font-size:clamp(24px,4.6vw,34px);margin:0 0 6px;line-height:1.2;font-weight:600}
   .today-card p{margin:0 0 18px;opacity:.92;font-size:14.5px;line-height:1.55;max-width:560px}
   .today-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
   .btn{display:inline-flex;align-items:center;gap:8px;border-radius:13px;padding:0 18px;min-height:48px;font-weight:650;font-size:15px;border:1px solid transparent}
   .btn svg{width:18px;height:18px}
-  .btn-light{background:#fff;color:var(--accent2)}
-  .btn-ghostlight{border-color:rgba(255,255,255,.55);color:#fff}
-  .btn-primary{background:var(--accent);color:#fff}
+  .btn-light{background:var(--paper);color:var(--accent2)}
+  .btn-ghostlight{border-color:color-mix(in srgb,var(--on-accent) 55%,transparent);color:var(--on-accent)}
+  .btn-primary{background:var(--accent);color:var(--on-accent)}
   .btn-primary:hover{background:var(--accent2)}
   .btn-soft{background:var(--soft);border-color:var(--line);color:var(--ink)}
   .btn-soft:hover{border-color:var(--accent);color:var(--accent)}
@@ -127,14 +137,14 @@
   .stats{display:flex;gap:22px;flex-wrap:wrap}
   .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:6px}
   .cal i{aspect-ratio:1;border-radius:9px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:10.5px;color:var(--faint)}
-  .cal i.done{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+  .cal i.done{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
   .cal i.today{box-shadow:inset 0 0 0 2px var(--gold)}
   .weekstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
   .weekstrip button{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:9px 2px;min-height:58px}
   .weekstrip button b{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
   .weekstrip button span{font-family:var(--serif);font-size:14px}
-  .weekstrip button.today{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .weekstrip button.today b{color:#fff;opacity:.85}
+  .weekstrip button.today{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+  .weekstrip button.today b{color:var(--on-accent);opacity:.85}
   .next-aarti{display:flex;align-items:center;gap:14px}
   .next-aarti .bell-ic{width:48px;height:48px;border-radius:14px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
   .next-aarti .bell-ic svg{width:24px;height:24px}
@@ -147,7 +157,7 @@
   .tools-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
   .seg button{padding:0 13px;min-height:42px;font-weight:650;color:var(--ink2);font-size:14px}
-  .seg button.on{background:var(--accent);color:#fff}
+  .seg button.on{background:var(--accent);color:var(--on-accent)}
   .tool-search{flex:1;min-width:150px}
   .match-nav{display:none;align-items:center;gap:2px;font-size:13px;color:var(--ink2)}
   .match-nav.show{display:flex}
@@ -191,7 +201,7 @@
   .parayan-day{display:flex;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px;align-items:flex-start}
   .parayan-day.today{border-color:var(--accent);box-shadow:var(--shadow)}
   .parayan-day .dow{flex:none;width:58px;text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px 0}
-  .parayan-day.today .dow{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .parayan-day.today .dow{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
   .parayan-day .dow b{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
   .parayan-day .dow span{font-family:var(--serif);font-size:19px}
   .parayan-day h3{margin:2px 0 4px;font-family:var(--serif);font-size:16.5px}
@@ -199,7 +209,7 @@
   .parayan-day .acts{margin-left:auto;display:flex;flex-direction:column;gap:6px;flex:none}
   .checkbtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--soft);display:grid;place-items:center;color:var(--faint)}
   .checkbtn svg{width:20px;height:20px}
-  .checkbtn.done{background:var(--good);border-color:var(--good);color:#fff}
+  .checkbtn.done{background:var(--good);border-color:var(--good);color:var(--on-accent)}
   .aarti-grid{display:grid;grid-template-columns:1fr;gap:14px}
   @media(min-width:680px){.aarti-grid{grid-template-columns:1fr 1fr}}
   .aarti-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;position:relative}
@@ -208,7 +218,7 @@
   .aarti-card h3{font-family:var(--serif);font-size:19px;margin:4px 0 6px}
   .aarti-card p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.6}
   .aarti-card .tag{position:absolute;top:16px;right:16px;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
-    background:var(--accent);color:#fff;border-radius:999px;padding:4px 9px}
+    background:var(--accent);color:var(--on-accent);border-radius:999px;padding:4px 9px}
   .assurance{display:flex;gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:17px 18px;margin-bottom:10px;width:100%;text-align:left;align-items:flex-start}
   .assurance .n{font-family:var(--serif);font-size:22px;color:var(--gold);flex:none;width:34px;text-align:center}
   .assurance p{margin:3px 0 0;font-family:var(--serif);font-size:17.5px;line-height:1.55}
@@ -216,8 +226,8 @@
   .assurance .today-tag{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
   /* ---------- bottom nav ---------- */
   .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:1px solid var(--line);
-    display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:var(--bottom-pad)}
-  .bottomnav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;font-size:10.5px;font-weight:650;color:var(--faint);min-height:56px}
+    display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:var(--bottom-pad)}
+  .bottomnav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;font-size:11px;font-weight:650;color:var(--faint);min-height:56px}
   .bottomnav button svg{width:21px;height:21px}
   .bottomnav button.on{color:var(--accent)}
   /* ---------- sheets & overlay ---------- */
@@ -230,7 +240,7 @@
   .sheet h2{font-family:var(--serif);font-size:20px;margin:0 0 16px}
   .set-row{margin-bottom:18px}
   .set-row>span{display:block;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:9px}
-  .theme-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .theme-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
   .theme-opts button{border:1px solid var(--line);border-radius:14px;padding:12px 6px;font-weight:650;font-size:13.5px;min-height:64px}
   .theme-opts button i{display:block;width:26px;height:26px;border-radius:50%;margin:0 auto 7px;border:1px solid var(--line)}
   .theme-opts button.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
@@ -240,7 +250,7 @@
   .switch-row p{margin:0;font-size:14.5px}
   .switch-row small{display:block;color:var(--faint);font-size:12.5px;margin-top:2px}
   .switch{width:54px;height:32px;border-radius:99px;background:var(--line);position:relative;flex:none;min-height:32px}
-  .switch:after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+  .switch:after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--knob);transition:left .2s;box-shadow:0 1px 4px rgba(0,0,0,.25)}
   .switch.on{background:var(--accent)}
   .switch.on:after{left:25px}
   .overlay{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(30,20,10,.5);padding:20px}
@@ -252,15 +262,15 @@
   .done-card .streak-line{font-weight:750;color:var(--accent);font-size:16px}
   .done-actions{display:flex;flex-direction:column;gap:10px;margin-top:20px}
   .done-actions .btn{justify-content:center}
-  .toast{position:fixed;left:50%;bottom:calc(84px + var(--bottom-pad));transform:translate(-50%,16px);z-index:70;
-    background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:13px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);text-align:center}
-  @media(min-width:920px){.toast{bottom:28px}}
+  .toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-16px);z-index:200;
+    background:var(--ink);color:var(--bg);padding:13px 18px;border-radius:14px;font-size:14.5px;font-weight:650;line-height:1.45;
+    opacity:0;pointer-events:none;transition:.25s;max-width:min(560px,calc(100vw - 32px));text-align:center;box-shadow:var(--shadow)}
   .toast.show{opacity:1;transform:translate(-50%,0)}
   @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
   /* deep polish */
   #topProgress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:90;transition:width .12s}
-  .skip{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;background:var(--accent);color:#fff;z-index:99}
+  .skip{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;background:var(--accent);color:var(--on-accent);z-index:99}
   .skip:focus{width:auto;height:auto;clip:auto;padding:10px 14px;left:0;top:0}
   .time-left{font-size:12.5px;color:var(--ink2);font-weight:650;white-space:nowrap}
   .prose mark.hl{background:color-mix(in srgb,var(--gold) 45%,transparent);border-radius:3px;padding:0 1px}
@@ -295,7 +305,6 @@
   .prose hr{border:0;border-top:1px solid var(--line);margin:2em auto;max-width:180px}
   .prose a{color:var(--accent)} .prose span{color:inherit!important;background:none!important}
   .prose img{max-width:100%;height:auto;border-radius:12px}
-  .bottomnav{grid-template-columns:repeat(7,1fr)} .bottomnav button{font-size:10px}
   .darshan-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:16px}
   .darshan-card .ph{position:relative;background:var(--soft);min-height:220px}
   .darshan-card img{width:100%;height:min(58vh,520px);object-fit:contain;object-position:center;background:#241a10;display:block}
@@ -333,7 +342,6 @@
   .darshan-nav .btn{border:1px solid rgba(234,217,189,.4);color:#ead9bd}
 
   /* polish round 2 */
-  .bottomnav{grid-template-columns:repeat(5,1fr)} .bottomnav button{font-size:11px}
   [hidden]{display:none!important}
   .listen-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
   .listen-row .btn{min-height:44px;padding:0 14px;font-size:14px}
@@ -382,6 +390,78 @@
   @media(min-width:920px) and (orientation:landscape){
     .shell{grid-template-columns:300px 1fr}.view{max-width:980px}.prose,.notes-box,.chapter-end,.prevnext{max-width:700px}
   }
+
+  /* ---------- dashboard home ---------- */
+  #view-today{max-width:1120px}
+  .dash-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+  .dash-head .subline{margin-bottom:0}
+  .sync-chip{margin-left:auto;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);
+    background:var(--paper);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:650;color:var(--ink2);min-height:44px;text-align:left}
+  .sync-chip:hover{border-color:var(--accent);color:var(--accent)}
+  .sync-chip i{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}
+  .sync-chip.ok i{background:var(--good)}
+  .sync-chip.err i{background:var(--bad)}
+  .dash-hero{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:16px}
+  @media(min-width:860px){.dash-hero{grid-template-columns:1.05fr .95fr;align-items:start}}
+  .dash-stack{display:grid;gap:16px;align-content:start}
+  .dash-stack .today-card,.dash-stack .blessing{margin-bottom:0}
+  .dash-darshan{margin-bottom:0;display:flex;flex-direction:column}
+  .dash-darshan .ph{flex:1;display:flex}
+  .dash-darshan img{height:300px;object-fit:cover;object-position:center 20%}
+  @media(min-width:860px){.dash-darshan img{height:min(48vh,440px)}}
+  .blessing .blessing-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .blessing .blessing-actions .btn{min-height:44px;font-size:14px;padding:0 14px}
+  @media(max-width:859px){
+    .dash-stack{display:contents}
+    .dash-hero .today-card{order:1}.dash-hero .dash-darshan{order:2}.dash-hero .blessing{order:3}
+    .sync-chip{margin-left:0}
+  }
+  .dash-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+  @media(min-width:860px){.dash-tiles{grid-template-columns:repeat(8,1fr)}}
+  .tile{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;background:var(--paper);
+    border:1px solid var(--line);border-radius:16px;padding:15px 6px 13px;min-height:92px}
+  .tile:hover{border-color:var(--accent)}
+  .tile .ic{width:44px;height:44px;border-radius:50%;background:var(--soft);border:1px solid var(--line);
+    display:grid;place-items:center;color:var(--accent)}
+  .tile .ic svg{width:21px;height:21px}
+  .tile b{font-size:13px;line-height:1.25}
+  .tile span.sub{font-size:11px;color:var(--faint);line-height:1.35;display:none}
+  @media(min-width:860px){.tile span.sub{display:block}.tile{min-height:118px}}
+  .dash-grid3{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:16px}
+  @media(min-width:680px){.dash-grid3{grid-template-columns:1fr 1fr}}
+  @media(min-width:1080px){.dash-grid3{grid-template-columns:1fr 1fr 1fr}}
+  .dash-grid2{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:16px}
+  @media(min-width:860px){.dash-grid2{grid-template-columns:1fr 1fr}}
+  .aarti-times{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .at-row{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+  .at-row b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .at-row span{font-family:var(--serif);font-size:15px;color:var(--accent)}
+  .at-row.next{border-color:var(--accent);background:var(--paper);box-shadow:inset 0 0 0 1px var(--accent)}
+  .at-row .next-tag{font-family:var(--sans);font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+  .quote-day blockquote{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.55;margin:6px 0 0}
+  .quote-day cite{display:block;margin-top:10px;font-style:normal;font-size:12.5px;color:var(--faint);line-height:1.5}
+  .quote-day .blessing-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .quote-day .btn{min-height:44px;font-size:14px;padding:0 14px}
+  .kept-line{font-size:14px;color:var(--ink2);line-height:1.6;margin:14px 0 0}
+  .kept-line b{color:var(--ink)}
+  .rail-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 14px}
+  .rail-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px;border-radius:12px;
+    font-size:11px;font-weight:650;color:var(--ink2);border:1px solid transparent;min-height:54px}
+  .rail-nav button svg{width:19px;height:19px}
+  .rail-nav button:hover{background:var(--soft)}
+  .rail-nav button.on{color:var(--accent);background:var(--paper);border-color:var(--line)}
+  .sync-banner{border-radius:14px;padding:13px 15px;font-size:14px;line-height:1.55;margin:0 0 14px;
+    background:var(--soft);border:1px solid var(--line);color:var(--ink2)}
+  .sync-banner b{color:var(--ink)}
+  .sync-banner.success{background:color-mix(in srgb,var(--good) 16%,var(--paper));border-color:var(--good);color:var(--ink)}
+  .sync-banner.error{background:color-mix(in srgb,var(--bad) 12%,var(--paper));border-color:var(--bad);color:var(--ink)}
+  .sync-banner.loading{border-color:var(--gold);color:var(--ink)}
+  .spinner{display:inline-block;width:16px;height:16px;border-radius:50%;flex:none;
+    border:2px solid color-mix(in srgb,currentColor 35%,transparent);border-top-color:currentColor;
+    animation:spin .7s linear infinite;vertical-align:-3px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .btn[disabled]{opacity:.65}
+  #pairInput[disabled]{opacity:.6}
   @media print{
     .topbar,.bottomnav,.rail,.reader-tools,.prevnext,.notes-box,.end-actions,.keys-hint,.toast,.selbar{display:none!important}
     body{background:#fff;color:#000}.app,.shell{display:block;height:auto}.main{overflow:visible}
@@ -410,6 +490,12 @@
   <div class="shell">
     <aside class="rail" aria-label="Chapters">
       <div class="rail-head">
+        <nav class="rail-nav" aria-label="Main">
+          <button data-nav="today"><span data-icon="home"></span>Today</button>
+          <button data-nav="read"><span data-icon="book"></span>Read</button>
+          <button data-nav="darshan"><span data-icon="image"></span>Darshan</button>
+          <button data-nav="more"><span data-icon="list"></span>More</button>
+        </nav>
         <h2>Chapters</h2>
         <p id="railProgress"></p>
         <label class="searchbox"><span data-icon="search"></span>
@@ -420,23 +506,47 @@
     </aside>
 
     <main class="main" id="main">
-      <!-- TODAY -->
+      <!-- TODAY · dashboard -->
       <section class="view" id="view-today">
-        <p class="dateline" id="dateline"></p>
-        <h2 class="greeting" id="greeting">Om Sai Ram, Balaji</h2>
-        <p class="subline" id="todaySub"></p>
-
-        <div class="blessing">
-          <p class="k">Today's assurance · <span id="blessingNo"></span> of 11</p>
-          <blockquote id="blessingText"></blockquote>
-          <cite>— Shri Sai Baba's eleven assurances</cite><div style="margin-top:14px"><button class="btn btn-soft" id="blessingQuote">Share quote card</button></div>
+        <div class="dash-head">
+          <div style="min-width:0">
+            <p class="dateline" id="dateline"></p>
+            <h2 class="greeting" id="greeting">Om Sai Ram, Balaji</h2>
+            <p class="subline" id="todaySub"></p>
+          </div>
+          <button class="sync-chip" id="syncChip" data-open-sync aria-label="Sync status — tap to open pairing">
+            <i aria-hidden="true"></i><span id="syncChipText">Checking sync…</span>
+          </button>
         </div>
 
-        <div class="darshan-card" id="dailyDarshan"></div>
+        <div class="dash-hero">
+          <div class="darshan-card dash-darshan" id="dailyDarshan"></div>
+          <div class="dash-stack">
+            <div class="today-card" id="todayCard"></div>
+            <div class="blessing">
+              <p class="k">Today's assurance · <span id="blessingNo"></span> of 11</p>
+              <blockquote id="blessingText"></blockquote>
+              <cite>— Shri Sai Baba's eleven assurances</cite>
+              <div class="blessing-actions">
+                <button class="btn btn-soft" id="blessingQuote">Share quote card</button>
+                <button class="btn btn-soft" data-go="assurances">All eleven</button>
+              </div>
+            </div>
+          </div>
+        </div>
 
-        <div class="today-card" id="todayCard"></div>
+        <nav class="dash-tiles" aria-label="Everything in the app">
+          <button class="tile" data-go="chapters"><span class="ic" data-icon="list"></span><b>Chapters</b><span class="sub">All 48 sections</span></button>
+          <button class="tile" data-go="darshan"><span class="ic" data-icon="image"></span><b>Darshan</b><span class="sub">13 archival photos</span></button>
+          <button class="tile" data-go-quotes><span class="ic" data-icon="quote"></span><b>Quotes</b><span class="sub">Baba's words &amp; leelas</span></button>
+          <button class="tile" data-go="aarti"><span class="ic" data-icon="bell"></span><b>Aarti</b><span class="sub">Four aartis a day</span></button>
+          <button class="tile" data-go="parayan"><span class="ic" data-icon="calendar"></span><b>Parayan</b><span class="sub">Whole book in 7 days</span></button>
+          <button class="tile" data-go-more="journal"><span class="ic" data-icon="pen"></span><b>Journal</b><span class="sub">Reflections &amp; favourites</span></button>
+          <button class="tile" data-go-more="plans"><span class="ic" data-icon="target"></span><b>Plans</b><span class="sub">Pace &amp; finish date</span></button>
+          <button class="tile" data-open-sync><span class="ic" data-icon="sync"></span><b>Sync</b><span class="sub">Mac &amp; tablet together</span></button>
+        </nav>
 
-        <div class="grid2">
+        <div class="dash-grid3">
           <div class="card">
             <h3>Your reading</h3>
             <p class="hint">48 sections — Chapters 1 to 51, with the Epilogue and Aarti.</p>
@@ -449,14 +559,20 @@
               <div class="stats">
                 <div class="stat"><b id="statDone">0</b><span>sections read</span></div>
                 <div class="stat"><b id="statStreak">0</b><span>day streak</span></div>
-                <div class="stat"><b id="statLeft">48</b><span>days to finish</span></div>
+                <div class="stat"><b id="statLeft">48</b><span>sections left</span></div>
               </div>
             </div>
           </div>
           <div class="card">
-            <h3>Last four weeks</h3>
-            <p class="hint">A chapter a day, quietly kept.</p>
+            <h3>This week</h3>
+            <p class="hint" id="weeklySummary">A chapter a day, quietly kept.</p>
             <div class="cal" id="streakCal"></div>
+          </div>
+          <div class="card">
+            <h3 id="nextAartiTitle">Next aarti</h3>
+            <p class="hint" id="nextAartiText"></p>
+            <div class="aarti-times" id="aartiTimes"></div>
+            <div style="margin-top:14px"><button class="btn btn-soft" data-go="aarti">All aartis</button></div>
           </div>
         </div>
 
@@ -466,17 +582,16 @@
           <div class="weekstrip" id="weekStrip"></div>
         </div>
 
-        <div class="card">
-          <div class="next-aarti">
-            <div class="bell-ic" data-icon="bell"></div>
-            <div style="flex:1;min-width:0">
-              <h3 id="nextAartiTitle">Next aarti</h3>
-              <p class="hint" style="margin:0" id="nextAartiText"></p>
-            </div>
-            <button class="btn btn-soft" data-go="aarti">All aartis</button>
+        <div class="dash-grid2">
+          <div class="card quote-day" id="quoteDay"></div>
+          <div class="card">
+            <h3>Recently read</h3>
+            <p class="hint">Pick up any chapter you opened lately.</p>
+            <div class="recent-row" id="recentRow"></div>
+            <p class="kept-line" id="keptSummary"></p>
+            <div style="margin-top:12px"><button class="btn btn-soft" data-go-more="journal">Open journal</button></div>
           </div>
         </div>
-        <div class="card" style="margin-top:16px"><h3>Recently read</h3><p class="hint">Pick up any chapter you opened lately.</p><div class="recent-row" id="recentRow"></div></div>
         <p class="sample-note"><span id="sampleNoteText">Preview with sample progress and sample chapter text — your real text and place load from your app files.</span>
           <button id="resetSample">Start fresh</button></p>
       </section>
@@ -502,7 +617,7 @@
             <span class="time-left" id="timeLeft" aria-live="off"></span><button class="iconbtn" id="favBtn" aria-label="Favourite this chapter (F)" title="Favourite (F)"></button><button class="iconbtn" id="bookmarkBtn" aria-label="Bookmark this chapter (B)" title="Bookmark (B)"></button>
           </div>
           <div class="listen-row" aria-label="Listen and ambience">
-            <button class="btn btn-primary" id="ttsBtn">▶ Listen to chapter</button>
+            <button class="btn btn-primary" id="ttsBtn">Listen to chapter</button>
             <button class="btn btn-soft" id="ttsStop" hidden>Stop</button>
             <div class="seg" role="group" aria-label="Listening speed">
               <button data-tts-rate="0.85">0.85×</button><button data-tts-rate="1" class="on">1×</button><button data-tts-rate="1.15">1.15×</button>
@@ -559,7 +674,7 @@
           <input id="darshanSearch" type="search" placeholder="Search Baba's words & leelas — try “saburi” or “udi”…" aria-label="Search quotes and leelas">
         </label>
         <div class="gallery" id="darshanGallery"></div>
-        <div class="page-head"><h2>Baba's words</h2>
+        <div class="page-head" id="quotesHead"><h2>Baba's words</h2>
           <p>Sayings as recorded in the Satcharitra where the chapter is known; traditional attributions are labelled as such.</p></div>
         <div id="quoteList"></div>
         <div class="page-head" style="margin-top:26px"><h2>Leelas to revisit</h2>
@@ -595,9 +710,10 @@
   <h2>Reading settings</h2>
   <div class="set-row"><span>Theme</span>
     <div class="theme-opts" id="themeOpts">
-      <button data-theme-set="sepia"><i style="background:#f3ead9"></i>Sepia</button>
-      <button data-theme-set="light"><i style="background:#ffffff"></i>Light</button>
-      <button data-theme-set="night"><i style="background:#211a15"></i>Night</button>
+      <button data-theme-set="parchment"><i style="background:#f4ecdb"></i>Sacred Parchment</button>
+      <button data-theme-set="dusk"><i style="background:#34251a"></i>Dwarakamai Dusk</button>
+      <button data-theme-set="midnight"><i style="background:#182236"></i>Midnight Shirdi</button>
+      <button data-theme-set="slate"><i style="background:#eef0f2"></i>Modern Slate</button>
     </div>
   </div>
   <div class="set-row"><span>Text size · <b id="fontSizeLabel"></b></span>
@@ -631,15 +747,17 @@
     <button class="switch" id="largeSwitch" role="switch" aria-checked="false" aria-label="Large text"></button></div>
   
   <div class="set-row" id="syncPanel"><span>Sync · Mac &amp; tablet</span>
-    <p class="sync-status" style="margin:0 0 10px">Continue where you left off on either device. Only reading progress syncs — chapter, place, streak, bookmarks, highlights, notes and settings. No account, no password.</p>
+    <p class="sync-status" style="margin:0 0 12px">Continue where you left off on either device. Only reading progress syncs — chapter, place, streak, bookmarks, highlights, notes and settings. No account, no password.</p>
+    <div class="sync-banner idle" id="syncBanner" role="status" aria-live="polite">Checking pairing…</div>
+    <p class="sync-status" style="margin:0 0 8px"><b>This device's code</b> — enter this on your other device, or enter its code below.</p>
     <div class="sync-code" id="syncCode" aria-label="Your pairing code">······</div>
     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
       <button class="btn btn-soft" id="copyCodeBtn" style="flex:1;justify-content:center">Copy code</button>
       <button class="btn btn-soft" id="newCodeBtn" style="flex:1;justify-content:center">New code</button>
     </div>
-    <label style="display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:16px 0 8px" for="pairInput">Pair another device</label>
+    <label style="display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:16px 0 8px" for="pairInput">Pair with your other device</label>
     <div style="display:flex;gap:8px">
-      <input id="pairInput" maxlength="6" placeholder="Enter 6-char code" autocomplete="off" style="flex:1;min-width:0;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 12px;font:inherit;color:var(--ink);text-transform:uppercase;letter-spacing:.18em">
+      <input id="pairInput" maxlength="9" placeholder="Enter code from Mac" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Pairing code from your other device" style="flex:1;min-width:0;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 12px;font:inherit;color:var(--ink);text-transform:uppercase;letter-spacing:.18em">
       <button class="btn btn-primary" id="pairBtn">Pair</button>
     </div>
     <label style="display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:16px 0 8px" for="deviceName">This device</label>
@@ -682,7 +800,7 @@
     <button class="btn" id="darshanPrev">← Previous</button>
     <button class="btn" id="darshanBell">Ring the bell</button>
     <button class="btn" id="darshanNext">Next →</button>
-    <button class="btn" id="darshanSlideshow" aria-pressed="false">▶ Slideshow</button>
+    <button class="btn" id="darshanSlideshow" aria-pressed="false">Slideshow</button>
     <button class="btn" id="darshanWallpaper" aria-pressed="false">Wallpaper view</button>
     <a class="btn" id="darshanDownload" href="#" download>Download photo</a>
     <button class="btn" id="darshanClose">Close</button>
@@ -709,7 +827,14 @@ var ICONS = {
   chevU:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m18 15-6-6-6 6"/></svg>',
   chevD:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>',
   x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
-  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>'
+  play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>',
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>',
+  image:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 18 5.5-5.5 3 3L17 11l3 3"/></svg>',
+  quote:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8c-3 .6-5 2.8-5 6v2h5v-6H7.5C7.8 8.9 8.8 8.2 10 8z"/><path d="M20 8c-3 .6-5 2.8-5 6v2h5v-6h-2.5c.3-1.1 1.3-1.8 2.5-2z"/></svg>',
+  pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
+  sync:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>'
 };
 document.querySelectorAll("[data-icon]").forEach(function(el){ el.innerHTML = ICONS[el.dataset.icon] || ""; });
 document.getElementById("bellBtn").innerHTML = ICONS.bell;
@@ -920,8 +1045,8 @@ var $ = function(id){ return document.getElementById(id); };
 var main = $("main");
 function esc(s){ return s.replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 var toastTimer;
-function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show");
-  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show");},2600); }
+function toast(msg,ms){ var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show");},ms||3000); }
 
 
 /* ============ legacy import + persistence ============
@@ -965,8 +1090,8 @@ function refListToSet(list){
   list.forEach(function(v){ var i=chapterRefToIndex(v,assumeIndex); if(i!=null) out.add(i); });
   return out;
 }
-var THEME_FROM_LEGACY={parchment:"sepia",sepia:"sepia",midnight:"night",dark:"night",night:"night",slate:"light",light:"light"};
-var THEME_TO_LEGACY={sepia:"parchment",night:"midnight",light:"slate"};
+var THEME_FROM_LEGACY={parchment:"parchment",sepia:"parchment",dusk:"dusk",midnight:"midnight",dark:"midnight",night:"midnight",slate:"slate",light:"slate"};
+var THEME_TO_LEGACY={parchment:"parchment",dusk:"dusk",midnight:"midnight",slate:"slate"};
 function todayKey(d){ d=d||new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function importLegacy(){
   var legacy=lsGet(LS_LEGACY), fav=lsGet(LS_FAV), refl=lsGet(LS_REFL), revamp=lsGet(LS_REVAMP);
@@ -988,7 +1113,7 @@ function importLegacy(){
       state.bell=st.bell!==false; state.reminder=st.reminder||state.reminder;
       state.autoNight=!!st.autoNight; state.fontFam=st.fontFam||state.fontFam;
       state.large=!!st.large; state.wake=!!st.wake; state.plan=st.plan||state.plan; state.customPerDay=+st.customPerDay||2; state.graceWeek=st.graceWeek||null; state.graceUsed=!!st.graceUsed; state.ttsRate=+st.ttsRate||1;
-      if(st.theme) document.documentElement.dataset.theme=st.theme; }
+      if(st.theme) document.documentElement.dataset.theme=THEME_FROM_LEGACY[String(st.theme).toLowerCase()]||"parchment"; }
     state.savedSync=revamp.sync||null;
     state.legacyImported=!!legacy;
     if(legacy){ /* old build may have been used since: union, never lose */
@@ -1068,6 +1193,7 @@ function saveState(){
       reminder:state.reminder,autoNight:state.autoNight,fontFam:state.fontFam,
       large:state.large,wake:state.wake,plan:state.plan,customPerDay:state.customPerDay,graceWeek:state.graceWeek,graceUsed:state.graceUsed,ttsRate:state.ttsRate,theme:document.documentElement.dataset.theme},
     sync:state.sync?{code:state.sync.code,device:state.sync.device,auto:state.sync.auto,
+      paired:!!state.sync.paired,peer:state.sync.peer||null,
       lastSynced:state.sync.lastSynced,updatedAt:state.sync.updatedAt,
       positionUpdatedAt:state.sync.positionUpdatedAt}:null});
   /* legacy shape, preserving unknown fields, for rollback */
@@ -1116,8 +1242,8 @@ $("bellBtn").addEventListener("click",function(){ ringBell(1); toast("Om Sai Ram
 
 /* ============ navigation ============ */
 var NAV = [
- ["today","Today","sun"],["read","Read","book"],["chapters","Chapters","list"],
- ["darshan","Darshan","heart"],["more","More","list"]
+ ["today","Today","home"],["read","Read","book"],["chapters","Chapters","list"],
+ ["darshan","Darshan","image"],["more","More","list"]
 ];
 $("bottomNav").innerHTML = NAV.map(function(n){
   return '<button data-nav="'+n[0]+'">'+ICONS[n[2]]+'<span>'+n[1]+'</span></button>';
@@ -1137,7 +1263,16 @@ document.querySelectorAll("[data-nav]").forEach(function(b){
   b.addEventListener("click",function(){ go(b.dataset.nav); });
 });
 document.addEventListener("click",function(e){
-  var g=e.target.closest("[data-go]"); if(g) go(g.dataset.go);
+  var g=e.target.closest("[data-go]"); if(g){ go(g.dataset.go); return; }
+  var q=e.target.closest("[data-go-quotes]");
+  if(q){ go("darshan"); setTimeout(function(){ var h=$("quotesHead");
+    if(h) h.scrollIntoView({behavior:"smooth",block:"start"}); },60); return; }
+  var m=e.target.closest("[data-go-more]");
+  if(m){ go("more"); setTimeout(function(){ var t=$("more-"+m.dataset.goMore);
+    if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); },60); return; }
+  var sy=e.target.closest("[data-open-sync]");
+  if(sy){ openSettings(); setTimeout(function(){ var sp=$("syncPanel");
+    if(sp) sp.scrollIntoView({behavior:"smooth",block:"start"}); },90); }
 });
 
 /* ============ chapter list ============ */
@@ -1211,7 +1346,47 @@ function renderToday(){
     cal+='<i class="'+(isDone?"done":"")+(i===27?" today":"")+'" title="'+d.toLocaleDateString("en-IN",{day:"numeric",month:"short"})+'">'+d.getDate()+'</i>';
   }
   $("streakCal").innerHTML=cal;
-  renderWeekStrip(); renderNextAarti(); renderDailyDarshan();
+  renderWeekStrip(); renderNextAarti(); renderDailyDarshan(); renderDashExtras();
+}
+
+/* dashboard: quote of the day, aarti times, weekly summary, kept things */
+function renderDashExtras(){
+  var q=QUOTES[dailyQuoteIdx()], qd=$("quoteDay");
+  if(qd){
+    qd.innerHTML='<h3>Baba\'s words today</h3>'
+      +'<blockquote>\u201c'+esc(q.text)+'\u201d</blockquote>'
+      +'<cite>— '+esc(q.source)+'</cite>'
+      +'<div class="blessing-actions"><button class="btn btn-soft" id="quoteDayShare">Share quote card</button>'
+      +'<button class="btn btn-soft" data-go-quotes>All quotes &amp; leelas</button></div>';
+    $("quoteDayShare").addEventListener("click",function(){
+      showQuote(q.text,"Shri Sai Baba · "+q.source); });
+  }
+  var at=$("aartiTimes");
+  if(at){ var nx=nextAarti().a;
+    at.innerHTML=AARTIS.map(function(a){
+      return '<div class="at-row'+(a===nx?" next":"")+'"><b>'+esc(a.name)
+        +(a===nx?' <span class="next-tag">· next</span>':"")+'</b><span>'+esc(a.time)+'</span></div>';
+    }).join("");
+  }
+  var ws=$("weeklySummary");
+  if(ws){
+    var weekRead=0; for(var i=21;i<=27;i++) if(state.calDone.has(i)||(i===27&&state.todayDone)) weekRead++;
+    var remaining=48-state.completed.size;
+    var pace=(typeof planPace==="function"&&typeof PLANS!=="undefined")?planPace():1;
+    var finish=new Date(); finish.setDate(finish.getDate()+Math.max(0,Math.ceil(remaining/pace)-1));
+    ws.textContent=weekRead+" of the last 7 days read · "+state.streak+"-day streak"
+      +(remaining?(" · at your current pace you finish "+finish.toLocaleDateString("en-IN",{day:"numeric",month:"long"})+".")
+                 :" · the whole book is read. Om Sai Ram.");
+  }
+  var ks=$("keptSummary");
+  if(ks){
+    var refl=Object.keys(state.notes).filter(function(i){return state.notes[i];}).length;
+    var hl=0; Object.keys(state.highlights).forEach(function(i){ hl+=(state.highlights[i]||[]).length; });
+    ks.innerHTML="Kept so far: <b>"+state.bookmarks.size+"</b> bookmark"+(state.bookmarks.size===1?"":"s")
+      +" · <b>"+state.favorites.size+"</b> favourite chapter"+(state.favorites.size===1?"":"s")
+      +" · <b>"+refl+"</b> reflection"+(refl===1?"":"s")
+      +" · <b>"+hl+"</b> highlighted passage"+(hl===1?"":"s")+".";
+  }
 }
 function parayanTodayIdx(){
   /* Thu=0 ... Wed=6 ; JS getDay: Sun0..Sat6 */
@@ -1352,24 +1527,18 @@ var LEELAS=[
 function dailyDarshanIdx(){ return dayOfYear(new Date())%DARSHAN.length; }
 function dailyQuoteIdx(){ return dayOfYear(new Date())%QUOTES.length; }
 function renderDailyDarshan(){
-  var d=DARSHAN[dailyDarshanIdx()], q=QUOTES[dailyQuoteIdx()];
+  var d=DARSHAN[dailyDarshanIdx()];
   $("dailyDarshan").innerHTML=
     '<div class="ph"><div class="ph-fallback">ॐ</div>'
     +'<img src="'+d.src+'" alt="'+esc(d.alt)+'" onerror="this.classList.add(\'img-missing\')"></div>'
     +'<div class="cap"><p class="k">Today\'s darshan</p><h3>'+esc(d.title)+'</h3>'
     +'<p>'+esc(d.caption)+'</p>'
-    +'<p class="daily-quote">“'+esc(q.text)+'”</p>'
-    +'<p class="credit">'+esc(q.source)+'</p>'
     +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">'
     +'<button class="btn btn-primary" id="dailyDarshanOpen">Full-screen darshan</button>'
-    +'<button class="btn btn-soft" data-go="darshan">Gallery &amp; Baba\'s words</button>'
-    +'<button class="btn btn-soft" id="dailyWallpaper">Wallpaper view</button>'
-    +'<a class="btn btn-soft" href="'+d.src+'" download>Download photo</a>'
-    +'<button class="btn btn-soft" id="dailyQuoteShare">Share quote card</button></div>'
+    +'<button class="btn btn-soft" data-go="darshan">Gallery</button>'
+    +'<a class="btn btn-soft" href="'+d.src+'" download>Download photo</a></div>'
     +'<p class="credit">'+esc(d.credit)+' · <a href="'+d.source+'" target="_blank" rel="noopener noreferrer">source</a></p></div>';
   $("dailyDarshanOpen").addEventListener("click",function(){ openDarshan(dailyDarshanIdx()); });
-  $("dailyWallpaper").addEventListener("click",function(){ openDarshan(dailyDarshanIdx()); setWallpaper(true); });
-  $("dailyQuoteShare").addEventListener("click",function(){ showQuote(q.text,"Shri Sai Baba · "+q.source); });
 }
 var darshanAt=0;
 function openDarshan(i){
@@ -1870,10 +2039,10 @@ document.querySelectorAll("[data-fontfam]").forEach(function(b){ b.addEventListe
   toast(b.textContent+" typeface"); }); });
 $("reminderTime").addEventListener("change",function(){ state.reminder=this.value; toast("Daily reminder set for "+this.value+" (fires in your app shell)"); });
 function applyAutoNight(){ if(!state.autoNight) return; var h=new Date().getHours();
-  document.documentElement.dataset.theme=(h>=19||h<6)?"night":"sepia"; syncSettings(); }
+  document.documentElement.dataset.theme=(h>=19||h<6)?"midnight":"parchment"; syncSettings(); }
 $("autoNightSwitch").addEventListener("click",function(){ state.autoNight=!state.autoNight;
   this.classList.toggle("on",state.autoNight); this.setAttribute("aria-checked",state.autoNight);
-  if(state.autoNight){ applyAutoNight(); toast("Auto night on — night 7 PM to 6 AM"); } else toast("Auto night off"); });
+  if(state.autoNight){ applyAutoNight(); toast("Auto night on — Midnight Shirdi 7 PM to 6 AM"); } else toast("Auto night off"); });
 var wakeLock=null;
 $("wakeSwitch").addEventListener("click",function(){
   var btn=this; state.wake=!state.wake;
@@ -1950,7 +2119,7 @@ state.sync={code:(savedSync.code||genCode()).toUpperCase(),
   auto:savedSync.auto!==false,lastSynced:savedSync.lastSynced||null,
   queue:0,updatedAt:savedSync.updatedAt||Date.now(),
   positionUpdatedAt:savedSync.positionUpdatedAt||0,
-  paired:!!savedSync.code,lastError:null,syncing:false};
+  paired:!!savedSync.code,peer:savedSync.peer||null,lastError:null,syncing:false};
 var syncTimer=null, retryTimer=null, lastHash="", lastPosKey="";
 function syncSnapshot(){
   return {currentChapter:state.current,todayIndex:state.todayIndex,
@@ -2022,7 +2191,7 @@ function mergeSyncState(d){
         document.documentElement.style.setProperty("--read-lh",state.lineHeight); }
       state.bell=st.bell!==false; state.reminder=st.reminder||state.reminder;
       state.autoNight=!!st.autoNight; state.fontFam=st.fontFam||state.fontFam;
-      if(st.theme) document.documentElement.dataset.theme=st.theme; }
+      if(st.theme) document.documentElement.dataset.theme=THEME_FROM_LEGACY[String(st.theme).toLowerCase()]||document.documentElement.dataset.theme; }
   } else if(d.resume&&typeof d.resume==="object"){
     /* keep local place, but don't lose the other device's per-chapter marks */
     Object.keys(d.resume).forEach(function(k){
@@ -2037,26 +2206,60 @@ function mergeSyncState(d){
   lastHash=stateHash(); saveState();
   return true;
 }
+function syncTime(ts){
+  return ts?new Date(ts).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"}):null;
+}
+function setSyncBanner(kind,html){
+  var b=$("syncBanner"); if(!b) return;
+  b.className="sync-banner "+kind; b.innerHTML=html;
+}
+function placeSummary(){
+  return "Chapter "+CHAPTERS[state.current].n+" \u2014 "+CHAPTERS[state.current].title
+    +" · "+state.streak+"-day streak · "+state.completed.size+" of 48 sections read";
+}
 function renderSync(){
   $("syncCode").textContent=state.sync.code;
   if(document.activeElement!==$("deviceName")) $("deviceName").value=state.sync.device;
-  var last=state.sync.lastSynced?new Date(state.sync.lastSynced).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"}):null;
-  var q=state.sync.queue;
+  var last=syncTime(state.sync.lastSynced), q=state.sync.queue;
   $("syncStatus").innerHTML="<b>"+(navigator.onLine?"Online":"Offline")+"</b> · "
-    +(state.sync.syncing?"<b>Syncing…</b>":
+    +(state.sync.syncing?"<b>Syncing\u2026</b>":
       last?"Last synced: <b>"+last+"</b>":"<b>Not synced yet</b>")
     +(q>0?" · <b>"+q+" change"+(q>1?"s":"")+" queued</b>":" · Queue empty")
     +"<br>"+(state.sync.lastError
       ? "Couldn't reach the sync server ("+esc(state.sync.lastError)+") — your place is saved on this device and will retry automatically."
-      : "Sync server: apex-agile.vercel.app/api/sai-sync · code pairs Mac and tablet.")
+      : "Sync server: apex-agile.vercel.app/api/sai-sync · one code pairs Mac and tablet.")
     +(storageOK?"":"<br>Storage is unavailable in this preview, so progress lasts only for this session.");
   var sw=$("autoSyncSwitch"); sw.classList.toggle("on",state.sync.auto);
   sw.setAttribute("aria-checked",state.sync.auto);
+  /* persistent pairing status — stays on screen, not a passing popup */
+  var banner=$("syncBanner");
+  if(banner&&banner.classList.contains("idle")){
+    if(state.sync.paired&&state.sync.lastSynced)
+      banner.innerHTML="<b>Paired \u2713</b> Code <b>"+esc(state.sync.code)+"</b>"
+        +(state.sync.peer?" with <b>"+esc(state.sync.peer)+"</b>":"")
+        +" · last synced "+last+".<br>"+esc(placeSummary())+".";
+    else if(state.sync.paired)
+      banner.innerHTML="<b>Code saved:</b> <b>"+esc(state.sync.code)+"</b> — tap <b>Sync now</b> to confirm both devices meet on the server.";
+    else
+      banner.innerHTML="<b>Not paired yet.</b> On your Mac open Settings \u2192 Sync, tap <b>Sync now</b>, then enter its 6-character code below and tap <b>Pair</b>.";
+  }
+  /* dashboard chip */
+  var chip=$("syncChip"), chipText=$("syncChipText");
+  if(chip&&chipText){
+    chip.classList.toggle("ok",!!(state.sync.paired&&state.sync.lastSynced&&!state.sync.lastError));
+    chip.classList.toggle("err",!!state.sync.lastError);
+    chipText.textContent=state.sync.syncing?"Syncing\u2026"
+      :!navigator.onLine?"Offline · place saved here"
+      :state.sync.lastError?"Sync needs attention — tap"
+      :(state.sync.paired&&state.sync.lastSynced)
+        ?"Paired"+(state.sync.peer?" with "+state.sync.peer:"")+" · synced "+last
+        :"Not paired — tap to pair Mac & tablet";
+  }
 }
-function syncFetch(method,body){
+function syncFetch(method,body,code){
   var ctrl=("AbortController" in window)?new AbortController():null;
   var to=setTimeout(function(){ if(ctrl) ctrl.abort(); },15000);
-  var opts={method:method,headers:{"x-sync-code":state.sync.code},
+  var opts={method:method,headers:{"x-sync-code":code||state.sync.code},
     signal:ctrl?ctrl.signal:undefined};
   if(body){ opts.headers["Content-Type"]="application/json"; opts.body=JSON.stringify(body); }
   return fetch(SYNC_ENDPOINT,opts).then(function(r){
@@ -2070,42 +2273,139 @@ function scheduleRetry(){
   clearTimeout(retryTimer);
   retryTimer=setTimeout(function(){ if(state.sync.queue&&navigator.onLine) syncNow(false); },45000);
 }
+function syncErrorText(e){
+  if(e&&e.name==="AbortError") return "timed out after 15 seconds";
+  if(e&&e.message&&/server \d+/.test(e.message)) return e.message;
+  return "network unreachable";
+}
+function setBtnLoading(btn,on,label){
+  if(!btn) return;
+  btn.disabled=!!on;
+  if(on){ if(btn.dataset.label===undefined) btn.dataset.label=btn.innerHTML;
+    btn.innerHTML='<span class="spinner" aria-hidden="true"></span> '+label; }
+  else if(btn.dataset.label!==undefined){ btn.innerHTML=btn.dataset.label; delete btn.dataset.label; }
+}
+function hasRemoteState(d){
+  var remote=d&&(d.state||d);
+  return (remote&&(remote.completed||remote.currentChapter!=null||remote.notes))?remote:null;
+}
 function syncNow(manual){
-  if(state.sync.syncing) return;
-  if(!navigator.onLine){ state.sync.queue=Math.max(1,state.sync.queue); renderSync();
-    if(manual) toast("Offline — changes queued, will sync when you're back"); return; }
-  state.sync.syncing=true; renderSync();
-  syncFetch("GET").then(function(d){
-    var remote=d&&(d.state||d);
-    if(remote&&(remote.completed||remote.currentChapter!=null||remote.notes))
-      mergeSyncState(remote);
+  if(state.sync.syncing){
+    if(manual){ setSyncBanner("loading","<b>Sync already in progress\u2026</b> one moment.");
+      toast("Sync already in progress — one moment"); }
+    return Promise.resolve(false);
+  }
+  if(!navigator.onLine){
+    state.sync.queue=Math.max(1,state.sync.queue); renderSync();
+    if(manual){
+      setSyncBanner("error","<b>Offline — not synced.</b> Your place is saved on this device and will sync by itself when you are back online.");
+      toast("Offline — changes queued, will sync when you're back",5000);
+    }
+    return Promise.resolve(false);
+  }
+  state.sync.syncing=true;
+  if(manual){ setBtnLoading($("syncNowBtn"),true,"Syncing\u2026");
+    setSyncBanner("loading","<b>Syncing\u2026</b> checking the server for your other device's place, then saving this one."); }
+  renderSync();
+  return syncFetch("GET").then(function(d){
+    var remote=hasRemoteState(d);
+    if(remote){ if(d.device) state.sync.peer=d.device; mergeSyncState(remote); }
     var snap=syncSnapshot();
     return syncFetch("POST",{state:snap,updatedAt:snap.updatedAt,device:state.sync.device});
   }).then(function(){
     state.sync.syncing=false; state.sync.paired=true; state.sync.lastError=null;
     state.sync.lastSynced=Date.now(); state.sync.queue=0;
-    lastHash=stateHash(); saveState(); renderSync();
-    if(manual) toast("Synced — continue on your other device, Chapter "+CHAPTERS[state.current].n);
+    lastHash=stateHash(); saveState();
+    if(manual){
+      setBtnLoading($("syncNowBtn"),false);
+      setSyncBanner("success","<b>Synced \u2713</b> "+esc(placeSummary())
+        +" · "+syncTime(state.sync.lastSynced)+". Open the app on your other device and it continues from here.");
+      toast("Synced \u2713 "+placeSummary(),6000);
+    }
+    renderSync(); renderToday();
+    return true;
   }).catch(function(e){
     state.sync.syncing=false;
-    state.sync.lastError=(e&&e.name==="AbortError")?"timed out":((e&&e.message)||"network");
+    state.sync.lastError=syncErrorText(e);
     state.sync.queue=Math.max(1,state.sync.queue);
-    saveState(); renderSync(); scheduleRetry();
-    if(manual) toast("Sync server unreachable — queued, retrying automatically");
+    saveState(); scheduleRetry();
+    if(manual){
+      setBtnLoading($("syncNowBtn"),false);
+      setSyncBanner("error","<b>Sync failed</b> ("+esc(state.sync.lastError)+"). Nothing is lost — your place is saved on this device, queued, and retrying automatically. Check your connection and tap Sync now again.");
+      toast("Sync failed ("+state.sync.lastError+") — queued, retrying automatically",6000);
+    }
+    renderSync();
+    return false;
   });
 }
-function pullSync(manual){
-  if(!navigator.onLine){ renderSync(); return; }
-  syncFetch("GET").then(function(d){
-    var remote=d&&(d.state||d);
-    if(remote&&(remote.completed||remote.currentChapter!=null||remote.notes)){
-      mergeSyncState(remote);
-      state.sync.lastSynced=Date.now(); state.sync.lastError=null;
-      toast("Picked up where you left off"+(d.device?" on "+d.device:"")+" — Chapter "+CHAPTERS[state.current].n);
-    } else if(manual) toast("Nothing stored for this code yet — Sync now to save your place");
-    renderSync();
+/* Pairing verifies the code on the server BEFORE changing anything:
+   a wrong code can never overwrite this device or claim success. */
+var pairing=false;
+function pairWithCode(){
+  if(pairing) return;
+  if(state.sync.syncing){ toast("A sync is finishing — try Pair again in a moment",4000); return; }
+  var input=$("pairInput"), btn=$("pairBtn");
+  var raw=input.value.toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(raw.length!==6){
+    setSyncBanner("error","<b>Not paired.</b> That code has "+raw.length+" character"+(raw.length===1?"":"s")+" — the pairing code is exactly 6, like <b>K7M2QX</b>. Check the code on your Mac and try again.");
+    toast("Not paired — enter the full 6-character code from your Mac",5000);
+    input.focus(); return;
+  }
+  if(raw===state.sync.code){
+    setSyncBanner("error","<b>Not paired.</b> That is this device's own code. Enter the code shown on your <b>other</b> device instead.");
+    toast("Not paired — that's this device's own code",5000);
+    input.focus(); return;
+  }
+  if(!navigator.onLine){
+    setSyncBanner("error","<b>Not paired — you are offline.</b> Connect to the internet, then tap Pair again. Nothing was changed.");
+    toast("Not paired — offline. Connect and try again",5000);
+    return;
+  }
+  pairing=true; state.userTouched=true;
+  setBtnLoading(btn,true,"Pairing\u2026"); input.disabled=true;
+  setSyncBanner("loading","<b>Pairing\u2026</b> checking code <b>"+esc(raw)+"</b> on the sync server.");
+  toast("Pairing\u2026 checking code "+raw);
+  var oldCode=state.sync.code;
+  syncFetch("GET",null,raw).then(function(d){
+    var remote=hasRemoteState(d);
+    if(!remote){ var nf=new Error("not found"); nf.pairNotFound=true; throw nf; }
+    var peer=(d&&d.device)||"your other device";
+    state.sync.code=raw; state.sync.peer=peer;
+    mergeSyncState(remote); /* applies the other device's place here */
+    var snap=syncSnapshot();
+    return syncFetch("POST",{state:snap,updatedAt:snap.updatedAt,device:state.sync.device},raw)
+      .then(function(){ return peer; },
+            function(e){ e.pairedButUnconfirmed=true; e.peer=peer; throw e; });
+  }).then(function(peer){
+    pairing=false; setBtnLoading(btn,false); input.disabled=false; input.value="";
+    state.sync.paired=true; state.sync.lastSynced=Date.now();
+    state.sync.queue=0; state.sync.lastError=null;
+    lastHash=stateHash(); saveState(); renderSync(); renderToday(); renderReader();
+    setSyncBanner("success","<b>Paired \u2713 with "+esc(peer)+".</b> Pulled your place: "
+      +esc(placeSummary())+" · synced "+syncTime(state.sync.lastSynced)
+      +". Mac and tablet now continue together — just read on either.");
+    toast("Paired \u2713 with "+peer+" — "+placeSummary(),7000);
+    if(state.bell) ringBell(1);
   }).catch(function(e){
-    state.sync.lastError=(e&&e.message)||"network"; renderSync(); scheduleRetry();
+    pairing=false; setBtnLoading(btn,false); input.disabled=false;
+    if(e&&e.pairedButUnconfirmed){
+      state.sync.paired=true; state.sync.queue=1; state.sync.lastError=syncErrorText(e);
+      saveState(); renderSync(); renderToday(); scheduleRetry();
+      setSyncBanner("success","<b>Paired \u2713 with "+esc(e.peer)+"</b> and your place is pulled: "
+        +esc(placeSummary())+". Confirming back to the server hit a snag ("+esc(state.sync.lastError)
+        +") — it will retry automatically.");
+      toast("Paired \u2713 — "+placeSummary()+" (confirming to server in background)",7000);
+      return;
+    }
+    state.sync.code=oldCode; renderSync();
+    var reason=(e&&e.pairNotFound)
+      ? "No reading place found for code <b>"+esc(raw)+"</b>. On your Mac, open Settings \u2192 Sync, tap <b>Sync now</b> first so its place reaches the server, check the code there, then pair again. Nothing was changed on this device."
+      : "Couldn't reach the sync server ("+esc(syncErrorText(e))+"). Nothing was changed on this device — check your connection and tap Pair again.";
+    setSyncBanner("error","<b>Not paired.</b> "+reason);
+    toast("Not paired — "+(e&&e.pairNotFound
+      ? "no reading place found for code "+raw+". Sync on the Mac first, then pair again."
+      : "server unreachable ("+syncErrorText(e)+"). Nothing changed."),7000);
+    input.focus(); input.select();
   });
 }
 function markDirty(){
@@ -2139,14 +2439,18 @@ $("copyCodeBtn").addEventListener("click",function(){
 });
 $("newCodeBtn").addEventListener("click",function(){
   state.sync.code=genCode(); state.sync.lastSynced=null; state.sync.paired=false;
-  state.userTouched=true; saveState(); renderSync();
-  toast("New pairing code — enter it on your other device, then Sync now"); });
-$("pairBtn").addEventListener("click",function(){
-  var v=$("pairInput").value.trim().toUpperCase();
-  if(v.length!==6){ toast("Enter the 6-character code from your other device"); return; }
-  state.sync.code=v; state.userTouched=true; $("pairInput").value="";
-  saveState(); renderSync(); syncNow(true);
-  toast("Paired with code "+v+" — merging both devices' progress");
+  state.sync.peer=null; state.sync.lastError=null;
+  state.userTouched=true; saveState();
+  setSyncBanner("idle","<b>New code created.</b> Tap <b>Sync now</b> to save your place under it, then enter it on your other device and tap Pair there.");
+  renderSync();
+  toast("New pairing code "+state.sync.code+" — Sync now here, then Pair on the other device",6000); });
+$("pairBtn").addEventListener("click",pairWithCode);
+$("pairInput").addEventListener("input",function(){
+  var v=this.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
+  if(this.value!==v) this.value=v;
+});
+$("pairInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){ e.preventDefault(); pairWithCode(); }
 });
 $("deviceName").addEventListener("change",function(){
   state.sync.device=this.value.trim()||guessDevice(); state.userTouched=true;
@@ -2164,14 +2468,14 @@ if(state.sync.paired) syncNow(false); /* pull + merge + push on open */
 /* ============ polish round 2: darshan slideshow & wallpaper ============ */
 var slideshowTimer=null;
 function stopSlideshow(){ if(slideshowTimer){ clearInterval(slideshowTimer); slideshowTimer=null; }
-  var b=$("darshanSlideshow"); if(b){ b.textContent="▶ Slideshow"; b.setAttribute("aria-pressed","false"); } }
+  var b=$("darshanSlideshow"); if(b){ b.textContent="Slideshow"; b.setAttribute("aria-pressed","false"); } }
 function setWallpaper(on){ $("darshanFull").classList.toggle("wallpaper",!!on);
   var b=$("darshanWallpaper"); b.textContent=on?"Exit wallpaper view":"Wallpaper view";
   b.setAttribute("aria-pressed",on?"true":"false");
   if(on) toast("Wallpaper darshan — tap or hover for controls; Download photo saves it to set as your wallpaper"); }
 $("darshanSlideshow").addEventListener("click",function(){
   if(slideshowTimer){ stopSlideshow(); return; }
-  this.textContent="⏸ Slideshow"; this.setAttribute("aria-pressed","true");
+  this.textContent="Pause slideshow"; this.setAttribute("aria-pressed","true");
   slideshowTimer=setInterval(function(){ openDarshan(darshanAt+1); },6000);
   toast("Darshan slideshow — a new photograph every 6 seconds"); });
 $("darshanWallpaper").addEventListener("click",function(){
@@ -2185,7 +2489,7 @@ var tts={paras:[],at:0,playing:false,paused:false};
 function ttsVoice(){ try{ var vs=speechSynthesis.getVoices();
   return vs.filter(function(v){return /^en[-_]IN/i.test(v.lang);})[0]
       || vs.filter(function(v){return /^en/i.test(v.lang);})[0] || null; }catch(e){ return null; } }
-function ttsUI(){ $("ttsBtn").textContent=tts.playing?(tts.paused?"▶ Resume listening":"⏸ Pause listening"):"▶ Listen to chapter";
+function ttsUI(){ $("ttsBtn").innerHTML=tts.playing?(tts.paused?ICONS.play+" Resume listening":ICONS.pause+" Pause listening"):ICONS.play+" Listen to chapter";
   $("ttsStop").hidden=!tts.playing;
   $("ttsStatus").textContent=tts.playing?("Listening · part "+(tts.at+1)+" of "+tts.paras.length+" · "+state.ttsRate+"×"):"";
   document.querySelectorAll("[data-tts-rate]").forEach(function(b){
@@ -2357,7 +2661,7 @@ function renderMore(){
       : '<p class="hint">This week\'s grace day has been used — a fresh one comes on Monday.</p>')
     +'</div>'
 
-    +'<div class="page-head"><h2>Reading plan</h2><p>Pick a pace; your finish date follows from the '+remaining+' sections remaining. Today\'s chapter never changes until you read it.</p></div>'
+    +'<div class="page-head" id="more-plans"><h2>Reading plan</h2><p>Pick a pace; your finish date follows from the '+remaining+' sections remaining. Today\'s chapter never changes until you read it.</p></div>'
     +'<div class="plan-grid" style="margin-bottom:12px">'+PLANS.map(function(p){
         return '<button class="plan-card'+(state.plan===p.id?" on":"")+'" data-plan="'+p.id+'" aria-pressed="'+(state.plan===p.id)+'"><b>'+p.name+'</b><span>'+p.desc+'</span></button>'; }).join("")
     +'</div>'
@@ -2366,7 +2670,7 @@ function renderMore(){
     +'<input id="customPace" type="number" min="1" max="12" value="'+state.customPerDay+'" style="width:120px;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 12px;font:inherit;color:var(--ink)">'
     +'<p class="hint" style="margin:14px 0 0">At <b>'+pace+' section'+(pace>1?"s":"")+' a day</b>, you finish on <b>'+finishStr+'</b>'+(remaining?' ('+daysLeft+' reading day'+(daysLeft>1?"s":"")+' left)':"")+'. Today\'s target: '+target.join(", ")+'.</p></div>'
 
-    +'<div class="page-head"><h2>Reflection journal</h2><p>Your per-chapter reflections — including any carried over from the old app — favourite chapters and favourite passages, in one place.</p></div>'
+    +'<div class="page-head" id="more-journal"><h2>Reflection journal</h2><p>Your per-chapter reflections — including any carried over from the old app — favourite chapters and favourite passages, in one place.</p></div>'
     +(journal.length?journal.map(function(i){
         return '<button class="journal-item" data-journal-ch="'+i+'"><b>Chapter '+CHAPTERS[i].n+' — '+esc(CHAPTERS[i].title)+'</b><p>'+esc(state.notes[i])+'</p></button>'; }).join("")
       :'<div class="card" style="margin-bottom:12px"><p class="hint" style="margin:0">No reflections yet. At the end of any chapter, write what stayed with you — it will be kept here.</p></div>')
@@ -2379,13 +2683,13 @@ function renderMore(){
         return '<div class="hl-item">“'+esc(f.text)+'”<small>Chapter '+CHAPTERS[f.ch].n+' · '+esc(CHAPTERS[f.ch].title)+'</small></div>'; }).join("")
       :'<p class="hint" style="margin:6px 0 0">Highlight a passage while reading, then mark it a favourite passage.</p>')+'</div>'
 
-    +'<div class="page-head"><h2>Places of Shirdi</h2><p>The rooms and lanes of Baba\'s sixty years — facts as the Satcharitra and the temple record give them.</p></div>'
+    +'<div class="page-head" id="more-places"><h2>Places of Shirdi</h2><p>The rooms and lanes of Baba\'s sixty years — facts as the Satcharitra and the temple record give them.</p></div>'
     +'<div class="place-grid">'+PLACES.map(function(pl){
         return '<div class="place-card"><span class="src">'+esc(pl.src)+'</span><h3>'+esc(pl.name)+'</h3><p>'+esc(pl.text)+'</p>'
           +'<p class="credit"><a href="'+pl.link+'" target="_blank" rel="noopener noreferrer">Source: Shri Sai Baba Temple, Shirdi</a></p></div>'; }).join("")
     +'</div>'
 
-    +'<div class="page-head"><h2>Baba\'s life · c. 1838–1918</h2><p>What is known, and what is tradition — labelled as such. Main source: the Shri Sai Satcharitra. <a href="https://en.wikipedia.org/wiki/Sai_Baba_of_Shirdi" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Sai Baba of Shirdi — overview</a></p></div>'
+    +'<div class="page-head" id="more-timeline"><h2>Baba\'s life · c. 1838–1918</h2><p>What is known, and what is tradition — labelled as such. Main source: the Shri Sai Satcharitra. <a href="https://en.wikipedia.org/wiki/Sai_Baba_of_Shirdi" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Sai Baba of Shirdi — overview</a></p></div>'
     +'<div class="timeline">'+TIMELINE.map(function(t){
         return '<div><span>'+t[0]+'</span><br><b>'+t[1]+'</b><p>'+t[2]+'</p></div>'; }).join("")+'</div>'
     +'<div class="card" style="margin-bottom:16px"><h3>Shirdi\'s three festivals</h3>'
@@ -2435,7 +2739,7 @@ syncSettings();
 syncOnline();
 window.addEventListener("resize",syncOnline);
 go("today");
-setInterval(function(){ renderNextAarti(); renderAartis(); },60000);
+setInterval(function(){ renderNextAarti(); renderAartis(); if(state.view==="today") renderDashExtras(); },60000);
 </script>
 </body>
 </html>
