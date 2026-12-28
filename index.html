@@ -711,13 +711,13 @@ var AARTIS = [
 
 /* Saptah: Thu..Wed, section index ranges */
 var PARAYAN = [
- {dow:"Thu", from:0,  to:6,  range:"1–7",   label:"Chapters 1 – 7"},
- {dow:"Fri", from:7,  to:13, range:"8–14",  label:"Chapters 8 – 14"},
- {dow:"Sat", from:14, to:18, range:"15–21", label:"Chapters 15 – 21"},
- {dow:"Sun", from:19, to:25, range:"22–28", label:"Chapters 22 – 28"},
- {dow:"Mon", from:26, to:32, range:"29–35", label:"Chapters 29 – 35"},
- {dow:"Tue", from:33, to:39, range:"36–42", label:"Chapters 36 – 42"},
- {dow:"Wed", from:40, to:47, range:"43–51", label:"Chapters 43 – 51, Epilogue & Aarti"}
+ {dow:"Thu", day:"Thursday",  from:0,  to:6,  range:"1–7",   label:"Chapters 1 – 7"},
+ {dow:"Fri", day:"Friday",    from:7,  to:13, range:"8–14",  label:"Chapters 8 – 14"},
+ {dow:"Sat", day:"Saturday",  from:14, to:18, range:"15–21", label:"Chapters 15 – 21"},
+ {dow:"Sun", day:"Sunday",    from:19, to:25, range:"22–28", label:"Chapters 22 – 28"},
+ {dow:"Mon", day:"Monday",    from:26, to:32, range:"29–35", label:"Chapters 29 – 35"},
+ {dow:"Tue", day:"Tuesday",   from:33, to:39, range:"36–42", label:"Chapters 36 – 42"},
+ {dow:"Wed", day:"Wednesday", from:40, to:47, range:"43–51", label:"Chapters 43 – 51, Epilogue & Aarti"}
 ];
 
 
@@ -738,9 +738,15 @@ function chapterNoLabel(c, i){
   return SAMPLE_CHAPTERS[i] ? SAMPLE_CHAPTERS[i].n : String(i+1);
 }
 function cleanTitle(c, i){
-  var t = String(c.short_title || c.title || (SAMPLE_CHAPTERS[i]||{}).title || ("Chapter "+(i+1))).trim();
-  t = t.replace(/^chapter\s+[\d–-]+\s*[:.\-–—]\s*/i,"").trim();
-  return t || ((SAMPLE_CHAPTERS[i]||{}).title || ("Chapter "+(i+1)));
+  var canonical = (SAMPLE_CHAPTERS[i]||{}).title || null;
+  var t = String(c.short_title || c.title || "").trim();
+  t = t.replace(/^shri\s+sai\s+satcharitra\s*[:.\-–—]?\s*/i,"").trim();
+  t = t.replace(/^chapter\s+[\d–-]+\s*[:.\-–—]?\s*/i,"").trim();
+  /* Generic bundle titles ("Chapter 13", "13", "Untitled") carry no meaning —
+     fall back to the canonical Satcharitra chapter title for this section. */
+  if(!t || /^[\d–-]+$/.test(t) || /^untitled\b/i.test(t) || /^sai\s+satcharitra$/i.test(t))
+    return canonical || ("Chapter "+(i+1));
+  return t;
 }
 if(Array.isArray(window.SAI_CHAPTERS) && window.SAI_CHAPTERS.length){
   CHAPTERS = window.SAI_CHAPTERS.map(function(c,i){
@@ -1127,9 +1133,9 @@ function parayanTodayIdx(){
 }
 function renderWeekStrip(){
   var t=parayanTodayIdx();
-  $("parayanHint").textContent="Today is "+PARAYAN[t].dow+"day — in a parayan week, "+PARAYAN[t].label.toLowerCase()+" would be read today.";
+  $("parayanHint").textContent="Today is "+PARAYAN[t].day+" — in a parayan week, "+PARAYAN[t].label.toLowerCase()+" would be read today.";
   $("weekStrip").innerHTML=PARAYAN.map(function(p,i){
-    return '<button class="'+(i===t?"today":"")+'" data-parayan-day="'+i+'" aria-label="'+p.dow+': '+p.label+'"><b>'+p.dow+'</b><span>'+p.range+'</span></button>';
+    return '<button class="'+(i===t?"today":"")+'" data-parayan-day="'+i+'" aria-label="'+p.day+': '+p.label+'"><b>'+p.dow+'</b><span>'+p.range+'</span></button>';
   }).join("");
   document.querySelectorAll("[data-parayan-day]").forEach(function(b){
     b.addEventListener("click",function(){ go("parayan"); });
@@ -1517,14 +1523,14 @@ function renderParayan(){
       +'<div class="dow"><b>'+p.dow+'</b><span>'+(i+1)+'</span></div>'
       +'<div style="min-width:0"><h3>'+p.label+(i===t?' <span style="color:var(--accent);font-size:12px;letter-spacing:.06em">· TODAY</span>':"")+'</h3>'
       +'<p>'+esc(titles)+'</p></div>'
-      +'<div class="acts"><button class="checkbtn'+(done?" done":"")+'" data-parayan-check="'+i+'" aria-label="Mark '+p.dow+' reading '+(done?"not done":"done")+'">'+(done?ICONS.check:"")+'</button>'
+      +'<div class="acts"><button class="checkbtn'+(done?" done":"")+'" data-parayan-check="'+i+'" aria-label="Mark '+p.day+' reading '+(done?"not done":"done")+'">'+(done?ICONS.check:"")+'</button>'
       +'<button class="btn btn-soft" style="min-height:44px;padding:0 14px" data-parayan-open="'+p.from+'">Read</button></div></div>';
   }).join("");
   document.querySelectorAll("[data-parayan-check]").forEach(function(b){
     b.addEventListener("click",function(){
       var i=+b.dataset.parayanCheck;
       if(state.parayanDone.has(i)) state.parayanDone.delete(i);
-      else{ state.parayanDone.add(i); if(state.bell) ringBell(1); toast(PARAYAN[i].dow+" parayan reading complete"); }
+      else{ state.parayanDone.add(i); if(state.bell) ringBell(1); toast(PARAYAN[i].day+" parayan reading complete"); }
       renderParayan(); saveState();
       if(state.parayanDone.size===7){ if(state.bell) ringBell(3);
         $("doneTitle").textContent="Saptah Parayan complete";
