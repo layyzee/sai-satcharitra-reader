@@ -1,114 +1,52 @@
-# ॐ Sri Sai Satcharitra — Daily Reader & Parayan Suite
+<div align="center">
 
-A sacred, distraction-free, 100% offline desktop reader and spiritual companion designed for daily reading (*Nitya Niyam*) and 7-day (*Saptah Parayan*) of **Sri Sai Satcharitra** (the life and teachings of Shirdi Sai Baba, translated by N.V. Gunaji).
+<a href="https://layyzee.github.io/sai-satcharitra-reader/"><img src="assets/header.svg" width="100%" alt="Sai Satcharitra Reader" /></a>
 
-![Shirdi Sai Baba](assets/saibaba.jpg)
+[![Live](https://img.shields.io/badge/Live-Reader-ea580c?style=for-the-badge)](https://layyzee.github.io/sai-satcharitra-reader/)
+[![Releases](https://img.shields.io/badge/Releases-APK_%2B_DMG-0f172a?style=for-the-badge&logo=github&logoColor=white)](https://github.com/layyzee/sai-satcharitra-reader/releases)
+[![Cost](https://img.shields.io/badge/Runs_on-₹0_free_tiers-0f172a?style=for-the-badge)](#honest-status)
 
----
+</div>
 
-## ✨ Key Features
+A daily reader for **Sri Sai Satcharitra** (the life and teachings of Shirdi Sai Baba, translated by N. V. Gunaji), built around one habit: **one chapter a day, exactly where you left off** — on Mac and Android tablet.
 
-### 1. 📖 Daily Reading Mode (*Nitya Niyam*)
-- **Automated Daily Chapter Focus:** Automatically greets you with today's assigned chapter, sub-topics, and estimated reading time.
-- **Mark Complete & Daily Streak:** Increments your daily devotion streak 🔥 and advances to the next chapter for tomorrow.
-- **Auto-Bookmark Memory:** Automatically saves your exact scroll location using local storage—reopen anytime and resume seamlessly.
-- **Overall Parayan Progress:** Visual progress bar tracking all 48 reading sections (Chapters 1 to 51, Epilogue & Aarti).
+## ✨ What it does
 
-### 2. 🗓️ 7-Day Saptah Parayan Plan
-Traditional Thursday-to-Wednesday 7-day reading schedule:
-- **Day 1 (Thursday):** Chapters 1 to 7 — *Advent, First Arrival & Early Leelas*
-- **Day 2 (Friday):** Chapters 8 to 15 — *Begging Food, Mode of Life & Miraculous Cures*
-- **Day 3 (Saturday):** Chapters 16 to 22 — *Brahma-Jnana, Upadesh & Rescues from Serpents*
-- **Day 4 (Sunday):** Chapters 23 to 29 — *Yoga & Onion, Chanak Leela & Bhajans*
-- **Day 5 (Monday):** Chapters 30 to 35 — *Drawn to Shirdi & Greatness of Udi*
-- **Day 6 (Tuesday):** Chapters 36 to 42 — *Chavadi Procession, Handi, Gita & Foretelling*
-- **Day 7 (Wednesday):** Chapters 43 to 51 — *Maha-Samadhi, Reminiscences & Epilogue*
+- **Dashboard home** — darshan, today's chapter, daily assurance and quote, streak, aarti times, quick tiles for everything
+- **Exact resume** — reopen and continue at the precise spot, with your streak and bookmarks intact
+- **Mac ↔ tablet sync** — pair with a 6-character code; pairing confirms with a clear success/error popup showing what was pulled
+- **13 archival Baba photos** — verified historical images with credits, slideshow, wallpaper view and download
+- **Reading plans** — including Saptah Parayan, with finish date and a grace day for real life
+- **Journal & favourites**, Shirdi places, Baba timeline, festivals
+- **Read-aloud** with paragraph highlighting and a tanpura drone
+- **4 themes** — Sacred Parchment, Dwarkamai Dusk, Midnight Shirdi and more, with font controls
+- **All 48 reading sections** (Chapters 1–51, Epilogue & Aarti), the 4 daily aartis, and the 11 Assurances
 
-### 3. 🎨 Devotional Typography & Themes
-- **3 Color Themes:**
-  - **Warm Sepia** *(Default)* — Holy book parchment paper, soft on the eyes for early morning prayers.
-  - **Day Light** — Crisp, clean ivory reading mode.
-  - **Night Dark** — Deep serene slate with soft cream text for evening reading.
-- **Custom Font Sizing:** Instant `A-`, `A`, and `A+` controls.
-- **Classical Editorial Layout:** Centered reading measure (680px), generous line-height, and opening drop caps.
+## 📱 Get it
 
-### 4. 🔔 Sacred Temple Bell Synthesizer
-- Built using the **Web Audio API** (528Hz Solfeggio frequency with realistic harmonic overtones).
-- Rings a gentle, peaceful temple chime upon completing today's chapter, or anytime by pressing the bell icon / `B` key. Zero external audio files required.
+- **Web:** [layyzee.github.io/sai-satcharitra-reader](https://layyzee.github.io/sai-satcharitra-reader/)
+- **Android APK / macOS DMG:** [Releases](https://github.com/layyzee/sai-satcharitra-reader/releases)
 
-### 5. 🪔 The 4 Daily Aartis of Shirdi
-Complete offline texts with translations and spiritual significance:
-- **Kakad Aarti** *(Dawn 4:30 AM — The Morning Awakening)*
-- **Madhyan Aarti** *(Noon 12:00 PM — The Afternoon Offering)*
-- **Dhoop Aarti** *(Sunset 6:30 PM — The Evening Twilight Prayer)*
-- **Shej Aarti** *(Night 10:00 PM — The Night Rest Prayer / Lullaby)*
+## 🧭 Honest status
 
-### 6. ✨ 11 Assurances of Sai Baba (*11 Vachans*)
-- Complete immortal promises of Sai Baba.
-- Dynamic daily blessing drawer on the home dashboard with a one-click **"Draw New Blessing"** inspiration generator.
+- Reading works from bundled text; sync needs internet and your pairing code is the key — keep it private like a password.
+- The APK is debug-signed, so an upgrade may ask you to uninstall first. Export a backup (or sync from Mac) before updating.
+- Zero budget: GitHub Pages + free-tier sync backend.
 
-### 7. 🔍 Fast In-Chapter Search & Highlights
-- Real-time word search (`Cmd+F` or Search button) highlighting all occurrences inside the chapter text.
+## 🙏 Credits
 
----
-
-## ⌨️ Keyboard Shortcuts
-
-| Shortcut | Action |
-| :--- | :--- |
-| `[` | Previous Chapter |
-| `]` | Next Chapter |
-| `T` | Cycle Themes (Sepia → Light → Dark) |
-| `+` / `-` | Increase / Decrease Font Size |
-| `B` | Ring Sacred Temple Bell 🔔 |
-| `Esc` | Return to Dashboard / Close Popups |
-| `?` | Show Shortcuts Helper |
-
----
-
-## 🚀 How to Run
-
-### Option 1: Instant Local Web View (Zero Install)
-Simply open `index.html` in any web browser on your Mac, Windows, or Linux machine:
-```bash
-open index.html
-```
-The entire application runs **100% offline** without needing a local web server or internet connection.
-
-### Option 2: Build Native macOS Desktop App (.dmg / .app)
-Using [Pake](https://github.com/tw93/Pake):
-```bash
-# 1. Install Pake CLI globally
-npm install -g pake-cli
-
-# 2. Package into a native Mac app
-pake index.html --name "SaiSatcharitra" --icon assets/icon.icns --use-local-file
-```
-This generates a fast, lightweight native macOS `.dmg` and `.app` directly in your folder!
-
----
-
-## 📁 Project Structure
-
-```text
-sai_satcharitra_app/
-├── index.html              # Main single-page application
-├── style.css               # Devotional themes, layout & responsive typography
-├── app.js                  # Engine: State, bookmarking, search, audio synthesizer
-├── download_all.py         # Offline chapter ingestion & text sanitization script
-├── assets/
-│   ├── saibaba.jpg         # Authentic historical portrait of Shirdi Sai Baba
-│   ├── icon.png            # High-res square icon
-│   └── icon.icns           # Native macOS multi-resolution icon bundle
-└── data/
-    ├── bundle.js           # Self-contained offline data bundle (CORS-safe)
-    ├── chapters.json       # All 48 chapters in structured JSON
-    └── devotional.json     # 4 Daily Aartis & 11 Assurances
-```
-
----
-
-## 🙏 Credits & Dedication
 Dedicated with reverence to **Shri Sadguru Sainath Maharaj of Shirdi**.
+Text based on the English translation of Shri Sai Satcharita by N. V. Gunaji. Archival photographs are credited in the app.
 
-*Text based on the English translation of Shri Sai Satcharita by N.V. Gunaji.*
+## ▶️ Run locally
+
+Open `index.html` in any browser, or use the live site above.
+
+---
+
+<div align="center">
+
+Built by **[Balaji Palani](https://github.com/layyzee)** — Senior Scrum Master who still reads the code.<br/>
+[🖥️ Balaji OS portfolio](https://layyzee.github.io/) · [💼 LinkedIn](https://www.linkedin.com/in/balajipalani92)
+
+</div>
