@@ -366,19 +366,12 @@
     cloudStatusDot: document.getElementById('cloud-status-dot'),
     cloudStatusText: document.getElementById('cloud-status-text'),
     cloudLastSynced: document.getElementById('cloud-last-synced'),
-    cloudGistId: document.getElementById('cloud-gist-id'),
-    cloudGistToken: document.getElementById('cloud-gist-token'),
-    btnCloudPull: document.getElementById('btn-cloud-pull'),
-    btnCloudPush: document.getElementById('btn-cloud-push'),
-    btnSaveCloudToken: document.getElementById('btn-save-cloud-token'),
     btnCopySyncLink: document.getElementById('btn-copy-sync-link'),
     btnWhatsappSync: document.getElementById('btn-whatsapp-sync'),
     wifiStatusDot: document.getElementById('wifi-status-dot'),
     wifiStatusText: document.getElementById('wifi-status-text'),
     wifiLastSynced: document.getElementById('wifi-last-synced'),
     syncServerInput: document.getElementById('sync-server-input'),
-    btnDoWifiSync: document.getElementById('btn-do-wifi-sync'),
-    syncAutoLaunch: document.getElementById('sync-auto-launch'),
     btnCopySyncKey: document.getElementById('btn-copy-sync-key'),
     syncQrCode: document.getElementById('sync-qr-code'),
     syncKeyInput: document.getElementById('sync-key-input'),
@@ -1056,212 +1049,6 @@
       fontSize: preferRemote ? (remote.fontSize || local.fontSize) : local.fontSize,
       updatedAt: new Date().toISOString()
     };
-  }
-
-  function updateSyncStatus(text, type = "normal") {
-    if (elements.wifiStatusText) elements.wifiStatusText.textContent = text;
-    if (elements.wifiStatusDot) {
-      elements.wifiStatusDot.style.backgroundColor = (type === "success") ? "var(--success)" : (type === "syncing" ? "var(--accent-saffron)" : (type === "error" ? "#dc2626" : "var(--primary)"));
-    }
-  }
-
-  async function performWifiSync(silent = false) {
-    let serverBase = (elements.syncServerInput ? elements.syncServerInput.value.trim() : '') || 'http://192.168.68.102:8080';
-    if (window.location.port === '8080') {
-      serverBase = window.location.origin;
-    }
-    serverBase = serverBase.replace(/\/+$/, '');
-
-    const capHttp = window.Capacitor?.Plugins?.CapacitorHttp;
-    // When running in a standard web browser on HTTPS, plain HTTP fetches are blocked as mixed content
-    if (!capHttp && window.location.protocol === 'https:' && serverBase.startsWith('http://') && !serverBase.includes('localhost') && !serverBase.includes('127.0.0.1')) {
-      if (!silent) {
-        showToast("Web browsers block local IP sync over HTTPS. Please use ☁️ Cloud Sync or 🔑 Sync Key.", "ℹ️");
-      }
-      updateSyncStatus("Use Cloud Sync on HTTPS web", "normal");
-      return;
-    }
-
-    updateSyncStatus("Contacting Mac server...", "syncing");
-    try {
-      let remoteData = {};
-      const capHttp = window.Capacitor?.Plugins?.CapacitorHttp;
-
-      if (capHttp) {
-        const res = await capHttp.get({
-          url: `${serverBase}/api/sync`,
-          headers: { 'Accept': 'application/json' }
-        });
-        remoteData = (typeof res.data === 'string') ? JSON.parse(res.data) : (res.data || {});
-      } else {
-        const getRes = await fetch(`${serverBase}/api/sync`, {
-          method: 'GET',
-          headers: { 'Accept': 'application/json' },
-          cache: 'no-cache'
-        });
-        if (getRes.ok) {
-          remoteData = await getRes.json();
-        }
-      }
-
-      // Merge remote with local
-      const merged = mergeSyncStates(state, remoteData);
-      state = merged;
-      saveState();
-      saveFavorites();
-      saveReflections();
-
-      // Send merged state back to server
-      const payload = getSyncPayload();
-      if (capHttp) {
-        await capHttp.post({
-          url: `${serverBase}/api/sync`,
-          headers: { 'Content-Type': 'application/json' },
-          data: payload
-        });
-      } else {
-        await fetch(`${serverBase}/api/sync`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-      }
-
-      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      localStorage.setItem('sai_last_synced_time', nowTime);
-      if (elements.wifiLastSynced) {
-        elements.wifiLastSynced.textContent = `Last synced: Today at ${nowTime}`;
-      }
-      updateSyncStatus("Synced with Mac ✓", "success");
-
-      // Refresh UI to display merged chapters and reflections
-      updateDashboardUI();
-      updateBookmarkUI();
-      applyTheme(state.theme);
-      applyFontSize(state.fontSize);
-    applyFontFamily(state.fontFamily || 'serif');
-      renderChaptersDirectory();
-      renderSaptahSchedule();
-
-      if (!silent) {
-        showToast("Stories & Reading Progress Synced with Mac ✓", "🔄");
-      }
-    } catch (err) {
-      console.warn("Wi-Fi Sync warning:", err);
-      updateSyncStatus("Could not reach Mac server", "error");
-      if (!silent) {
-        showToast("Could not reach Mac server on Wi-Fi. Check address.", "⚠️");
-      }
-    }
-  }
-
-  function updateCloudStatus(text, type = "normal") {
-    if (elements.cloudStatusText) elements.cloudStatusText.textContent = text;
-    if (elements.cloudStatusDot) {
-      elements.cloudStatusDot.style.backgroundColor = (type === "success") ? "var(--success)" : (type === "syncing" ? "var(--accent-saffron)" : (type === "error" ? "#dc2626" : "var(--primary)"));
-    }
-  }
-
-  async function pullFromCloud(silent = false) {
-    const gistId = (elements.cloudGistId ? elements.cloudGistId.value.trim() : '') || '96b05796b4e3181da4c7c94023006c41';
-    updateCloudStatus("Connecting to Cloud...", "syncing");
-    try {
-      const res = await fetch(`https://api.github.com/gists/${gistId}`, {
-        headers: { 'Accept': 'application/vnd.github.v3+json' },
-        cache: 'no-cache'
-      });
-      if (!res.ok) throw new Error(`Cloud response code: ${res.status}`);
-      const data = await res.json();
-      const fileData = data.files && (data.files['sync_store.json'] || Object.values(data.files)[0]);
-      if (!fileData || !fileData.content) throw new Error("No sync data found in cloud");
-      
-      const remote = JSON.parse(fileData.content);
-      state = mergeSyncStates(state, remote);
-      saveState();
-      saveFavorites();
-      saveReflections();
-
-      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      localStorage.setItem('sai_last_cloud_sync', nowTime);
-      if (elements.cloudLastSynced) {
-        elements.cloudLastSynced.textContent = `Last synced: Today at ${nowTime}`;
-      }
-      updateCloudStatus("Cloud Synced ✓", "success");
-
-      updateDashboardUI();
-      updateBookmarkUI();
-      applyTheme(state.theme);
-      applyFontSize(state.fontSize);
-    applyFontFamily(state.fontFamily || 'serif');
-      renderChaptersDirectory();
-      renderSaptahSchedule();
-
-      showToast(`Progress restored! Chapter ${state.activeReadingChapter} (Streak: ${state.streak} days)`, "🌟");
-    } catch (err) {
-      console.error(err);
-      updateCloudStatus("Sync Failed", "error");
-      if (!silent) showToast(`Cloud sync error: ${err.message}`, "⚠️");
-    }
-  }
-
-  async function pushToCloud() {
-    const gistId = (elements.cloudGistId ? elements.cloudGistId.value.trim() : '') || '96b05796b4e3181da4c7c94023006c41';
-    let token = elements.cloudGistToken ? elements.cloudGistToken.value.trim() : '';
-    if (!token) token = localStorage.getItem('sai_gist_token') || '';
-
-    const payload = getSyncPayload();
-    updateCloudStatus("Saving to Cloud...", "syncing");
-
-    try {
-      if (token) {
-        const res = await fetch(`https://api.github.com/gists/${gistId}`, {
-          method: 'PATCH',
-          headers: {
-            'Authorization': `token ${token}`,
-            'Accept': 'application/vnd.github.v3+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            description: "Sai Satcharitra Devotional Sync Store",
-            files: {
-              "sync_store.json": {
-                content: JSON.stringify(payload, null, 2)
-              }
-            }
-          })
-        });
-        if (!res.ok) throw new Error(`GitHub Cloud error: HTTP ${res.status}`);
-      } else {
-        // Try local Mac sync server (server.py on port 8080 -> auto-pushes to GitHub Gist via gh CLI)
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 3000);
-        try {
-          const res = await fetch(`http://127.0.0.1:8080/api/sync`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-            signal: controller.signal
-          });
-          clearTimeout(timeoutId);
-          if (!res.ok) throw new Error("Local Mac sync server returned an error.");
-        } catch (localErr) {
-          clearTimeout(timeoutId);
-          throw new Error("Enter your GitHub Push Token below (or start server.py on Mac / use Sync Key).");
-        }
-      }
-
-      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      localStorage.setItem('sai_last_cloud_sync', nowTime);
-      if (elements.cloudLastSynced) {
-        elements.cloudLastSynced.textContent = `Last pushed: Today at ${nowTime}`;
-      }
-      updateCloudStatus("Saved to Cloud ✓", "success");
-      showToast("Progress saved to Cloud! ✓", "🌟");
-    } catch (err) {
-      console.error(err);
-      updateCloudStatus(err.message.includes("Token") ? "Push Token or Mac Sync Needed" : "Save Failed", "error");
-      showToast(err.message, "⚠️");
-    }
   }
 
   function renderSyncQRCode() {
@@ -2994,32 +2781,11 @@
         });
       });
     }
-    if (elements.btnCloudPull) {
-      elements.btnCloudPull.addEventListener('click', () => pullFromCloud(false));
-    }
-    if (elements.btnCloudPush) {
-      elements.btnCloudPush.addEventListener('click', pushToCloud);
-    }
-    if (elements.btnSaveCloudToken) {
-      elements.btnSaveCloudToken.addEventListener('click', () => {
-        const token = elements.cloudGistToken ? elements.cloudGistToken.value.trim() : '';
-        if (token) {
-          localStorage.setItem('sai_gist_token', token);
-          showToast("Cloud push token saved! ✓", "✓");
-        } else {
-          localStorage.removeItem('sai_gist_token');
-          showToast("Token cleared", "ℹ️");
-        }
-      });
-    }
     if (elements.btnCopySyncLink) {
       elements.btnCopySyncLink.addEventListener('click', copySyncLink);
     }
     if (elements.btnWhatsappSync) {
       elements.btnWhatsappSync.addEventListener('click', shareWhatsApp);
-    }
-    if (elements.btnDoWifiSync) {
-      elements.btnDoWifiSync.addEventListener('click', () => performWifiSync(false));
     }
     if (elements.btnCopySyncKey) {
       elements.btnCopySyncKey.addEventListener('click', exportSyncKey);
@@ -3664,19 +3430,6 @@
     renderAarti('kakad');
     renderSayings('all', '');
 
-    // Check for previous sync time
-    const lastSync = localStorage.getItem('sai_last_synced_time');
-    if (lastSync && elements.wifiLastSynced) {
-      elements.wifiLastSynced.textContent = `Last synced: Today at ${lastSync}`;
-    }
-    const lastCloudSync = localStorage.getItem('sai_last_cloud_sync');
-    if (lastCloudSync && elements.cloudLastSynced) {
-      elements.cloudLastSynced.textContent = `Last synced: Today at ${lastCloudSync}`;
-    }
-    if (elements.cloudGistToken) {
-      elements.cloudGistToken.value = localStorage.getItem('sai_gist_token') || '';
-    }
-
     // Check if app was opened with a direct sync URL hash (#sync=...)
     checkUrlSyncParam();
 
@@ -3687,17 +3440,6 @@
       installBtn.style.display = 'none';
       installBtn.classList.add('hidden');
     }
-
-    // Attempt silent Wi-Fi auto-sync on launch only if on local network/Capacitor
-    setTimeout(() => {
-      if (elements.syncAutoLaunch && elements.syncAutoLaunch.checked) {
-        const isCapacitor = window.Capacitor !== undefined;
-        const isLocalHost = window.location.protocol === 'http:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-        if (isCapacitor || isLocalHost) {
-          performWifiSync(true);
-        }
-      }
-    }, 600);
 
     // Initialize notifications
     initNotificationSystem();
