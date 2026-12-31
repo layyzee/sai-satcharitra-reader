@@ -12,7 +12,7 @@ A daily reader for **Sri Sai Satcharitra** (the life and teachings of Shirdi Sai
 
 ## ✨ What it does
 
-- **Split home (approved mockup)** — slim sidebar, darshan with today's assurance under Baba, daily-reading card with continue-from-exact-line + Listen, week dots, quiet sync/chapters/notebook rows, next-aarti + sankalp strip; Midnight Black by default (one-time migration, switch back anytime in Settings)
+- **Split home (approved mockup, pixel-matched)** — 208px sidebar in a centred 1120px shell, darshan with today's assurance under Baba, daily-reading card with continue-from-exact-line + Listen, week dots, quiet sync/chapters/notebook rows, next-aarti + sankalp strip; Midnight Black by default (one-time migration, switch back anytime in Settings)
 - **Exact resume** — reopen and continue at the precise spot, with your streak and bookmarks intact
 - **Mac ↔ tablet sync** — pair with a 6-character code; pairing confirms with a clear success/error popup showing what was pulled
 - **13 archival Baba photos** — verified historical images with credits, slideshow, wallpaper view and download
