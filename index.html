@@ -771,7 +771,8 @@
     <button data-fontfam="palatino" style="flex:1">Palatino</button><button data-fontfam="georgia" style="flex:1">Georgia</button><button data-fontfam="charter" style="flex:1">Charter</button></div></div>
   <div class="set-row"><span>Daily reminder</span>
     <input type="time" id="reminderTime" value="07:00" style="width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 12px;font:inherit;color:var(--ink)" aria-label="Daily reminder time">
-    <small style="color:var(--faint);display:block;margin-top:6px">Honest limit: web/Pake reminders are not reliable. The Android app shell must fire this; until then, treat it as your chosen time, not a guaranteed alarm.</small></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-soft" id="reminderCalendarBtn" style="flex:1;justify-content:center">Add daily calendar reminder</button><button class="btn btn-soft" id="reminderNotifyBtn" style="flex:1;justify-content:center">Enable while-open alert</button></div>
+    <small id="reminderStatus" style="color:var(--faint);display:block;margin-top:6px">Honest limit: this web app cannot guarantee an alarm while closed. A calendar reminder is the reliable option; the browser alert only works while the app stays open.</small></div>
   <div class="set-row switch-row"><p>Auto night theme<small>Night between 7 PM and 6 AM</small></p>
     <button class="switch" id="autoNightSwitch" role="switch" aria-checked="false" aria-label="Auto night theme"></button></div>
   <div class="set-row switch-row"><p>Keep screen awake<small id="wakeStatus">While reading, if your device allows it</small></p>
@@ -806,7 +807,7 @@
 <div class="set-row"><span>Your progress</span>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-soft" id="exportBtn">Export JSON</button>
     <label class="btn btn-soft" style="cursor:pointer">Import JSON<input type="file" id="importFile" accept="application/json,.json" hidden></label></div>
-    <p class="backup-warning"><b>Before any Android APK update:</b> export this backup first. The current APK is debug-signed and the persistent-keystore fix is still parked, so an update may require uninstalling and could wipe tablet progress. Import this file afterwards to restore.</p><small style="color:var(--faint);display:block;margin-top:6px">Completed chapters, exact line, bookmarks, highlights, notes, sankalps and settings.</small></div>
+    <p class="backup-warning"><b>Before the first signed Android APK:</b> export this backup first. The installed APK is debug-signed, so moving to the permanent signing key will require one uninstall; import this file afterwards to restore. Later signed updates with the same key should install over the app without wiping progress.</p><small style="color:var(--faint);display:block;margin-top:6px">Completed chapters, exact line, bookmarks, highlights, notes, sankalps and settings.</small></div>
 <button class="btn btn-primary" id="closeSettings" style="width:100%;justify-content:center">Done</button>
 </aside>
 
@@ -2103,7 +2104,63 @@ document.querySelectorAll("[data-fontfam]").forEach(function(b){ b.addEventListe
   state.fontFam=b.dataset.fontfam; document.documentElement.style.setProperty("--serif",FONT_FAMS[state.fontFam]);
   document.querySelectorAll("[data-fontfam]").forEach(function(x){x.classList.toggle("on",x===b);});
   toast(b.textContent+" typeface"); }); });
-$("reminderTime").addEventListener("change",function(){ state.reminder=this.value; toast("Daily reminder set for "+this.value+" (fires in your app shell)"); });
+var reminderTimer=null;
+function reminderStatusText(){
+  var perm=("Notification" in window)?Notification.permission:"unsupported";
+  return "Saved for "+state.reminder+". Calendar reminder is reliable while closed; browser alert is "+
+    (perm==="granted"?"enabled only while this app stays open.":perm==="denied"?"blocked in browser settings.":"not enabled yet.");
+}
+function renderReminderStatus(){ var el=$("reminderStatus"); if(el) el.textContent=reminderStatusText(); }
+function scheduleReminder(){
+  clearTimeout(reminderTimer); renderReminderStatus();
+  var parts=String(state.reminder||"07:00").split(":"), now=new Date(), next=new Date(now);
+  next.setHours(+parts[0]||7,+parts[1]||0,0,0);
+  if(next<=now) next.setDate(next.getDate()+1);
+  reminderTimer=setTimeout(function(){
+    var key="sai-reminder-fired-"+todayKey();
+    try{
+      if(localStorage.getItem(key)!==state.reminder){
+        localStorage.setItem(key,state.reminder);
+        if("Notification" in window&&Notification.permission==="granted"){
+          if(navigator.serviceWorker&&navigator.serviceWorker.ready)
+            navigator.serviceWorker.ready.then(function(reg){reg.showNotification("Sai Satcharitra",{body:"One chapter, quietly — continue where you left off.",tag:"sai-daily-reminder"});}).catch(function(){new Notification("Sai Satcharitra",{body:"One chapter, quietly."});});
+          else new Notification("Sai Satcharitra",{body:"One chapter, quietly."});
+        } else toast("Sai Satcharitra — one chapter, quietly",6000);
+      }
+    }catch(e){ toast("Sai Satcharitra — one chapter, quietly",6000); }
+    scheduleReminder();
+  },Math.min(next-now,2147483647));
+}
+$("reminderTime").addEventListener("change",function(){
+  if(!this.value) return;
+  state.reminder=this.value; state.userTouched=true; saveState(); scheduleReminder();
+  toast("Reminder time saved for "+this.value+" — add the calendar reminder for a reliable alarm",5000);
+});
+$("reminderNotifyBtn").addEventListener("click",function(){
+  if(!("Notification" in window)){ toast("Browser alerts are not supported here — use the calendar reminder",5000); return; }
+  Notification.requestPermission().then(function(perm){
+    renderReminderStatus(); scheduleReminder();
+    toast(perm==="granted"?"While-open alert enabled for "+state.reminder:"Browser alert not enabled — calendar reminder still works",5000);
+  }).catch(function(){ toast("Could not enable browser alert — use the calendar reminder",5000); });
+});
+$("reminderCalendarBtn").addEventListener("click",function(){
+  var parts=String(state.reminder||"07:00").split(":"), start=new Date();
+  start.setHours(+parts[0]||7,+parts[1]||0,0,0); if(start<=new Date()) start.setDate(start.getDate()+1);
+  var end=new Date(start.getTime()+15*60000);
+  function icsDate(d){return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"T"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0")+"00";}
+  var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Sai Satcharitra Reader//Daily Reminder//EN","BEGIN:VEVENT",
+    "UID:sai-satcharitra-daily-"+state.reminder.replace(":","")+"@layyzee.github.io",
+    "DTSTAMP:"+icsDate(new Date()),"DTSTART:"+icsDate(start),"DTEND:"+icsDate(end),
+    "RRULE:FREQ=DAILY","SUMMARY:Sai Satcharitra — one chapter, quietly",
+    "DESCRIPTION:Continue exactly where you left off: https://layyzee.github.io/sai-satcharitra-reader/",
+    "BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Sai Satcharitra — one chapter, quietly","END:VALARM",
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+  a.download="sai-satcharitra-daily-reminder.ics"; a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  toast("Calendar reminder downloaded for "+state.reminder+" daily — open it to add",5000);
+});
+scheduleReminder();
 function applyAutoNight(){ if(!state.autoNight) return; var h=new Date().getHours();
   document.documentElement.dataset.theme=(h>=19||h<6)?"midnight":"parchment"; syncSettings(); }
 $("autoNightSwitch").addEventListener("click",function(){ state.autoNight=!state.autoNight;
@@ -2147,6 +2204,7 @@ $("importFile").addEventListener("change",function(){
     state.todayIndex=d.todayIndex||0; state.current=state.todayIndex; state.streak=d.streak||0;
     state.highlights=d.highlights||{}; state.notes=d.notes||{}; state.recent=d.recent||[];
     if(d.settings){ setFont(d.settings.fontSize||19); state.bell=d.settings.bell!==false;
+      if(d.settings.reminder) state.reminder=d.settings.reminder;
       if(d.settings.theme) document.documentElement.dataset.theme=d.settings.theme; }
     state.favorites=new Set(d.favorites||[]); state.reflections=d.reflections||state.notes;
     state.resume=d.resume||{}; state.parayanDone=new Set(d.parayanDone||[]);

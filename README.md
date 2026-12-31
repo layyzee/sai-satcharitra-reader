@@ -32,8 +32,8 @@ A daily reader for **Sri Sai Satcharitra** (the life and teachings of Shirdi Sai
 ## 🧭 Honest status
 
 - Reading works from bundled text and offline after first load; sync needs internet and your pairing code is the key — keep it private like a password.
-- **Before any Android APK update, export a backup first.** The APK is debug-signed and the persistent-keystore fix is still parked, so an upgrade may ask you to uninstall first and could wipe tablet progress. Import the backup afterwards to restore.
-- Web/Pake daily reminders are not reliable; the Android app shell must fire them.
+- **Before the first signed Android APK, export a backup first.** The installed APK is debug-signed, so moving to the permanent key requires one uninstall; import the backup afterwards. Signed tag releases now fail closed until Balaji adds his own keystore secrets — see [docs/android-signing.md](docs/android-signing.md). Later same-key signed updates should keep progress.
+- Daily reminder: use the downloadable calendar reminder for a reliable alarm. The browser alert only works while the app stays open; there is no native Android scheduler yet.
 - Zero budget: GitHub Pages + free-tier sync backend.
 
 ## 🙏 Credits
