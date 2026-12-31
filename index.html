@@ -1419,7 +1419,7 @@ var state = {
   current:12,                 /* chapter open in reader */
   todayIndex:12,              /* today's chapter */
   completed:new Set([0,1,2,3,4,5,6,7,8,9,10,11]),
-  todayDone:false,
+  todayDone:false, completedDates:{}, lastCompletedToday:null, manualPointerAt:0, streakDate:null,
   streak:6,
   calDone:new Set([2,4,7,10,13,16,21,22,23,24,25,26]), /* 12 read days; last 6 = current streak; index 27 = today, pending */
   bookmarks:new Set([10]),
@@ -1494,6 +1494,9 @@ function importLegacy(){
     state.highlights=revamp.highlights||{}; state.notes=revamp.notes||{};
     state.reflections=revamp.reflections||state.notes; state.recent=(revamp.recent||[]).map(clampIdx);
     state.lastReadDate=revamp.lastReadDate||null;
+    state.completedDates=(revamp.completedDates&&typeof revamp.completedDates==='object')?revamp.completedDates:{};
+    state.lastCompletedToday=(revamp.lastCompletedToday!=null?clampIdx(revamp.lastCompletedToday):null);
+    state.manualPointerAt=+revamp.manualPointerAt||0; state.streakDate=revamp.streakDate||null;
     state.todayDone=!!revamp.todayDone && state.lastReadDate===todayKey();
     if(revamp.settings){ var st=revamp.settings;
       state.fontSize=+st.fontSize||state.fontSize; state.lineHeight=+st.lineHeight||state.lineHeight;
@@ -1584,6 +1587,55 @@ function chapterNumbersOf(set){
   return out.sort(function(a,b){return a-b;});
 }
 function firstChapterNo(i){ return parseInt(String(CHAPTERS[clampIdx(i)].n),10)||1; }
+
+/* ---- daily chapter logic ----
+   todayIndex = next chapter to read (oldest incomplete at/after pointer).
+   Completing ANY chapter counts as today's reading + streak. Pointer never
+   skips an unread chapter and never moves backwards except manual override. */
+function nextIncompleteFrom(i){ for(var k=Math.max(0,i);k<CHAPTERS.length;k++) if(!state.completed.has(k)) return k; return -1; }
+function earliestIncomplete(){ return nextIncompleteFrom(0); }
+function furthestCompleted(){ var f=-1; state.completed.forEach(function(i){ if(i>f)f=i; }); return f; }
+function completedTodayList(){ var t=todayKey(),out=[];
+  Object.keys(state.completedDates||{}).forEach(function(k){
+    if(state.completedDates[k]===t && state.completed.has(+k)) out.push(+k); });
+  return out.sort(function(a,b){return a-b;}); }
+function manualToday(){ return state.manualPointerAt && todayKey(new Date(state.manualPointerAt))===todayKey(); }
+function healDaily(){
+  /* normalise completion dates */
+  var cd={}; Object.keys(state.completedDates||{}).forEach(function(k){
+    var i=+k; if(Number.isInteger(i)&&i>=0&&i<CHAPTERS.length&&state.completed.has(i)
+      && /^\d{4}-\d{2}-\d{2}$/.test(state.completedDates[k])) cd[i]=state.completedDates[k]; });
+  state.completedDates=cd;
+  var today=todayKey(), readToday=(state.lastReadDate===today), doneToday=completedTodayList();
+  if(doneToday.length){ readToday=true; state.lastReadDate=today;
+    if(state.lastCompletedToday==null||doneToday.indexOf(state.lastCompletedToday)===-1)
+      state.lastCompletedToday=doneToday[doneToday.length-1]; }
+  else if(readToday && state.completed.size){
+    /* legacy state: read today but no per-chapter dates. If a later chapter
+       than the pointer is complete, that reading was read-ahead; infer the
+       furthest completed as today's chapter (never invent completion). */
+    var f=furthestCompleted();
+    if(state.lastCompletedToday==null || !state.completed.has(state.lastCompletedToday)){
+      if(f>state.todayIndex || state.completed.has(state.todayIndex)) state.lastCompletedToday=f;
+    }
+    if(state.lastCompletedToday!=null && state.completed.has(state.lastCompletedToday)
+       && !state.completedDates[state.lastCompletedToday])
+      state.completedDates[state.lastCompletedToday]=today;
+  }
+  state.todayDone = readToday && state.lastCompletedToday!=null
+    && state.completed.has(state.lastCompletedToday)
+    && (completedTodayList().length>0);
+  if(!readToday) state.todayDone=false;
+  /* advance pointer past completed chapters (self-heal + rollover),
+     unless user manually set today's chapter today (reread override) */
+  if(!manualToday() && state.completed.has(state.todayIndex)){
+    var nxt=nextIncompleteFrom(state.todayIndex+1);
+    if(nxt===-1) nxt=earliestIncomplete();
+    if(nxt!==-1) state.todayIndex=nxt;
+    /* all complete: pointer stays on last chapter, card shows finished */
+  }
+  return state.todayDone;
+}
 function saveState(){
   if(!HAS_SAVED && !HAS_REAL && !(state.sync&&state.sync.lastSynced)) {
     /* bundle missing and nothing saved: don't write preview progress over a real install.
@@ -1596,6 +1648,8 @@ function saveState(){
     resume:state.resume,streak:state.streak,calDone:Array.from(state.calDone),
     parayanDone:Array.from(state.parayanDone),highlights:state.highlights,notes:state.notes,
     reflections:state.reflections,recent:state.recent,todayDone:state.todayDone,
+    completedDates:state.completedDates,lastCompletedToday:state.lastCompletedToday,
+    manualPointerAt:state.manualPointerAt,streakDate:state.streakDate,
     lastReadDate:state.lastReadDate,
     settings:{fontSize:state.fontSize,lineHeight:state.lineHeight,bell:state.bell,
       reminder:state.reminder,autoNight:state.autoNight,fontFam:state.fontFam,
@@ -1735,30 +1789,60 @@ function weekDotsHtml(){
   return {html:out,count:n};
 }
 function renderToday(){
+  healDaily();
   var now=new Date();
   $("dateline").textContent=now.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   var tc=$("thuChip"); if(tc) tc.hidden=now.getDay()!==4;
-  var bi=dayOfYear(now)%11;
   var c=CHAPTERS[state.todayIndex];
   var wd=weekDotsHtml(), doneN=state.completed.size;
+  var allDone=(doneN>=CHAPTERS.length);
   var foot='<div class="week-dots">'+wd.html+'<span>'+wd.count+' of 7 days this week</span></div>'
     +'<div class="book-progress"><i style="width:'+Math.round(doneN/48*100)+'%"></i></div>'
-    +'<p class="book-line">'+doneN+' of 48 sections read \u00b7 Chapter '+c.n+(state.todayDone?' complete':' in progress')+'</p>';
-  if(state.todayDone){
-    var next=CHAPTERS[Math.min(state.todayIndex+1,47)];
+    +'<p class="book-line">'+doneN+' of 48 sections read \u00b7 '
+    +(allDone?'the whole book is read':(state.completed.has(state.todayIndex)?'Chapter '+c.n+' complete'
+      :((state.resume[state.todayIndex]||0)>0.03?'Chapter '+c.n+' in progress':'next: Chapter '+c.n)))+'</p>';
+  if(allDone){
     $("todayCard").innerHTML='<div class="krow"><p class="k">Daily reading \u00b7 complete</p><span class="streak">'+state.streak+'-day streak</span></div>'
-      +'<h2>Chapter '+c.n+' \u00b7 '+esc(c.title)+'</h2>'
-      +'<div class="exact-box"><p class="ek">Tomorrow</p><p>Chapter '+next.n+', \u201c'+esc(next.title)+'\u201d</p></div>'
-      +'<div class="today-actions"><button class="btn btn-continue" id="rereadBtn">Read it again</button>'
-      +'<button class="btn btn-listen" id="readAheadBtn">Read ahead \u2014 Chapter '+next.n+'</button></div>'+foot;
-    $("rereadBtn").addEventListener("click",function(){ openChapter(state.todayIndex); });
-    $("readAheadBtn").addEventListener("click",function(){ openChapter(Math.min(state.todayIndex+1,47)); });
+      +'<h2>The whole Satcharitra is read</h2>'
+      +'<div class="exact-box"><p class="ek">Om Sai Ram</p><p>All 48 sections complete. Begin again whenever Baba calls.</p></div>'
+      +'<div class="today-actions"><button class="btn btn-continue" id="rereadBtn">Begin again \u2014 Chapter 1</button>'
+      +'<button class="btn btn-listen" id="readAheadBtn">Read the Epilogue again</button></div>'+foot;
+    $("rereadBtn").addEventListener("click",function(){ openChapter(0); });
+    $("readAheadBtn").addEventListener("click",function(){ openChapter(47); });
+  }else if(state.todayDone){
+    var doneIdx=(state.lastCompletedToday!=null?state.lastCompletedToday:state.todayIndex);
+    var dc=CHAPTERS[doneIdx];
+    var pointerIncomplete=!state.completed.has(state.todayIndex);
+    var ahead=nextIncompleteFrom(furthestCompleted()+1);
+    var box, actions;
+    if(pointerIncomplete && state.todayIndex<doneIdx){
+      var resumeP=state.resume[state.todayIndex]||0;
+      box='<div class="exact-box"><p class="ek">Still in progress</p><p>Chapter '+c.n+', \u201c'+esc(c.title)+'\u201d'
+        +(resumeP>0.03?' \u00b7 '+Math.round(resumeP*100)+'% read':'')+' \u2014 your next chapter, whenever you are ready.</p></div>';
+      actions='<div class="today-actions"><button class="btn btn-continue" id="beginBtn">'
+        +(resumeP>0.03?'Continue Chapter '+c.n:'Begin Chapter '+c.n)+'</button>'
+        +(ahead!==-1&&ahead!==state.todayIndex?'<button class="btn btn-listen" id="readAheadBtn">Read ahead \u2014 Chapter '+CHAPTERS[ahead].n+'</button>':'')
+        +'</div>';
+    }else{
+      box='<div class="exact-box"><p class="ek">Tomorrow</p><p>Chapter '+c.n+', \u201c'+esc(c.title)+'\u201d</p></div>';
+      actions='<div class="today-actions"><button class="btn btn-continue" id="rereadBtn">Read it again</button>'
+        +'<button class="btn btn-listen" id="readAheadBtn">Read ahead \u2014 Chapter '+c.n+'</button></div>';
+    }
+    $("todayCard").innerHTML='<div class="krow"><p class="k">Daily reading \u00b7 complete</p><span class="streak">'+state.streak+'-day streak</span></div>'
+      +'<h2>Chapter '+dc.n+' \u00b7 '+esc(dc.title)+'</h2>'
+      +'<p class="book-line" style="margin:2px 0 0">Read today \u2713</p>'+box+actions+foot;
+    var bb=$("beginBtn"); if(bb) bb.addEventListener("click",function(){ openChapter(state.todayIndex); });
+    var rb=$("rereadBtn"); if(rb) rb.addEventListener("click",function(){ openChapter(doneIdx); });
+    var ra=$("readAheadBtn"); if(ra) ra.addEventListener("click",function(){
+      openChapter(pointerIncomplete&&state.todayIndex<doneIdx&&ahead!==-1?ahead:state.todayIndex); });
   }else{
     var resume=state.resume[state.todayIndex]||0;
+    var started=resume>0.03;
     $("todayCard").innerHTML='<div class="krow"><p class="k">Daily reading</p><span class="streak">'+state.streak+'-day streak</span></div>'
       +'<h2>Chapter '+c.n+' \u00b7 '+esc(c.title)+'</h2>'
-      +'<div class="exact-box"><p class="ek">Continue from your exact line</p><p>'+exactLineSnippet(c,resume)+'</p></div>'
-      +'<div class="today-actions"><button class="btn btn-continue" id="beginBtn">'+(resume>0.03?"Continue reading":"Begin reading")+'</button>'
+      +'<div class="exact-box"><p class="ek">'+(started?'Continue from your exact line \u00b7 '+Math.round(resume*100)+'%':'Begin chapter')+'</p><p>'
+      +(started?exactLineSnippet(c,resume):esc(c.subjects)+' \u00b7 about '+c.mins+' minutes.')+'</p></div>'
+      +'<div class="today-actions"><button class="btn btn-continue" id="beginBtn">'+(started?"Continue reading":"Begin reading")+'</button>'
       +'<button class="btn btn-listen" id="listenTodayBtn">'+ICONS.play+' Listen</button></div>'+foot;
     $("beginBtn").addEventListener("click",function(){ openChapter(state.todayIndex); });
     $("listenTodayBtn").addEventListener("click",function(){ openChapter(state.todayIndex);
@@ -2081,8 +2165,15 @@ function renderReader(){
     +'<p class="keys-hint"><kbd>[</kbd> previous · <kbd>]</kbd> next · <kbd>B</kbd> bookmark · <kbd>F</kbd> favourite · <kbd>L</kbd> listen / pause</p>';
   var cb=$("completeBtn"); if(cb) cb.addEventListener("click",function(){ completeChapter(i); });
   var ub=$("uncompleteBtn"); if(ub) ub.addEventListener("click",function(){
-    state.completed.delete(i);
-    if(i===state.todayIndex){ state.todayDone=false; }
+    state.completed.delete(i); delete state.completedDates[i];
+    if(state.lastCompletedToday===i){
+      var left=completedTodayList();
+      state.lastCompletedToday=left.length?left[left.length-1]:null;
+      if(!left.length){ state.todayDone=false;
+        if(state.streakDate===todayKey()&&state.streak>0) state.streak-=1;
+        state.streakDate=null; } }
+    if(i<state.todayIndex && !manualToday()) state.todayIndex=i;
+    healDaily();
     renderReader(); renderLists($("phoneFilter")?$("phoneFilter").value:""); renderToday(); saveState(); toast("Chapter "+c.n+" marked unread");
   });
   $("endBellBtn").addEventListener("click",function(){ ringBell(1); });
@@ -2113,24 +2204,36 @@ function toggleFavorite(){ var i=state.current;
 $("favBtn").addEventListener("click",toggleFavorite);
 
 function completeChapter(i){
-  var wasToday=(i===state.todayIndex&&!state.todayDone);
+  var today=todayKey();
+  var yesterday=todayKey(new Date(Date.now()-864e5));
+  var firstToday=(state.lastReadDate!==today);
   state.completed.add(i);
+  state.completedDates[i]=today;
+  state.lastCompletedToday=i;
   delete state.resume[i];
-  if(wasToday){ state.todayDone=true; state.streak+=1; state.lastReadDate=todayKey(); state.calDone.add(27); }
+  if(firstToday){
+    if(state.lastReadDate===yesterday) state.streak+=1;
+    else if(!state.lastReadDate && state.streak>0){ /* legacy streak assumed current */ }
+    else state.streak=1;
+    state.streakDate=today;
+  }
+  state.todayDone=true; state.lastReadDate=today; state.calDone.add(27);
+  healDaily(); /* advance pointer past completed, never skip unread */
   if(state.bell) ringBell(2);
   var bi=dayOfYear(new Date())%11;
   $("doneTitle").textContent="Chapter "+CHAPTERS[i].n+" complete";
-  $("doneBlessing").textContent="“"+ASSURANCES[bi]+"”";
-  $("doneStreak").textContent=wasToday?("Day "+state.streak+" of your daily reading · "+state.completed.size+" of 48 sections"):(state.completed.size+" of 48 sections read");
-  var nextIdx=Math.min(i+1,47);
-  $("doneNext").textContent=i<47?("Continue — Chapter "+CHAPTERS[nextIdx].n+", "+CHAPTERS[nextIdx].title):"You have finished the book";
-  $("doneNext").disabled=i>=47;
+  $("doneBlessing").textContent="\u201c"+ASSURANCES[bi]+"\u201d";
+  $("doneStreak").textContent="Day "+state.streak+" of your daily reading \u00b7 "+state.completed.size+" of 48 sections";
+  var nextIdx=nextIncompleteFrom(i+1); if(nextIdx===-1) nextIdx=earliestIncomplete();
+  $("doneNext").textContent=nextIdx!==-1?("Continue \u2014 Chapter "+CHAPTERS[nextIdx].n+", "+CHAPTERS[nextIdx].title):"You have finished the book";
+  $("doneNext").disabled=nextIdx===-1;
+  state._doneNextIdx=nextIdx;
   $("doneOverlay").classList.add("show");
   renderReader(); renderLists($("phoneFilter")?$("phoneFilter").value:""); renderToday(); saveState();
 }
 $("doneNext").addEventListener("click",function(){
   $("doneOverlay").classList.remove("show");
-  openChapter(Math.min(state.current+1,47));
+  openChapter(state._doneNextIdx!=null&&state._doneNextIdx!==-1?state._doneNextIdx:Math.min(state.current+1,47));
 });
 $("doneHome").addEventListener("click",function(){
   $("doneOverlay").classList.remove("show"); go("today");
@@ -2292,7 +2395,7 @@ function renderParayan(){
 $("startParayan").addEventListener("click",function(){
   var t=parayanTodayIdx();
   if(state.todayIndex!==PARAYAN[t].from && !confirm("Begin parayan? Today's chapter will move to "+PARAYAN[t].label+". Completed chapters will not change.")) return;
-  state.todayIndex=PARAYAN[t].from; state.todayDone=state.completed.has(state.todayIndex); state.userTouched=true; saveState();
+  state.todayIndex=PARAYAN[t].from; state.manualPointerAt=Date.now(); state.todayDone=completedTodayList().length>0; state.userTouched=true; saveState();
   renderToday(); renderLists($("phoneFilter")?$("phoneFilter").value:"");
   toast("Parayan begun — today: "+PARAYAN[t].label);
   go("today");
@@ -2479,7 +2582,8 @@ $("currentChapterSelect").addEventListener("change",function(){
   if(i===prev) return;
   if(!confirm("Set today's chapter to Chapter "+CHAPTERS[i].n+"? Your completed chapters will not change.")){
     this.value=String(prev); return; }
-  state.todayIndex=i; state.current=i; state.todayDone=state.completed.has(i);
+  state.todayIndex=i; state.current=i; state.manualPointerAt=Date.now();
+  state.todayDone=completedTodayList().length>0;
   state.userTouched=true;
   renderToday(); renderReader(); renderLists($("phoneFilter")?$("phoneFilter").value:""); saveState();
   toast("Today's chapter set to Chapter "+CHAPTERS[i].n);
@@ -2487,6 +2591,7 @@ $("currentChapterSelect").addEventListener("change",function(){
 function resetProgress(){
   if(!confirm("Start fresh? Completed chapters, streak, bookmarks, reading place and parayan progress will be cleared. Notes, highlights and favourites are kept. Export a backup first if unsure.")) return;
   state.completed.clear(); state.todayIndex=0; state.current=0; state.todayDone=false;
+  state.completedDates={}; state.lastCompletedToday=null; state.manualPointerAt=0; state.streakDate=null; state.lastReadDate=null;
   state.streak=0; state.calDone.clear(); state.resume={}; state.bookmarks.clear(); state.parayanDone.clear();
   state.userTouched=true; saveState();
   renderToday(); renderReader(); renderLists(""); renderParayan(); renderMore(); syncSettings();
@@ -2632,6 +2737,7 @@ $("exportBtn").addEventListener("click",function(){
     completed:Array.from(state.completed),bookmarks:Array.from(state.bookmarks),favorites:Array.from(state.favorites),
     reflections:state.reflections,resume:state.resume,parayanDone:Array.from(state.parayanDone),
     calDone:Array.from(state.calDone),lastReadDate:state.lastReadDate,todayIndex:state.todayIndex,
+    completedDates:state.completedDates,lastCompletedToday:state.lastCompletedToday,manualPointerAt:state.manualPointerAt,streakDate:state.streakDate,
     streak:state.streak,highlights:state.highlights,notes:state.notes,recent:state.recent,
     settings:{fontSize:state.fontSize,lineHeight:state.lineHeight,bell:state.bell,reminder:state.reminder,autoNight:state.autoNight,fontFam:state.fontFam,large:state.large,wake:state.wake,plan:state.plan,customPerDay:state.customPerDay,graceWeek:state.graceWeek,graceUsed:state.graceUsed,ttsRate:state.ttsRate,preAutoTheme:state.preAutoTheme||null,theme:state.autoNight&&state.preAutoTheme?state.preAutoTheme:document.documentElement.dataset.theme}};
   var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
@@ -2676,7 +2782,10 @@ $("importFile").addEventListener("change",function(){
     state.graceWeek=st.graceWeek||null; state.graceUsed=!!st.graceUsed;
     if(st.ttsRate) state.ttsRate=+st.ttsRate||1;
     setFont(st.fontSize||19);
-    state.todayDone=state.completed.has(state.todayIndex);
+    state.completedDates=(d.completedDates&&typeof d.completedDates==='object')?d.completedDates:{};
+    state.lastCompletedToday=(d.lastCompletedToday!=null?clampIdx(d.lastCompletedToday):null);
+    state.manualPointerAt=+d.manualPointerAt||0; state.streakDate=d.streakDate||null;
+    healDaily();
     state.userTouched=true; saveState();
     if(state.autoNight) applyAutoNight();
     renderToday(); renderReader(); renderLists(""); renderParayan(); renderMore(); syncSettings(); closeSettings();
@@ -2725,6 +2834,8 @@ function syncSnapshot(){
     highlights:state.highlights,notes:state.notes,reflections:state.notes,
     recent:state.recent,parayanDone:Array.from(state.parayanDone),
     calDone:Array.from(state.calDone),todayDone:state.todayDone,
+    completedDates:state.completedDates,lastCompletedToday:state.lastCompletedToday,
+    manualPointerAt:state.manualPointerAt,streakDate:state.streakDate,
     lastReadDate:state.lastReadDate,
     settings:{fontSize:state.fontSize,lineHeight:state.lineHeight,bell:state.bell,
       reminder:state.reminder,autoNight:state.autoNight,fontFam:state.fontFam,
@@ -2776,8 +2887,13 @@ function mergeSyncState(d){
   if(remotePosAt>state.sync.positionUpdatedAt){
     if(d.currentChapter!=null) state.current=clampIdx(d.currentChapter);
     else if(d.activeReadingChapter!=null) state.current=chapterRefToIndex(d.activeReadingChapter);
-    if(d.todayIndex!=null) state.todayIndex=clampIdx(d.todayIndex);
-    else if(d.currentDailyChapter!=null) state.todayIndex=chapterRefToIndex(d.currentDailyChapter);
+    /* pointer: monotonic advance; only a newer manual override may move it back */
+    var remotePtr=(d.todayIndex!=null?clampIdx(d.todayIndex)
+      :(d.currentDailyChapter!=null?chapterRefToIndex(d.currentDailyChapter):null));
+    if(remotePtr!=null){
+      if((+d.manualPointerAt||0)>state.manualPointerAt){ state.todayIndex=remotePtr; state.manualPointerAt=+d.manualPointerAt; }
+      else if(remotePtr>state.todayIndex) state.todayIndex=remotePtr;
+    }
     if(d.resume&&typeof d.resume==="object") state.resume=d.resume;
     else if(d.scrollPct!=null){ state.resume[state.current]=Math.min(1,+d.scrollPct/100); }
     state.sync.positionUpdatedAt=remotePosAt;
@@ -2801,9 +2917,16 @@ function mergeSyncState(d){
     Object.keys(d.resume).forEach(function(k){
       if(state.resume[k]==null) state.resume[k]=d.resume[k]; });
   }
+  if(d.completedDates&&typeof d.completedDates==='object')
+    Object.keys(d.completedDates).forEach(function(k){ var i=clampIdx(+k);
+      if(state.completed.has(i)&&(!state.completedDates[i]||d.completedDates[k]>state.completedDates[i]))
+        state.completedDates[i]=d.completedDates[k]; });
+  if(d.lastCompletedToday!=null&&state.completed.has(clampIdx(d.lastCompletedToday)))
+    state.lastCompletedToday=clampIdx(d.lastCompletedToday);
+  if(d.streakDate&&(!state.streakDate||d.streakDate>state.streakDate)) state.streakDate=d.streakDate;
   if(d.lastReadDate&&(!state.lastReadDate||d.lastReadDate>state.lastReadDate))
     state.lastReadDate=d.lastReadDate;
-  state.todayDone=state.lastReadDate===todayKey()&&state.completed.has(state.todayIndex);
+  healDaily();
   state.sync.updatedAt=Math.max(state.sync.updatedAt,+d.updatedAt||0);
   renderToday(); renderReader(); renderLists($("phoneFilter")?$("phoneFilter").value:"");
   renderParayan(); syncSettings();
@@ -3026,6 +3149,7 @@ function stateHash(){
     state.lineHeight,state.fontFam,state.bell,state.reminder,state.autoNight,
     state.large,state.wake,state.plan,state.customPerDay,state.ttsRate,
     state.autoNight&&state.preAutoTheme?state.preAutoTheme:document.documentElement.dataset.theme,
+    state.todayDone,state.lastReadDate,state.lastCompletedToday,state.manualPointerAt,
     Math.round((state.resume[state.current]||0)*20)]);
 }
 /* watch for reading changes (complete/bookmark/note/highlight/place/settings) */
@@ -3346,6 +3470,7 @@ function renderMore(){
 document.documentElement.style.setProperty("--read-lh",state.lineHeight);
 if(FONT_FAMS[state.fontFam]) document.documentElement.style.setProperty("--serif",FONT_FAMS[state.fontFam]);
 if(state.large) document.documentElement.classList.add("large-text");
+healDaily();
 renderLists("");
 renderToday();
 renderReader();
@@ -3370,7 +3495,12 @@ syncSettings();
 syncOnline();
 window.addEventListener("resize",syncOnline);
 go("today");
-setInterval(function(){ renderNextAarti(); renderAartis(); if(state.view==="today") renderDashExtras(); },60000);
+var _lastDayKey=todayKey();
+setInterval(function(){ renderNextAarti(); renderAartis();
+  if(todayKey()!==_lastDayKey){ _lastDayKey=todayKey(); healDaily(); renderToday(); renderLists($("phoneFilter")?$("phoneFilter").value:""); saveState(); }
+  else if(state.view==="today") renderDashExtras(); },60000);
+document.addEventListener("visibilitychange",function(){
+  if(!document.hidden&&todayKey()!==_lastDayKey){ _lastDayKey=todayKey(); healDaily(); renderToday(); saveState(); } });
 </script>
 </body>
 </html>
