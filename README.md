@@ -8,19 +8,21 @@
 
 </div>
 
-A daily reader for **Sri Sai Satcharitra** (the life and teachings of Shirdi Sai Baba, translated by N. V. Gunaji), built around one habit: **one chapter a day, exactly where you left off** — on Mac and Android tablet.
+A daily reader for **Sri Sai Satcharitra** (the life and teachings of Shirdi Sai Baba, translated by N. V. Gunaji), built around one habit: **one chapter a day, quietly, exactly where you left off** — on Mac and Android tablet.
 
 ## ✨ What it does
 
-- **Dashboard home** — darshan, today's chapter, daily assurance and quote, streak, aarti times, quick tiles for everything
-- **Exact resume** — reopen and continue at the precise spot, with your streak and bookmarks intact
+- **One Chapter, Quietly home** — darshan, today's chapter, assurance, one sankalp and a quiet sync/aarti line; everything else lives in Chapters, Notebook, Darshan or More
+- **Exact-line resume** — reopen at the paragraph where you stopped; if Mac and tablet both moved, the app asks which line to keep instead of overwriting silently
 - **Mac ↔ tablet sync** — pair with a 6-character code; pairing confirms with a clear success/error popup showing what was pulled
+- **Notebook** — sankalps (mark answered), reflections, highlights and favourite chapters together
 - **13 archival Baba photos** — verified historical images with credits, slideshow, wallpaper view and download
+- **Full-text search** across all 48 sections, plus Baba's words and leelas
 - **Reading plans** — including Saptah Parayan, with finish date and a grace day for real life
-- **Journal & favourites**, Shirdi places, Baba timeline, festivals
-- **Read-aloud** with paragraph highlighting and a tanpura drone
-- **4 themes** — Sacred Parchment, Dwarkamai Dusk, Midnight Shirdi and more, with font controls
+- **Read-aloud** with paragraph highlighting and a tanpura drone; **Aa** reading sheet for text, spacing, typeface and theme
+- **Thursday emphasis** — Baba's day is marked gently on Today
 - **All 48 reading sections** (Chapters 1–51, Epilogue & Aarti), the 4 daily aartis, and the 11 Assurances
+- **Export/import backup** — progress, exact line, notes, highlights and sankalps as JSON
 
 ## 📱 Get it
 
@@ -29,8 +31,9 @@ A daily reader for **Sri Sai Satcharitra** (the life and teachings of Shirdi Sai
 
 ## 🧭 Honest status
 
-- Reading works from bundled text; sync needs internet and your pairing code is the key — keep it private like a password.
-- The APK is debug-signed, so an upgrade may ask you to uninstall first. Export a backup (or sync from Mac) before updating.
+- Reading works from bundled text and offline after first load; sync needs internet and your pairing code is the key — keep it private like a password.
+- **Before any Android APK update, export a backup first.** The APK is debug-signed and the persistent-keystore fix is still parked, so an upgrade may ask you to uninstall first and could wipe tablet progress. Import the backup afterwards to restore.
+- Web/Pake daily reminders are not reliable; the Android app shell must fire them.
 - Zero budget: GitHub Pages + free-tier sync backend.
 
 ## 🙏 Credits
