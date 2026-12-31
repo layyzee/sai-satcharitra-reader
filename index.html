@@ -19,37 +19,17 @@
     --bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
   /* Canonical themes from the previous app — every colour is a token. */
-  html[data-theme="parchment"]{ /* Sacred Parchment · ivory & gold */
-    --bg:#f4ecdb; --bg2:#eadfc6; --paper:#fdf8ec; --ink:#3a2c1c; --ink2:#6d5940; --faint:#97825f;
-    --line:#ddcdaa; --accent:#a85418; --accent2:#87400f; --gold:#b8862b; --soft:#f0e4c9;
-    --mark:#f6d67c; --good:#5d7a3a; --bad:#b03a2e; --on-accent:#fff8ec; --knob:#fffdf6;
-    --shadow:0 10px 30px rgba(90,60,20,.14); color-scheme:light;
-  }
-  html[data-theme="dusk"]{ /* Dwarakamai Dusk · lamplight brown & amber */
-    --bg:#241812; --bg2:#2e1f16; --paper:#34251a; --ink:#f0dfc2; --ink2:#cdb28c; --faint:#a08664;
-    --line:#4d3826; --accent:#e08a3c; --accent2:#eda35c; --gold:#d9a441; --soft:#3f2c1e;
-    --mark:#7a5a16; --good:#a8c078; --bad:#e88a7a; --on-accent:#2a1a0c; --knob:#f7ead2;
-    --shadow:0 10px 30px rgba(0,0,0,.45); color-scheme:dark;
-  }
-  html[data-theme="midnight"]{ /* Midnight Shirdi · deep blue night, gold */
-    --bg:#0e1420; --bg2:#141c2c; --paper:#182236; --ink:#e8e3d3; --ink2:#b6bcc9; --faint:#828da0;
-    --line:#2a3752; --accent:#d9a441; --accent2:#e8bc66; --gold:#d9a441; --soft:#1f2b44;
-    --mark:#6b5518; --good:#8fc48a; --bad:#e88a7a; --on-accent:#1a1408; --knob:#eef1f6;
-    --shadow:0 10px 30px rgba(0,0,0,.5); color-scheme:dark;
-  }
-  html[data-theme="slate"]{ /* Modern Slate · cool grey, saffron accent */
-    --bg:#eef0f2; --bg2:#e1e6ea; --paper:#ffffff; --ink:#232a31; --ink2:#55606a; --faint:#7f8b96;
-    --line:#d3dae0; --accent:#b35c1e; --accent2:#8f4512; --gold:#b07f24; --soft:#e8ecf0;
-    --mark:#ffe08a; --good:#4f7a45; --bad:#b03a2e; --on-accent:#ffffff; --knob:#ffffff;
-    --shadow:0 10px 30px rgba(40,50,60,.12); color-scheme:light;
-  }
+  html[data-theme="parchment"]{--bg:#f3ead9;--bg2:#f3ead9;--surface:#fbf6ea;--surface2:#eadfc8;--paper:#fbf6ea;--ink:#2b2118;--ink2:#5c4b36;--muted:#5c4b36;--faint:#6b573f;--line:#ddd0b6;--line2:#c6b28c;--accent:#8a4b12;--accent2:#8a4b12;--accent-soft:#f2dfba;--gold:#96560a;--marigold:#96560a;--soft:#eadfc8;--mark:#e8b64c66;--hl:#e8b64c66;--good:#2f7d4f;--bad:#b42318;--reader-bg:#fbf6ea;--on-accent:#ffffff;--knob:#2b2118;--shadow:0 12px 32px rgba(80,58,28,.14);--r:14px;color-scheme:light}
+  html[data-theme="dusk"]{--bg:#231a21;--bg2:#231a21;--surface:#2d212b;--surface2:#392b37;--paper:#2d212b;--ink:#f3e9ee;--ink2:#c9b2c1;--muted:#c9b2c1;--faint:#b198a9;--line:#42303f;--line2:#5a4355;--accent:#e3acbc;--accent2:#e3acbc;--accent-soft:#2b1812;--gold:#e0a83e;--marigold:#e0a83e;--soft:#392b37;--mark:#e3acbc2e;--hl:#e3acbc2e;--good:#8fc79a;--bad:#e59a8a;--reader-bg:#291e27;--on-accent:#171106;--knob:#f3e9ee;--shadow:0 16px 40px rgba(0,0,0,.5);--r:14px;color-scheme:dark}
+  html[data-theme="midnight"]{--bg:#04060c;--bg2:#04060c;--surface:#0a0f1a;--surface2:#121a2a;--paper:#0a0f1a;--ink:#e7ebf3;--ink2:#a2adc0;--muted:#a2adc0;--faint:#828ea3;--line:#182238;--line2:#28365a;--accent:#e0a83e;--accent2:#e0a83e;--accent-soft:#241a0c;--gold:#e0a83e;--marigold:#e0a83e;--soft:#121a2a;--mark:#e0a83e2e;--hl:#e0a83e2e;--good:#8fc79a;--bad:#e59a8a;--reader-bg:#070b14;--on-accent:#171106;--knob:#e7ebf3;--shadow:0 16px 40px rgba(0,0,0,.6);--r:14px;color-scheme:dark}
+  html[data-theme="slate"]{--bg:#1b2027;--bg2:#1b2027;--surface:#232a33;--surface2:#2c3540;--paper:#232a33;--ink:#e9edf2;--ink2:#b6c0cc;--muted:#b6c0cc;--faint:#9dabbc;--line:#333e4a;--line2:#475666;--accent:#a9c6e8;--accent2:#a9c6e8;--accent-soft:#2a3648;--gold:#e0a83e;--marigold:#e0a83e;--soft:#2c3540;--mark:#a9c6e82e;--hl:#a9c6e82e;--good:#8fc79a;--bad:#e59a8a;--reader-bg:#20262f;--on-accent:#171106;--knob:#e9edf2;--shadow:0 16px 40px rgba(0,0,0,.5);--r:14px;color-scheme:dark}
 
-  html[data-theme="trueblack"]{--bg:#000;--bg2:#070707;--paper:#0d0d0d;--ink:#f5f1e8;--ink2:#c9c2b4;--faint:#9b9588;--line:#262626;--accent:#d9a441;--accent2:#e8bc66;--gold:#d9a441;--soft:#161616;--mark:#6b5518;--good:#9cc184;--bad:#e88a7a;--on-accent:#171106;--knob:#f5f1e8;--shadow:none;color-scheme:dark}
-  html[data-theme="ash"]{--bg:#11100f;--bg2:#171512;--paper:#1c1a17;--ink:#f2ede3;--ink2:#c8beb0;--faint:#a19789;--line:#332f29;--accent:#d9a441;--accent2:#e8bc66;--gold:#d9a441;--soft:#24211d;--mark:#6b5518;--good:#9cc184;--bad:#e88a7a;--on-accent:#171106;--knob:#f2ede3;--shadow:none;color-scheme:dark}
-  html[data-theme="neem"]{--bg:#07110c;--bg2:#0b1811;--paper:#101f16;--ink:#edf3e9;--ink2:#bcc9b8;--faint:#93a48f;--line:#24382a;--accent:#d9a441;--accent2:#e8bc66;--gold:#d9a441;--soft:#17291d;--mark:#5d5718;--good:#9cc184;--bad:#e88a7a;--on-accent:#171106;--knob:#edf3e9;--shadow:none;color-scheme:dark}
-  html[data-theme="indigo"]{--bg:#050914;--bg2:#090f1d;--paper:#0e1626;--ink:#eef1f6;--ink2:#c0c8d6;--faint:#98a3b5;--line:#22304a;--accent:#d9a441;--accent2:#e8bc66;--gold:#d9a441;--soft:#162238;--mark:#6b5518;--good:#9cc184;--bad:#e88a7a;--on-accent:#171106;--knob:#eef1f6;--shadow:none;color-scheme:dark}
-  html[data-theme="maroon"]{--bg:#120607;--bg2:#1a0a0c;--paper:#211013;--ink:#f6ece8;--ink2:#d2beb8;--faint:#aa948e;--line:#3d2226;--accent:#e0aa4e;--accent2:#efc06c;--gold:#e0aa4e;--soft:#2c171a;--mark:#6b4a18;--good:#9cc184;--bad:#f0a08f;--on-accent:#1b1105;--knob:#f6ece8;--shadow:none;color-scheme:dark}
-  html[data-theme="porcelain"]{--bg:#f7f5f0;--bg2:#efede7;--paper:#fff;--ink:#1c1b18;--ink2:#57534b;--faint:#7c776d;--line:#dedbd2;--accent:#9a5a12;--accent2:#7c460d;--gold:#9a741f;--soft:#f0eee8;--mark:#f6d67c;--good:#4f7a45;--bad:#b03a2e;--on-accent:#fff;--knob:#fff;--shadow:none;color-scheme:light}
+  html[data-theme="trueblack"]{--bg:#050505;--bg2:#050505;--surface:#0f0f0e;--surface2:#171714;--paper:#0f0f0e;--ink:#ede9df;--ink2:#aaa59a;--muted:#aaa59a;--faint:#8a8578;--line:#201f1c;--line2:#302e29;--accent:#e8a33d;--accent2:#e8a33d;--accent-soft:#241a0c;--gold:#e8a33d;--marigold:#e8a33d;--soft:#171714;--mark:#e8a33d30;--hl:#e8a33d30;--good:#8fc79a;--bad:#e59a8a;--reader-bg:#0a0a09;--on-accent:#171106;--knob:#ede9df;--shadow:0 16px 40px rgba(0,0,0,.55);--r:14px;color-scheme:dark}
+  html[data-theme="ash"]{--bg:#101012;--bg2:#101012;--surface:#17181a;--surface2:#202125;--paper:#17181a;--ink:#e9e9e7;--ink2:#a9abb0;--muted:#a9abb0;--faint:#878a90;--line:#25262a;--line2:#35373d;--accent:#cdb488;--accent2:#cdb488;--accent-soft:#272219;--gold:#d9a94f;--marigold:#d9a94f;--soft:#202125;--mark:#cdb48830;--hl:#cdb48830;--good:#8fc79a;--bad:#e59a8a;--reader-bg:#131416;--on-accent:#171106;--knob:#e9e9e7;--shadow:0 16px 40px rgba(0,0,0,.5);--r:14px;color-scheme:dark}
+  html[data-theme="neem"]{--bg:#050907;--bg2:#050907;--surface:#0c120e;--surface2:#141d16;--paper:#0c120e;--ink:#e7ede4;--ink2:#a5b2a2;--muted:#a5b2a2;--faint:#84937f;--line:#1c2820;--line2:#2c3d30;--accent:#a9c787;--accent2:#a9c787;--accent-soft:#182414;--gold:#e0a83e;--marigold:#e0a83e;--soft:#141d16;--mark:#a9c7872e;--hl:#a9c7872e;--good:#8fc79a;--bad:#e59a8a;--reader-bg:#080d09;--on-accent:#171106;--knob:#e7ede4;--shadow:0 16px 40px rgba(0,0,0,.55);--r:14px;color-scheme:dark}
+  html[data-theme="indigo"]{--bg:#04060c;--bg2:#04060c;--surface:#0a0f1a;--surface2:#121a2a;--paper:#0a0f1a;--ink:#e7ebf3;--ink2:#a2adc0;--muted:#a2adc0;--faint:#828ea3;--line:#182238;--line2:#28365a;--accent:#9db1dd;--accent2:#9db1dd;--accent-soft:#141e36;--gold:#e0a83e;--marigold:#e0a83e;--soft:#121a2a;--mark:#9db1dd2e;--hl:#9db1dd2e;--good:#8fc79a;--bad:#e59a8a;--reader-bg:#070b14;--on-accent:#171106;--knob:#e7ebf3;--shadow:0 16px 40px rgba(0,0,0,.6);--r:14px;color-scheme:dark}
+  html[data-theme="maroon"]{--bg:#090507;--bg2:#090507;--surface:#130b10;--surface2:#1e1219;--paper:#130b10;--ink:#f1e7eb;--ink2:#b5a2ab;--muted:#b5a2ab;--faint:#94808b;--line:#291b23;--line2:#3d2936;--accent:#dda08f;--accent2:#dda08f;--accent-soft:#2b1812;--gold:#e0a83e;--marigold:#e0a83e;--soft:#1e1219;--mark:#dda08f2e;--hl:#dda08f2e;--good:#8fc79a;--bad:#e59a8a;--reader-bg:#0e080b;--on-accent:#171106;--knob:#f1e7eb;--shadow:0 16px 40px rgba(0,0,0,.55);--r:14px;color-scheme:dark}
+  html[data-theme="porcelain"]{--bg:#f7f7f5;--bg2:#f7f7f5;--surface:#ffffff;--surface2:#efefec;--paper:#ffffff;--ink:#1a1a19;--ink2:#5d5d5a;--muted:#5d5d5a;--faint:#71716d;--line:#e4e4e0;--line2:#d0d0ca;--accent:#9a4a08;--accent2:#9a4a08;--accent-soft:#fdf0e0;--gold:#a35a00;--marigold:#a35a00;--soft:#efefec;--mark:#f5c54255;--hl:#f5c54255;--good:#2f7d4f;--bad:#b42318;--reader-bg:#ffffff;--on-accent:#ffffff;--knob:#1a1a19;--shadow:0 12px 32px rgba(20,20,18,.10);--r:14px;color-scheme:light}
   html,body{height:100%}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:40px}
@@ -617,6 +597,109 @@
     .bottomnav{display:grid}
   }
   @media(min-width:920px){.bottomnav{display:none!important}}
+
+  /* ===== Round 2 pixel-match to approved mockup ===== */
+  body{font:400 15px/1.55 "General Sans",-apple-system,"Segoe UI",sans-serif}
+  h1{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+  h2{font-size:16px;font-weight:600}
+  .app{display:grid;grid-template-columns:208px 1fr;max-width:1120px;margin:0 auto;height:100dvh}
+  .sidebar{background:var(--bg);border-right:1px solid var(--line);padding:22px 16px;gap:4px}
+  .side-brand{gap:10px;padding:6px 8px 18px}
+  .side-brand img{width:34px;height:34px;border-color:var(--line2)}
+  .side-brand h1{font-size:15px;font-weight:600;line-height:1.2}
+  .side-brand p{font-size:12px;color:var(--ink2);margin:0}
+  .side-nav{gap:0}
+  .side-nav button{gap:10px;min-height:38px;padding:8px 10px;border-radius:10px;font-size:14px;font-weight:500;color:var(--ink2);transition:background .18s,color .18s}
+  .side-nav button svg{width:18px;height:18px}
+  .side-nav button:hover{background:var(--soft);color:var(--ink)}
+  .side-nav button.on{background:var(--soft);color:var(--ink);font-weight:500}
+  .side-foot{margin-top:auto;padding:12px 10px 0;border-top:1px solid var(--line);font-size:12px;color:var(--faint);line-height:1.5}
+  .theme-label{font-size:12px;color:var(--faint);padding:0;border-top:0;margin:0}
+  .theme-dots{gap:7px;margin-top:8px;flex-wrap:wrap;max-width:172px;padding:0}
+  .theme-dot{width:22px;height:22px;min-height:22px;border:1px solid var(--line2)}
+  .theme-dot.on{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--accent)}
+  .side-note{margin:12px 0 0;font-size:12px;color:var(--faint);line-height:1.5}
+  .view{max-width:none;margin:0;padding:24px 32px 90px}
+  #view-today{max-width:none}
+  .page-head h2{font-family:var(--sans);font-size:20px;font-weight:600;letter-spacing:-.01em;margin:0}
+  .page-head p{font-size:13px;color:var(--ink2);margin:3px 0 18px}
+  .more-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 15px;border-radius:10px;font-size:14px;font-weight:500;border:1px solid var(--line2);background:var(--paper);color:var(--ink);transition:background .18s,border-color .18s}
+  .btn:hover{background:var(--soft)}
+  .btn-continue{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:500}
+  .btn-continue:hover{background:var(--ink);opacity:.88}
+  .btn-listen{background:var(--paper);border:1px solid var(--line2);color:var(--ink)}
+  .btn-listen svg{width:16px;height:16px}
+  /* Today split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:14px 32px;align-items:stretch}
+  .split-right{display:block;min-width:0}
+  .date-row{gap:8px;min-height:0;font-size:13px;color:var(--ink2)}
+  .date-row .dot{background:var(--gold)}
+  .dateline{font-size:13px;color:var(--ink2);font-weight:400}
+  .thu-chip{font-size:12px;font-weight:500;color:var(--accent);background:var(--accent-soft);border:0;border-radius:999px;padding:3px 9px}
+  .darshan-card{display:flex;flex-direction:column;width:100%;height:100%;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+  .darshan-card .ph{flex:1;min-height:0;width:100%;display:flex;background:#fff;padding:16px 16px 0;cursor:pointer}
+  .darshan-card .ph img{width:100%;height:100%;min-height:380px;object-fit:cover;object-position:top center;display:block}
+  .darshan-card .cap{padding:14px 16px 12px}
+  .darshan-quote{font-family:var(--serif);font-size:16.5px;line-height:1.45;font-style:italic;margin:0}
+  .darshan-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;font-size:12px;color:var(--ink2)}
+  .darshan-sub .all-darshan{min-height:32px;padding:4px 8px;border-radius:9px;font-size:13px;font-weight:500;color:var(--ink2);background:transparent;border:0}
+  .darshan-sub .all-darshan:hover{background:var(--soft);color:var(--ink)}
+  .today-card{margin-top:14px;padding:18px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+  .today-card .krow{margin:0}
+  .today-card .k{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink2);background:var(--soft);border-radius:999px;padding:3px 9px;margin:0}
+  .today-card .streak{font-size:13px;color:var(--ink2)}
+  .today-card h2{font-family:var(--sans);font-size:16px;font-weight:600;line-height:1.35;margin:10px 0 0}
+  .exact-box{margin:10px 0 0;padding:11px 13px;background:var(--soft);border-radius:10px;font-size:14px;line-height:1.55}
+  .exact-box .ek{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);margin:0 0 3px}
+  .exact-box p{font-family:var(--serif);font-size:14px;line-height:1.55;color:var(--ink);margin:0}
+  .today-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .week-dots{display:flex;gap:6px;align-items:center;margin:16px 0 0}
+  .week-dots i{width:9px;height:9px;border-radius:50%;background:var(--line2)}
+  .week-dots i.done{background:var(--gold)}
+  .week-dots i.today{box-shadow:0 0 0 3px var(--accent-soft);background:var(--gold)}
+  .week-dots span{margin-left:auto;font-size:13px;color:var(--ink2)}
+  .book-progress{height:5px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:10px}
+  .book-progress i{background:var(--gold);border-radius:99px}
+  .book-line{font-size:12px;color:var(--faint);margin:6px 0 0}
+  .quiet-rows{margin-top:10px;border-top:0}
+  .quiet-row{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:9px 4px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+  .quiet-row:first-child{border-top:1px solid var(--line)}
+  .quiet-row svg{width:18px;height:18px;color:var(--ink2);flex:none}
+  .quiet-row b{font-weight:500;font-size:14px}
+  .quiet-row small{display:block;font-size:12.5px;color:var(--ink2);margin:0}
+  .quiet-row .chev{margin-left:auto;color:var(--faint);font-size:15px}
+  .quiet-row:hover b{color:var(--ink)}
+  .bottom-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px 24px;padding:8px 18px 16px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:16px;margin-top:14px}
+  .strip-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 0;min-height:52px;min-width:0}
+  .strip-item svg{width:18px;height:18px;color:var(--accent);flex:none;margin:0}
+  .strip-item b{font-size:14px;font-weight:500;display:block}
+  .strip-item small{font-size:12.5px;color:var(--ink2);display:block;line-height:1.45;margin:0}
+  .strip-item .chev{margin-left:auto;color:var(--faint);flex:none;font-size:15px}
+  #sankalpText{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .strip-thumbs{display:block}
+  .strip-thumbs>span{font-size:12px;color:var(--faint);display:block;margin-top:11px}
+  .thumbs{display:flex;gap:8px;margin-top:12px}
+  .thumbs button{flex:1;width:auto;height:auto;min-height:0;padding:0;border-radius:10px;overflow:hidden;border:2px solid transparent;opacity:.65;transition:opacity .18s,border-color .18s}
+  .thumbs button:hover{opacity:1}
+  .thumbs button.on{border-color:var(--accent);opacity:1}
+  .thumbs img{width:100%;height:52px;object-fit:cover;object-position:top center;display:block}
+  .below-fold{margin-top:22px}
+  @media(max-width:919px){
+    .app{grid-template-columns:1fr;grid-template-rows:auto 1fr;max-width:none}
+    .sidebar{flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid var(--line);padding:8px 12px;overflow:visible}
+    .side-brand{padding:0;flex:1;min-width:0}
+    .side-brand img{width:32px;height:32px}
+    .side-nav{display:none}
+    .side-foot{display:none}
+    .view{padding:18px 16px calc(96px + var(--bottom-pad))}
+    .split{grid-template-columns:1fr;gap:16px}
+    .darshan-card .ph{padding:12px 12px 0}
+    .darshan-card .ph img{height:320px;min-height:0}
+    .bottom-strip{grid-template-columns:1fr;gap:0;padding:6px 16px 14px}
+    .strip-item{border-bottom:1px solid var(--line)}
+    .bottomnav{display:grid}
+  }
 </style>
 <script src="data/bundle.js"></script></head>
 <body>
@@ -636,24 +719,20 @@
       <button data-nav="more"><span data-icon="more"></span>More</button>
     </nav>
     <div class="side-foot">
-      <div class="side-tools">
-        <span class="offline" id="offlinePill"><i></i><span id="offlineText">Offline ready</span></span>
-        <button class="iconbtn" id="bellBtn" aria-label="Ring the temple bell" title="Temple bell"></button>
-        <button class="iconbtn" id="settingsBtn" aria-label="Reading settings" title="Settings"></button>
-      </div>
       <p class="theme-label">Theme · <span id="themeName">Midnight</span></p>
       <div class="theme-dots" role="group" aria-label="Theme">
-        <button class="theme-dot" data-theme-set="trueblack" style="background:#000" title="Midnight Black" aria-label="Midnight Black theme"></button>
-        <button class="theme-dot" data-theme-set="ash" style="background:#1c1a17" title="Ash" aria-label="Ash theme"></button>
-        <button class="theme-dot" data-theme-set="neem" style="background:#101f16" title="Neem" aria-label="Neem theme"></button>
-        <button class="theme-dot" data-theme-set="indigo" style="background:#0e1626" title="Indigo Night" aria-label="Indigo Night theme"></button>
-        <button class="theme-dot" data-theme-set="maroon" style="background:#211013" title="Maroon Black" aria-label="Maroon Black theme"></button>
-        <button class="theme-dot" data-theme-set="porcelain" style="background:#f7f5f0" title="Porcelain" aria-label="Porcelain theme"></button>
-        <button class="theme-dot" data-theme-set="parchment" style="background:#f4ecdb" title="Sacred Parchment" aria-label="Sacred Parchment theme"></button>
-        <button class="theme-dot" data-theme-set="dusk" style="background:#34251a" title="Dwarakamai Dusk" aria-label="Dwarakamai Dusk theme"></button>
-        <button class="theme-dot" data-theme-set="midnight" style="background:#182236" title="Midnight Shirdi" aria-label="Midnight Shirdi theme"></button>
-        <button class="theme-dot" data-theme-set="slate" style="background:#eef0f2" title="Modern Slate" aria-label="Modern Slate theme"></button>
+        <button class="theme-dot" data-theme-set="trueblack" style="background:#050505" title="Midnight Black" aria-label="Midnight Black theme"></button>
+        <button class="theme-dot" data-theme-set="ash" style="background:#17181a" title="Ash" aria-label="Ash theme"></button>
+        <button class="theme-dot" data-theme-set="neem" style="background:#0c120e" title="Neem" aria-label="Neem theme"></button>
+        <button class="theme-dot" data-theme-set="indigo" style="background:#0a0f1a" title="Indigo Night" aria-label="Indigo Night theme"></button>
+        <button class="theme-dot" data-theme-set="maroon" style="background:#130b10" title="Maroon Black" aria-label="Maroon Black theme"></button>
+        <button class="theme-dot" data-theme-set="porcelain" style="background:#f7f7f5" title="Porcelain" aria-label="Porcelain theme"></button>
+        <button class="theme-dot" data-theme-set="parchment" style="background:#f3ead9" title="Sacred Parchment" aria-label="Sacred Parchment theme"></button>
+        <button class="theme-dot" data-theme-set="dusk" style="background:#2d212b" title="Dwarakamai Dusk" aria-label="Dwarakamai Dusk theme"></button>
+        <button class="theme-dot" data-theme-set="midnight" style="background:#0a0f1a" title="Midnight Shirdi" aria-label="Midnight Shirdi theme"></button>
+        <button class="theme-dot" data-theme-set="slate" style="background:#232a33" title="Modern Slate" aria-label="Modern Slate theme"></button>
       </div>
+      <p class="side-note">Progress saves on this<br>device and syncs with<br>your paired tablet.</p>
     </div>
   </aside>
   <div class="shell">
@@ -665,72 +744,19 @@
           <div class="split-right">
             <div>
               <div class="date-row"><span class="dot" aria-hidden="true"></span><p class="dateline" id="dateline"></p><span class="thu-chip" id="thuChip" hidden>Thursday · Baba's day</span></div>
-              <p class="subline" id="todaySub" style="margin-top:6px"></p>
             </div>
             <div class="today-card" id="todayCard"></div>
             <nav class="quiet-rows" aria-label="Quick links">
-              <button class="quiet-row" id="syncChip" data-open-sync aria-label="Sync status — tap to open pairing"><span data-icon="sync"></span><span><b>Sync with tablet</b><small id="syncChipText">Checking sync…</small></span><span class="chev" aria-hidden="true">›</span></button>
-              <button class="quiet-row" data-go="chapters"><span data-icon="list"></span><span><b>All 48 sections</b><small>Search the full text</small></span><span class="chev" aria-hidden="true">›</span></button>
+              <button class="quiet-row" id="syncChip" data-open-sync aria-label="Sync status — tap to open pairing"><span data-icon="sync"></span><span><b>Sync with Tablet</b><small id="syncChipText">Checking sync…</small></span><span class="chev" aria-hidden="true">›</span></button>
+              <button class="quiet-row" data-go="chapters"><span data-icon="list"></span><span><b>All chapters</b><small>Search the full text</small></span><span class="chev" aria-hidden="true">›</span></button>
               <button class="quiet-row" data-go-more="journal"><span data-icon="pen"></span><span><b>Notebook</b><small>Sankalp, reflections and the lines you kept</small></span><span class="chev" aria-hidden="true">›</span></button>
             </nav>
           </div>
         </div>
         <div class="bottom-strip">
           <button class="strip-item" data-go="aarti"><span data-icon="flame"></span><span><b id="nextAartiTitle">Next aarti</b><small id="nextAartiText"></small></span><span class="chev" aria-hidden="true">›</span></button>
-          <button class="strip-item" data-go-more="journal"><span data-icon="pen"></span><span><b>Today's sankalp</b><small id="sankalpText">Read one chapter every morning, unhurried.</small></span><span class="chev" aria-hidden="true">›</span></button>
+          <button class="strip-item" data-go-more="journal"><span data-icon="pen"></span><span><b>Today's sankalp</b><small id="sankalpText">Read one chapter every morning before checking my phone, for the next 48 days.</small></span><span class="chev" aria-hidden="true">›</span></button>
           <div class="strip-thumbs"><span>Today's darshan</span><div class="thumbs" id="darshanThumbs"></div></div>
-        </div>
-        <div class="below-fold">
-
-
-        <div class="dash-grid3">
-          <div class="card">
-            <h3>Your reading</h3>
-            <p class="hint">48 sections — Chapters 1 to 51, with the Epilogue and Aarti.</p>
-            <div class="ring-wrap">
-              <div class="ring" aria-hidden="true">
-                <svg width="104" height="104"><circle cx="52" cy="52" r="46" fill="none" stroke="var(--line)" stroke-width="9"/>
-                <circle id="ringArc" cx="52" cy="52" r="46" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289"/></svg>
-                <div class="c"><div><b id="ringPct">0%</b><span>complete</span></div></div>
-              </div>
-              <div class="stats">
-                <div class="stat"><b id="statDone">0</b><span>sections read</span></div>
-                <div class="stat"><b id="statStreak">0</b><span>day streak</span></div>
-                <div class="stat"><b id="statLeft">48</b><span>sections left</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="card">
-            <h3>This week</h3>
-            <p class="hint" id="weeklySummary">A chapter a day, quietly kept.</p>
-            <div class="cal" id="streakCal"></div>
-          </div>
-          <div class="card">
-            <h3 id="nextAartiCardTitle">Next aarti</h3>
-            <p class="hint" id="nextAartiCardText"></p>
-            <div class="aarti-times" id="aartiTimes"></div>
-            <div style="margin-top:14px"><button class="btn btn-soft" data-go="aarti">All aartis</button></div>
-          </div>
-        </div>
-
-        <div class="card" style="margin-bottom:16px">
-          <h3>Saptah Parayan · Thursday to Wednesday</h3>
-          <p class="hint" id="parayanHint"></p>
-          <div class="weekstrip" id="weekStrip"></div>
-        </div>
-
-        <div class="dash-grid2">
-          <div class="card quote-day" id="quoteDay"></div>
-          <div class="card">
-            <h3>Recently read</h3>
-            <p class="hint">Pick up any chapter you opened lately.</p>
-            <div class="recent-row" id="recentRow"></div>
-            <p class="kept-line" id="keptSummary"></p>
-            <div style="margin-top:12px"><button class="btn btn-soft" data-go-more="journal">Open journal</button></div>
-          </div>
-        </div>
-        <p class="sample-note"><span id="sampleNoteText">Preview with sample progress and sample chapter text — your real text and place load from your app files.</span>
-          <button id="resetSample">Start fresh</button></p>
         </div>
       </section>
 
@@ -833,9 +859,66 @@
         <div class="page-head">
           <h2>More, when you want it</h2>
           <p>Today stays one calm chapter. Everything else — plans, journal, places, Baba's life — lives here.</p>
+          <div class="more-tools">
+            <span class="offline" id="offlinePill"><i></i><span id="offlineText">Offline ready</span></span>
+            <button class="btn btn-soft" id="bellBtn">Temple bell</button>
+            <button class="btn btn-soft" id="settingsBtn">Reading settings</button>
+          </div>
         </div>
         <div class="more-grid" id="moreLinks"></div>
         <div id="moreBody"></div>
+        <div class="below-fold">
+
+
+        <div class="dash-grid3">
+          <div class="card">
+            <h3>Your reading</h3>
+            <p class="hint">48 sections — Chapters 1 to 51, with the Epilogue and Aarti.</p>
+            <div class="ring-wrap">
+              <div class="ring" aria-hidden="true">
+                <svg width="104" height="104"><circle cx="52" cy="52" r="46" fill="none" stroke="var(--line)" stroke-width="9"/>
+                <circle id="ringArc" cx="52" cy="52" r="46" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289"/></svg>
+                <div class="c"><div><b id="ringPct">0%</b><span>complete</span></div></div>
+              </div>
+              <div class="stats">
+                <div class="stat"><b id="statDone">0</b><span>sections read</span></div>
+                <div class="stat"><b id="statStreak">0</b><span>day streak</span></div>
+                <div class="stat"><b id="statLeft">48</b><span>sections left</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>This week</h3>
+            <p class="hint" id="weeklySummary">A chapter a day, quietly kept.</p>
+            <div class="cal" id="streakCal"></div>
+          </div>
+          <div class="card">
+            <h3 id="nextAartiCardTitle">Next aarti</h3>
+            <p class="hint" id="nextAartiCardText"></p>
+            <div class="aarti-times" id="aartiTimes"></div>
+            <div style="margin-top:14px"><button class="btn btn-soft" data-go="aarti">All aartis</button></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <h3>Saptah Parayan · Thursday to Wednesday</h3>
+          <p class="hint" id="parayanHint"></p>
+          <div class="weekstrip" id="weekStrip"></div>
+        </div>
+
+        <div class="dash-grid2">
+          <div class="card quote-day" id="quoteDay"></div>
+          <div class="card">
+            <h3>Recently read</h3>
+            <p class="hint">Pick up any chapter you opened lately.</p>
+            <div class="recent-row" id="recentRow"></div>
+            <p class="kept-line" id="keptSummary"></p>
+            <div style="margin-top:12px"><button class="btn btn-soft" data-go-more="journal">Open journal</button></div>
+          </div>
+        </div>
+        <p class="sample-note"><span id="sampleNoteText">Preview with sample progress and sample chapter text — your real text and place load from your app files.</span>
+          <button id="resetSample">Start fresh</button></p>
+                </div>
       </section>
     </main>
   </div>
@@ -983,8 +1066,7 @@ var ICONS = {
   sync:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>'
 };
 document.querySelectorAll("[data-icon]").forEach(function(el){ el.innerHTML = ICONS[el.dataset.icon] || ""; });
-document.getElementById("bellBtn").innerHTML = ICONS.bell;
-document.getElementById("settingsBtn").innerHTML = ICONS.gear;
+
 document.getElementById("matchPrev").innerHTML = ICONS.chevU;
 document.getElementById("matchNext").innerHTML = ICONS.chevD;
 document.getElementById("matchClear").innerHTML = ICONS.x;
@@ -1469,7 +1551,7 @@ function exactLineSnippet(c,resume){
 function weekDotsHtml(){
   var out="",n=0;
   for(var i=21;i<=27;i++){ var d=state.calDone.has(i)||(i===27&&state.todayDone); if(d)n++;
-    out+='<i class="'+(d?"done":"")+'"></i>'; }
+    out+='<i class="'+(d?"done":"")+(i===27?" today":"")+'"></i>'; }
   return {html:out,count:n};
 }
 function renderToday(){
@@ -1481,10 +1563,9 @@ function renderToday(){
   var wd=weekDotsHtml(), doneN=state.completed.size;
   var foot='<div class="week-dots">'+wd.html+'<span>'+wd.count+' of 7 days this week</span></div>'
     +'<div class="book-progress"><i style="width:'+Math.round(doneN/48*100)+'%"></i></div>'
-    +'<p class="book-line">'+doneN+' of 48 sections read</p>';
+    +'<p class="book-line">'+doneN+' of 48 sections read \u00b7 Chapter '+c.n+(state.todayDone?' complete':' in progress')+'</p>';
   if(state.todayDone){
     var next=CHAPTERS[Math.min(state.todayIndex+1,47)];
-    $("todaySub").textContent="Today's chapter is read. Rest in it \u2014 tomorrow brings the next.";
     $("todayCard").innerHTML='<div class="krow"><p class="k">Daily reading \u00b7 complete</p><span class="streak">'+state.streak+'-day streak</span></div>'
       +'<h2>Chapter '+c.n+' \u00b7 '+esc(c.title)+'</h2>'
       +'<div class="exact-box"><p class="ek">Tomorrow</p><p>Chapter '+next.n+', \u201c'+esc(next.title)+'\u201d</p></div>'
@@ -1494,22 +1575,19 @@ function renderToday(){
     $("readAheadBtn").addEventListener("click",function(){ openChapter(Math.min(state.todayIndex+1,47)); });
   }else{
     var resume=state.resume[state.todayIndex]||0;
-    $("todaySub").textContent="One chapter, unhurried. Shraddha and saburi \u2014 faith and patience.";
     $("todayCard").innerHTML='<div class="krow"><p class="k">Daily reading</p><span class="streak">'+state.streak+'-day streak</span></div>'
       +'<h2>Chapter '+c.n+' \u00b7 '+esc(c.title)+'</h2>'
-      +'<div class="exact-box"><p class="ek">'+(resume>0.03?"Continue from your exact line \u00b7 "+Math.round(resume*100)+"%":"Begin today\u2019s chapter")+'</p><p>'+exactLineSnippet(c,resume)+'</p></div>'
+      +'<div class="exact-box"><p class="ek">Continue from your exact line</p><p>'+exactLineSnippet(c,resume)+'</p></div>'
       +'<div class="today-actions"><button class="btn btn-continue" id="beginBtn">'+(resume>0.03?"Continue reading":"Begin reading")+'</button>'
-      +'<button class="btn btn-listen" id="listenTodayBtn">'+ICONS.play+' Listen</button>'
-      +'<button class="btn btn-quiet" id="markTodayBtn">Mark complete</button></div>'+foot;
+      +'<button class="btn btn-listen" id="listenTodayBtn">'+ICONS.play+' Listen</button></div>'+foot;
     $("beginBtn").addEventListener("click",function(){ openChapter(state.todayIndex); });
     $("listenTodayBtn").addEventListener("click",function(){ openChapter(state.todayIndex);
       setTimeout(function(){ if(typeof toggleTTS==="function") toggleTTS(); },400); });
-    $("markTodayBtn").addEventListener("click",function(){ completeChapter(state.todayIndex); });
   }
   var sk=$("sankalpText");
   if(sk){ var notes=Object.keys(state.notes).filter(function(i){return state.notes[i];});
     sk.textContent=notes.length?String(state.notes[notes[notes.length-1]]).slice(0,110)
-      :"Read one chapter every morning, unhurried."; }
+      :"Read one chapter every morning before checking my phone, for the next 48 days."; }
   var done=state.completed.size, pct=Math.round(done/48*100);
   $("ringPct").textContent=pct+"%";
   $("ringArc").style.strokeDashoffset=String(289-(289*done/48));
@@ -1710,12 +1788,10 @@ function renderDailyDarshan(){
   var idx=dailyDarshanIdx(), d=DARSHAN[idx];
   var bi=dayOfYear(new Date())%11;
   $("dailyDarshan").innerHTML=
-    '<div class="ph"><img src="'+d.src+'" alt="'+esc(d.alt)+'" onerror="this.classList.add(\'img-missing\')"></div>'
+    '<button class="ph" id="dailyDarshanOpen" aria-label="Open darshan photo full-screen"><img src="'+d.src+'" alt="'+esc(d.alt)+'" onerror="this.classList.add(\'img-missing\')"></button>'
     +'<div class="cap"><p class="darshan-quote">\u201c'+esc(ASSURANCES[bi])+'\u201d</p>'
-    +'<div class="darshan-sub"><span>'+(new Date().getDay()===4?"Thursday assurance":"Today\u2019s assurance")+' \u00b7 No. '+(bi+1)+' of 11 \u00b7 Baba\u2019s words</span>'
-    +'<span class="sp"><button id="blessingQuote">Share</button><button data-go="assurances">All eleven</button>'
-    +'<button id="dailyDarshanOpen">Full-screen</button><button data-go="darshan">All darshan</button></span></div>'
-    +'<p class="credit">'+esc(d.title)+' \u00b7 '+esc(d.credit)+' \u00b7 <a href="'+d.source+'" target="_blank" rel="noopener noreferrer">source</a></p></div>';
+    +'<div class="darshan-sub"><span>'+(new Date().getDay()===4?"Thursday assurance":"Today\u2019s assurance")+' \u00b7 Baba\u2019s words to his devotees</span>'
+    +'<button class="all-darshan" data-go="darshan">All darshan</button></div></div>';
   $("dailyDarshanOpen").addEventListener("click",function(){ openDarshan(idx); });
   var av=$("brandAvatar"); if(av&&!av.src) av.src=d.src;
   var th=$("darshanThumbs");
