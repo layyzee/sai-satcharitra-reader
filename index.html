@@ -516,82 +516,172 @@
     .dash-darshan img{height:280px}
     .today-card{padding:18px}
   }
+
+  /* ===== Mockup shell (approved Split, Midnight) ===== */
+  .app{display:grid;grid-template-columns:232px 1fr;height:100dvh}
+  .sidebar{display:flex;flex-direction:column;min-height:0;background:var(--bg2);border-right:1px solid var(--line);padding:20px 14px 16px;overflow-y:auto}
+  .side-brand{display:flex;align-items:center;gap:10px;padding:2px 8px 18px;min-width:0}
+  .side-brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;border:1px solid var(--line);flex:none;background:var(--soft)}
+  .side-brand h1{font-size:15px;margin:0;font-weight:650;white-space:nowrap}
+  .side-brand p{margin:1px 0 0;font-size:12px;color:var(--faint);white-space:nowrap}
+  .side-nav{display:grid;gap:2px}
+  .side-nav button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:0 10px;min-height:42px;border-radius:10px;font-size:14.5px;color:var(--ink2)}
+  .side-nav button svg{width:19px;height:19px;flex:none}
+  .side-nav button:hover{background:var(--soft);color:var(--ink)}
+  .side-nav button.on{background:var(--soft);color:var(--ink);font-weight:650}
+  .side-foot{margin-top:auto;padding-top:18px}
+  .side-tools{display:flex;align-items:center;gap:4px;padding:0 2px 12px}
+  .side-tools .offline{margin-right:auto}
+  .theme-label{font-size:12px;color:var(--faint);padding:12px 8px 8px;border-top:1px solid var(--line)}
+  .theme-dots{display:flex;flex-wrap:wrap;gap:7px;padding:0 8px}
+  .theme-dot{width:26px;height:26px;min-height:26px;border-radius:50%;border:1px solid var(--line);padding:0;flex:none}
+  .theme-dot.on{box-shadow:0 0 0 2px var(--bg2),0 0 0 4px var(--gold)}
+  .shell{display:grid;grid-template-columns:1fr;min-height:0}
+  .main{overflow-y:auto}
+  .view{max-width:1060px;margin:0 auto;padding:26px 30px 70px}
+  #view-today{max-width:1060px}
+  .split{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:22px;align-items:start}
+  .split-right{display:grid;gap:14px;align-content:start;min-width:0}
+  .date-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:28px}
+  .date-row .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
+  .dateline{font-size:13.5px;letter-spacing:0;text-transform:none;color:var(--ink2);font-weight:550;margin:0}
+  .thu-chip{font-size:12px;font-weight:650;color:var(--gold);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+  .subline{font-size:13.5px;margin:0;color:var(--faint)}
+  .darshan-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .darshan-card .ph{position:relative;background:#fff;padding:10px 10px 0}
+  .darshan-card .ph img{width:100%;height:min(56vh,520px);object-fit:cover;object-position:center 18%;display:block}
+  .darshan-card .cap{padding:16px 18px 18px}
+  .darshan-quote{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.45;margin:0 0 8px}
+  .darshan-sub{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--faint)}
+  .darshan-sub .sp{margin-left:auto;display:flex;gap:6px}
+  .darshan-sub button{min-height:36px;padding:0 10px;border-radius:9px;font-size:13px;color:var(--ink2)}
+  .darshan-sub button:hover{background:var(--soft);color:var(--ink)}
+  .darshan-card .credit{font-size:11.5px;color:var(--faint);margin:10px 0 0}
+  .darshan-card .credit a{color:var(--faint)}
+  .today-card{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0;box-shadow:none;display:block}
+  .today-card .krow{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+  .today-card .k{font-size:12px;letter-spacing:.02em;text-transform:none;color:var(--ink2);background:var(--soft);border-radius:999px;padding:4px 10px;font-weight:600;margin:0;opacity:1}
+  .today-card .streak{margin-left:auto;font-size:13px;color:var(--ink2)}
+  .today-card h2{font-family:var(--sans);font-size:19px;font-weight:650;margin:0 0 12px;line-height:1.35}
+  .exact-box{background:var(--soft);border-radius:12px;padding:13px 15px;margin:0 0 14px}
+  .exact-box .ek{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:700;margin:0 0 6px}
+  .exact-box p{font-family:var(--serif);font-size:14.5px;line-height:1.6;color:var(--ink2);margin:0;opacity:1;max-width:none}
+  .today-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+  .btn{min-height:42px;padding:0 16px;font-size:14px;border-radius:11px}
+  .btn-continue{background:var(--ink);color:var(--bg);font-weight:650}
+  .btn-continue:hover{opacity:.88}
+  .btn-listen{border:1px solid var(--line);color:var(--ink);background:transparent}
+  .btn-listen:hover{background:var(--soft)}
+  .btn-quiet{color:var(--faint);font-size:13.5px;padding:0 8px}
+  .btn-quiet:hover{color:var(--ink)}
+  .week-dots{display:flex;align-items:center;gap:6px;margin:16px 0 8px}
+  .week-dots i{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none}
+  .week-dots i.done{background:var(--gold)}
+  .week-dots span{margin-left:auto;font-size:12.5px;color:var(--faint)}
+  .book-progress{height:4px;background:var(--soft);border-radius:99px;overflow:hidden}
+  .book-progress i{display:block;height:100%;background:var(--gold);border-radius:99px}
+  .book-line{font-size:12.5px;color:var(--faint);margin:8px 0 0}
+  .quiet-rows{border-top:1px solid var(--line)}
+  .quiet-row{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:13px 4px;border-bottom:1px solid var(--line);min-height:58px}
+  .quiet-row svg{width:19px;height:19px;color:var(--ink2);flex:none}
+  .quiet-row b{display:block;font-size:14.5px;font-weight:600}
+  .quiet-row small{display:block;font-size:12.5px;color:var(--faint);margin-top:1px}
+  .quiet-row .chev{margin-left:auto;color:var(--faint);font-size:18px;flex:none}
+  .quiet-row:hover b{color:var(--gold)}
+  .bottom-strip{display:grid;grid-template-columns:1fr 1fr auto;gap:18px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-top:22px}
+  .strip-item{display:flex;gap:12px;align-items:flex-start;text-align:left;min-width:0;padding:2px}
+  .strip-item svg{width:19px;height:19px;color:var(--gold);flex:none;margin-top:2px}
+  .strip-item b{display:block;font-size:14px;font-weight:650}
+  .strip-item small{display:block;font-size:12.5px;color:var(--faint);line-height:1.5;margin-top:2px}
+  .strip-thumbs{display:grid;gap:8px}
+  .strip-thumbs>span{font-size:12.5px;color:var(--faint)}
+  .thumbs{display:flex;gap:8px}
+  .thumbs button{width:52px;height:52px;min-height:52px;border-radius:10px;overflow:hidden;padding:0;border:2px solid transparent;flex:none}
+  .thumbs button.on{border-color:var(--gold)}
+  .thumbs img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+  .below-fold{margin-top:22px}
+  @media(max-width:919px){
+    .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+    .sidebar{flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid var(--line);padding:8px 12px;overflow:visible}
+    .side-brand{padding:0;flex:1;min-width:0}
+    .side-brand img{width:32px;height:32px}
+    .side-nav{display:none}
+    .side-foot{margin:0;padding:0}
+    .theme-label,.theme-dots{display:none}
+    .side-tools{padding:0}
+    .side-tools .offline{display:none}
+    .view{padding:18px 16px calc(96px + var(--bottom-pad))}
+    .split{grid-template-columns:1fr;gap:16px}
+    .darshan-card .ph img{height:340px}
+    .bottom-strip{grid-template-columns:1fr;gap:14px}
+    .bottomnav{display:grid}
+  }
+  @media(min-width:920px){.bottomnav{display:none!important}}
 </style>
 <script src="data/bundle.js"></script></head>
 <body>
 <div id="topProgress" aria-hidden="true"></div>
 <div class="app">
-  <header class="topbar">
-    <div class="om" aria-hidden="true">ॐ</div>
-    <div class="brand">
-      <h1>Shri Sai Satcharitra</h1>
-      <p>One chapter a day</p>
+  <aside class="sidebar" aria-label="Main">
+    <div class="side-brand">
+      <img id="brandAvatar" alt="" aria-hidden="true">
+      <div style="min-width:0"><h1>Sai Satcharitra</h1><p>One chapter a day</p></div>
     </div>
-    <div class="top-actions">
-      <span class="offline" id="offlinePill"><i></i><span id="offlineText">Offline ready</span></span>
-      <button class="iconbtn" id="bellBtn" aria-label="Ring the temple bell" title="Temple bell"></button>
-      <button class="iconbtn" id="settingsBtn" aria-label="Reading settings" title="Settings"></button>
-    </div>
-  </header>
-
-  <div class="shell">
-    <aside class="rail" aria-label="Chapters">
-      <div class="rail-head">
-        <nav class="rail-nav" aria-label="Main">
-          <button data-nav="today"><span data-icon="home"></span>Today</button>
-          <button data-nav="read"><span data-icon="book"></span>Read</button>
-          <button data-nav="darshan"><span data-icon="image"></span>Darshan</button>
-          <button data-nav="more"><span data-icon="list"></span>More</button>
-        </nav>
-        <h2>Chapters</h2>
-        <p id="railProgress"></p>
-        <label class="searchbox"><span data-icon="search"></span>
-          <input id="railFilter" type="search" placeholder="Find a chapter…" aria-label="Find a chapter">
-        </label>
+    <nav class="side-nav" aria-label="Main">
+      <button data-nav="today"><span data-icon="sun"></span>Today</button>
+      <button data-nav="read"><span data-icon="book"></span>Read</button>
+      <button data-nav="chapters"><span data-icon="list"></span>Chapters</button>
+      <button data-nav="darshan"><span data-icon="image"></span>Darshan</button>
+      <button data-go-more="journal" id="sideNotebook"><span data-icon="pen"></span>Notebook</button>
+      <button data-nav="more"><span data-icon="more"></span>More</button>
+    </nav>
+    <div class="side-foot">
+      <div class="side-tools">
+        <span class="offline" id="offlinePill"><i></i><span id="offlineText">Offline ready</span></span>
+        <button class="iconbtn" id="bellBtn" aria-label="Ring the temple bell" title="Temple bell"></button>
+        <button class="iconbtn" id="settingsBtn" aria-label="Reading settings" title="Settings"></button>
       </div>
-      <div class="rail-list" id="railList"></div>
-    </aside>
-
+      <p class="theme-label">Theme · <span id="themeName">Midnight</span></p>
+      <div class="theme-dots" role="group" aria-label="Theme">
+        <button class="theme-dot" data-theme-set="trueblack" style="background:#000" title="Midnight Black" aria-label="Midnight Black theme"></button>
+        <button class="theme-dot" data-theme-set="ash" style="background:#1c1a17" title="Ash" aria-label="Ash theme"></button>
+        <button class="theme-dot" data-theme-set="neem" style="background:#101f16" title="Neem" aria-label="Neem theme"></button>
+        <button class="theme-dot" data-theme-set="indigo" style="background:#0e1626" title="Indigo Night" aria-label="Indigo Night theme"></button>
+        <button class="theme-dot" data-theme-set="maroon" style="background:#211013" title="Maroon Black" aria-label="Maroon Black theme"></button>
+        <button class="theme-dot" data-theme-set="porcelain" style="background:#f7f5f0" title="Porcelain" aria-label="Porcelain theme"></button>
+        <button class="theme-dot" data-theme-set="parchment" style="background:#f4ecdb" title="Sacred Parchment" aria-label="Sacred Parchment theme"></button>
+        <button class="theme-dot" data-theme-set="dusk" style="background:#34251a" title="Dwarakamai Dusk" aria-label="Dwarakamai Dusk theme"></button>
+        <button class="theme-dot" data-theme-set="midnight" style="background:#182236" title="Midnight Shirdi" aria-label="Midnight Shirdi theme"></button>
+        <button class="theme-dot" data-theme-set="slate" style="background:#eef0f2" title="Modern Slate" aria-label="Modern Slate theme"></button>
+      </div>
+    </div>
+  </aside>
+  <div class="shell">
     <main class="main" id="main">
-      <!-- TODAY · dashboard -->
+      <!-- TODAY · Split (approved mockup) -->
       <section class="view" id="view-today">
-        <div class="dash-head">
-          <div style="min-width:0">
-            <p class="dateline" id="dateline"></p>
-            <h2 class="greeting" id="greeting">Om Sai Ram, Balaji</h2>
-            <p class="subline" id="todaySub"></p>
-          </div>
-          <button class="sync-chip" id="syncChip" data-open-sync aria-label="Sync status — tap to open pairing">
-            <i aria-hidden="true"></i><span id="syncChipText">Checking sync…</span>
-          </button>
-        </div>
-
-        <div class="dash-hero">
-          <div class="darshan-card dash-darshan" id="dailyDarshan"></div>
-          <div class="dash-stack">
-            <div class="today-card" id="todayCard"></div>
-            <div class="blessing">
-              <p class="k">Today's assurance · <span id="blessingNo"></span> of 11</p>
-              <blockquote id="blessingText"></blockquote>
-              <cite>— Shri Sai Baba's eleven assurances</cite>
-              <div class="blessing-actions">
-                <button class="btn btn-soft" id="blessingQuote">Share quote card</button>
-                <button class="btn btn-soft" data-go="assurances">All eleven</button>
-              </div>
+        <div class="split">
+          <div class="darshan-card" id="dailyDarshan"></div>
+          <div class="split-right">
+            <div>
+              <div class="date-row"><span class="dot" aria-hidden="true"></span><p class="dateline" id="dateline"></p><span class="thu-chip" id="thuChip" hidden>Thursday · Baba's day</span></div>
+              <p class="subline" id="todaySub" style="margin-top:6px"></p>
             </div>
+            <div class="today-card" id="todayCard"></div>
+            <nav class="quiet-rows" aria-label="Quick links">
+              <button class="quiet-row" id="syncChip" data-open-sync aria-label="Sync status — tap to open pairing"><span data-icon="sync"></span><span><b>Sync with tablet</b><small id="syncChipText">Checking sync…</small></span><span class="chev" aria-hidden="true">›</span></button>
+              <button class="quiet-row" data-go="chapters"><span data-icon="list"></span><span><b>All 48 sections</b><small>Search the full text</small></span><span class="chev" aria-hidden="true">›</span></button>
+              <button class="quiet-row" data-go-more="journal"><span data-icon="pen"></span><span><b>Notebook</b><small>Sankalp, reflections and the lines you kept</small></span><span class="chev" aria-hidden="true">›</span></button>
+            </nav>
           </div>
         </div>
+        <div class="bottom-strip">
+          <button class="strip-item" data-go="aarti"><span data-icon="flame"></span><span><b id="nextAartiTitle">Next aarti</b><small id="nextAartiText"></small></span><span class="chev" aria-hidden="true">›</span></button>
+          <button class="strip-item" data-go-more="journal"><span data-icon="pen"></span><span><b>Today's sankalp</b><small id="sankalpText">Read one chapter every morning, unhurried.</small></span><span class="chev" aria-hidden="true">›</span></button>
+          <div class="strip-thumbs"><span>Today's darshan</span><div class="thumbs" id="darshanThumbs"></div></div>
+        </div>
+        <div class="below-fold">
 
-        <nav class="dash-tiles" aria-label="Everything in the app">
-          <button class="tile" data-go="chapters"><span class="ic" data-icon="list"></span><b>Chapters</b><span class="sub">All 48 sections</span></button>
-          <button class="tile" data-go="darshan"><span class="ic" data-icon="image"></span><b>Darshan</b><span class="sub">13 archival photos</span></button>
-          <button class="tile" data-go-quotes><span class="ic" data-icon="quote"></span><b>Quotes</b><span class="sub">Baba's words &amp; leelas</span></button>
-          <button class="tile" data-go="aarti"><span class="ic" data-icon="bell"></span><b>Aarti</b><span class="sub">Four aartis a day</span></button>
-          <button class="tile" data-go="parayan"><span class="ic" data-icon="calendar"></span><b>Parayan</b><span class="sub">Whole book in 7 days</span></button>
-          <button class="tile" data-go-more="journal"><span class="ic" data-icon="pen"></span><b>Journal</b><span class="sub">Reflections &amp; favourites</span></button>
-          <button class="tile" data-go-more="plans"><span class="ic" data-icon="target"></span><b>Plans</b><span class="sub">Pace &amp; finish date</span></button>
-          <button class="tile" data-open-sync><span class="ic" data-icon="sync"></span><b>Sync</b><span class="sub">Mac &amp; tablet together</span></button>
-        </nav>
 
         <div class="dash-grid3">
           <div class="card">
@@ -616,8 +706,8 @@
             <div class="cal" id="streakCal"></div>
           </div>
           <div class="card">
-            <h3 id="nextAartiTitle">Next aarti</h3>
-            <p class="hint" id="nextAartiText"></p>
+            <h3 id="nextAartiCardTitle">Next aarti</h3>
+            <p class="hint" id="nextAartiCardText"></p>
             <div class="aarti-times" id="aartiTimes"></div>
             <div style="margin-top:14px"><button class="btn btn-soft" data-go="aarti">All aartis</button></div>
           </div>
@@ -641,6 +731,7 @@
         </div>
         <p class="sample-note"><span id="sampleNoteText">Preview with sample progress and sample chapter text — your real text and place load from your app files.</span>
           <button id="resetSample">Start fresh</button></p>
+        </div>
       </section>
 
       <!-- READ -->
@@ -867,6 +958,8 @@
 /* ============ icons ============ */
 var ICONS = {
   sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
+  flame:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.5-2.5-1.5-4C15.5 7.5 15 9 14 9c.5-2-.5-4.5-2-6z"/><path d="M6.5 13.5A6 6 0 1 0 17.5 13.5"/></svg>',
   book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
   list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>',
   calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
@@ -1223,6 +1316,14 @@ function importLegacy(){
   return true;
 }
 var HAS_SAVED=importLegacy();
+/* One-time migration to the approved Midnight look: a saved parchment theme
+   from the old shell must not keep the old look. He can switch back anytime. */
+var THEME_MIGRATED_AT=0;
+try{ THEME_MIGRATED_AT=+localStorage.getItem("sai_theme_migrated_v2")||0;
+  if(!THEME_MIGRATED_AT){ THEME_MIGRATED_AT=Date.now();
+    localStorage.setItem("sai_theme_migrated_v2",String(THEME_MIGRATED_AT));
+    document.documentElement.dataset.theme="trueblack"; state.fontFam="literata"; }
+}catch(e){ document.documentElement.dataset.theme="trueblack"; }
 function chapterNumbersOf(set){
   var out=[]; set.forEach(function(i){ var parts=String(CHAPTERS[i].n).split(/[–-]/).map(Number);
     for(var n=parts[0];n<=(parts[1]||parts[0]);n++) out.push(n); });
@@ -1321,6 +1422,7 @@ document.addEventListener("click",function(e){
   if(q){ go("darshan"); setTimeout(function(){ var h=$("quotesHead");
     if(h) h.scrollIntoView({behavior:"smooth",block:"start"}); },60); return; }
   var m=e.target.closest("[data-go-more]");
+  if(m&&m.id==="sideNotebook"){ document.querySelectorAll("[data-nav]").forEach(function(b){b.classList.remove("on");}); m.classList.add("on"); }
   if(m){ go("more"); setTimeout(function(){ var t=$("more-"+m.dataset.goMore);
     if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); },60); return; }
   var sy=e.target.closest("[data-open-sync]");
@@ -1344,48 +1446,70 @@ function renderLists(filter){
     if(q && (c.n+" "+c.title+" "+c.subjects).toLowerCase().indexOf(q)===-1) return "";
     return chapterRow(i);
   }).join("") || '<p style="padding:14px;color:var(--faint);font-size:14px">No chapter matches “'+esc(filter)+'”.</p>';
-  $("railList").innerHTML=html;
+  if($("railList")) $("railList").innerHTML=html;
   $("phoneList").innerHTML=html;
   var sc=$("searchCount"); if(sc) sc.textContent=q?((html.match(/data-chapter/g)||[]).length+" chapter(s) match \u201c"+filter+"\u201d across titles & topics"):"Search across all 48 sections by title or topic — try \u201cudi\u201d, \u201csnake\u201d, \u201cdakshina\u201d.";
-  $("railProgress").textContent=state.completed.size+" of 48 sections read";
+  if($("railProgress")) $("railProgress").textContent=state.completed.size+" of 48 sections read";
   $("chaptersSub").textContent=state.completed.size+" of 48 sections read · Chapters 16–17, 18–19 and 43–44 are read together.";
   document.querySelectorAll("[data-chapter]").forEach(function(b){
     b.addEventListener("click",function(){ openChapter(+b.dataset.chapter); });
   });
 }
-$("railFilter").addEventListener("input",function(){ renderLists(this.value); $("phoneFilter").value=this.value; });
-$("phoneFilter").addEventListener("input",function(){ renderLists(this.value); $("railFilter").value=this.value; });
+$("phoneFilter").addEventListener("input",function(){ renderLists(this.value); });
 
 /* ============ today view ============ */
 function dayOfYear(d){ return Math.floor((d - new Date(d.getFullYear(),0,0))/864e5); }
+function exactLineSnippet(c,resume){
+  if(c.content){ var txt=c.content.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+    if(txt.length>40){ var at=Math.floor(txt.length*Math.min(.95,Math.max(0,resume||0)));
+      var from=txt.lastIndexOf(". ",Math.max(0,at-40))+2; if(from<2) from=at;
+      return "\u201c"+txt.slice(from,from+150).trim()+"\u2026\u201d"; } }
+  return esc(c.subjects)+" \u00b7 about "+c.mins+" minutes.";
+}
+function weekDotsHtml(){
+  var out="",n=0;
+  for(var i=21;i<=27;i++){ var d=state.calDone.has(i)||(i===27&&state.todayDone); if(d)n++;
+    out+='<i class="'+(d?"done":"")+'"></i>'; }
+  return {html:out,count:n};
+}
 function renderToday(){
   var now=new Date();
   $("dateline").textContent=now.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-  var h=now.getHours();
-  $("greeting").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+", Balaji";
+  var tc=$("thuChip"); if(tc) tc.hidden=now.getDay()!==4;
   var bi=dayOfYear(now)%11;
-  $("blessingNo").textContent="No. "+(bi+1);
-  $("blessingText").textContent="“"+ASSURANCES[bi]+"”";
   var c=CHAPTERS[state.todayIndex];
+  var wd=weekDotsHtml(), doneN=state.completed.size;
+  var foot='<div class="week-dots">'+wd.html+'<span>'+wd.count+' of 7 days this week</span></div>'
+    +'<div class="book-progress"><i style="width:'+Math.round(doneN/48*100)+'%"></i></div>'
+    +'<p class="book-line">'+doneN+' of 48 sections read</p>';
   if(state.todayDone){
     var next=CHAPTERS[Math.min(state.todayIndex+1,47)];
-    $("todaySub").textContent="Today's chapter is read. Rest in it — tomorrow brings the next.";
-    $("todayCard").innerHTML='<p class="k">Today · complete</p><h2>Chapter '+c.n+' — '+esc(c.title)+'</h2>'
-      +'<p>Read and kept. Tomorrow: Chapter '+next.n+', “'+esc(next.title)+'”.</p>'
-      +'<div class="today-actions"><button class="btn btn-light" id="rereadBtn">'+ICONS.book+' Read it again</button>'
-      +'<button class="btn btn-ghostlight" id="readAheadBtn">Read ahead — Chapter '+next.n+'</button></div>';
+    $("todaySub").textContent="Today's chapter is read. Rest in it \u2014 tomorrow brings the next.";
+    $("todayCard").innerHTML='<div class="krow"><p class="k">Daily reading \u00b7 complete</p><span class="streak">'+state.streak+'-day streak</span></div>'
+      +'<h2>Chapter '+c.n+' \u00b7 '+esc(c.title)+'</h2>'
+      +'<div class="exact-box"><p class="ek">Tomorrow</p><p>Chapter '+next.n+', \u201c'+esc(next.title)+'\u201d</p></div>'
+      +'<div class="today-actions"><button class="btn btn-continue" id="rereadBtn">Read it again</button>'
+      +'<button class="btn btn-listen" id="readAheadBtn">Read ahead \u2014 Chapter '+next.n+'</button></div>'+foot;
     $("rereadBtn").addEventListener("click",function(){ openChapter(state.todayIndex); });
     $("readAheadBtn").addEventListener("click",function(){ openChapter(Math.min(state.todayIndex+1,47)); });
   }else{
     var resume=state.resume[state.todayIndex]||0;
-    $("todaySub").textContent="One chapter, unhurried. Shraddha and saburi — faith and patience — carry the rest of the day.";
-    $("todayCard").innerHTML='<p class="k">Today\'s chapter</p><h2>Chapter '+c.n+' — '+esc(c.title)+'</h2>'
-      +'<p>'+esc(c.subjects)+' · about '+c.mins+' minutes.</p>'
-      +'<div class="today-actions"><button class="btn btn-light" id="beginBtn">'+ICONS.play+(resume>0.03?" Continue reading · "+Math.round(resume*100)+"%":" Begin reading")+'</button>'
-      +'<button class="btn btn-ghostlight" id="markTodayBtn">Mark complete</button></div>';
+    $("todaySub").textContent="One chapter, unhurried. Shraddha and saburi \u2014 faith and patience.";
+    $("todayCard").innerHTML='<div class="krow"><p class="k">Daily reading</p><span class="streak">'+state.streak+'-day streak</span></div>'
+      +'<h2>Chapter '+c.n+' \u00b7 '+esc(c.title)+'</h2>'
+      +'<div class="exact-box"><p class="ek">'+(resume>0.03?"Continue from your exact line \u00b7 "+Math.round(resume*100)+"%":"Begin today\u2019s chapter")+'</p><p>'+exactLineSnippet(c,resume)+'</p></div>'
+      +'<div class="today-actions"><button class="btn btn-continue" id="beginBtn">'+(resume>0.03?"Continue reading":"Begin reading")+'</button>'
+      +'<button class="btn btn-listen" id="listenTodayBtn">'+ICONS.play+' Listen</button>'
+      +'<button class="btn btn-quiet" id="markTodayBtn">Mark complete</button></div>'+foot;
     $("beginBtn").addEventListener("click",function(){ openChapter(state.todayIndex); });
+    $("listenTodayBtn").addEventListener("click",function(){ openChapter(state.todayIndex);
+      setTimeout(function(){ if(typeof toggleTTS==="function") toggleTTS(); },400); });
     $("markTodayBtn").addEventListener("click",function(){ completeChapter(state.todayIndex); });
   }
+  var sk=$("sankalpText");
+  if(sk){ var notes=Object.keys(state.notes).filter(function(i){return state.notes[i];});
+    sk.textContent=notes.length?String(state.notes[notes[notes.length-1]]).slice(0,110)
+      :"Read one chapter every morning, unhurried."; }
   var done=state.completed.size, pct=Math.round(done/48*100);
   $("ringPct").textContent=pct+"%";
   $("ringArc").style.strokeDashoffset=String(289-(289*done/48));
@@ -1465,8 +1589,10 @@ function renderNextAarti(){
   var target=new Date(now); target.setHours(n.a.h,n.a.m,0,0); if(!n.today) target.setDate(target.getDate()+1);
   var diff=Math.max(0,target-now), hh=Math.floor(diff/36e5), mm=Math.floor(diff%36e5/6e4), ss=Math.floor(diff%6e4/1e3);
   var cd=hh>0?(hh+"h "+mm+"m"):(mm+"m "+String(ss).padStart(2,"0")+"s");
-  $("nextAartiTitle").innerHTML="Next: "+n.a.name+" · "+n.a.time+(n.today?"":" (tomorrow)")+' · <span class="countdown">in '+cd+'</span>';
-  $("nextAartiText").textContent=n.a.desc;
+  $("nextAartiTitle").innerHTML="Next aarti · "+n.a.name;
+  $("nextAartiText").textContent=n.a.time+(n.today?"":" tomorrow")+" · in "+cd+" · tap for all four, with the bell";
+  if($("nextAartiCardTitle")) $("nextAartiCardTitle").innerHTML="Next: "+n.a.name+" · "+n.a.time+(n.today?"":" (tomorrow)")+' · <span class="countdown">in '+cd+'</span>';
+  if($("nextAartiCardText")) $("nextAartiCardText").textContent=n.a.desc;
   var rr=$("recentRow"); if(rr){ rr.innerHTML=state.recent.slice(0,6).map(function(i){return '<button class="recent-chip" data-recent="'+i+'">Ch '+CHAPTERS[i].n+' · '+esc(CHAPTERS[i].title)+'</button>';}).join("")||'<span style="color:var(--faint);font-size:14px">Nothing yet today.</span>';
     rr.querySelectorAll("[data-recent]").forEach(function(b){b.addEventListener("click",function(){openChapter(+b.dataset.recent);});}); }
 }
@@ -1577,21 +1703,26 @@ var LEELAS=[
  {title:"The broken brick",ch:40,src:"Satcharitra · Chapters 43–44",
   text:"Days before his mahasamadhi, the brick Baba had used as a pillow for years slipped and broke. “It is not the brick,” he said, “but my fate that is broken.”"}
 ];
-function dailyDarshanIdx(){ return dayOfYear(new Date())%DARSHAN.length; }
+var darshanPick=null;
+function dailyDarshanIdx(){ return darshanPick!=null?darshanPick:dayOfYear(new Date())%DARSHAN.length; }
 function dailyQuoteIdx(){ return dayOfYear(new Date())%QUOTES.length; }
 function renderDailyDarshan(){
-  var d=DARSHAN[dailyDarshanIdx()];
+  var idx=dailyDarshanIdx(), d=DARSHAN[idx];
+  var bi=dayOfYear(new Date())%11;
   $("dailyDarshan").innerHTML=
-    '<div class="ph"><div class="ph-fallback">ॐ</div>'
-    +'<img src="'+d.src+'" alt="'+esc(d.alt)+'" onerror="this.classList.add(\'img-missing\')"></div>'
-    +'<div class="cap"><p class="k">Today\'s darshan</p><h3>'+esc(d.title)+'</h3>'
-    +'<p>'+esc(d.caption)+'</p>'
-    +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">'
-    +'<button class="btn btn-primary" id="dailyDarshanOpen">Full-screen darshan</button>'
-    +'<button class="btn btn-soft" data-go="darshan">Gallery</button>'
-    +'<a class="btn btn-soft" href="'+d.src+'" download>Download photo</a></div>'
-    +'<p class="credit">'+esc(d.credit)+' · <a href="'+d.source+'" target="_blank" rel="noopener noreferrer">source</a></p></div>';
-  $("dailyDarshanOpen").addEventListener("click",function(){ openDarshan(dailyDarshanIdx()); });
+    '<div class="ph"><img src="'+d.src+'" alt="'+esc(d.alt)+'" onerror="this.classList.add(\'img-missing\')"></div>'
+    +'<div class="cap"><p class="darshan-quote">\u201c'+esc(ASSURANCES[bi])+'\u201d</p>'
+    +'<div class="darshan-sub"><span>'+(new Date().getDay()===4?"Thursday assurance":"Today\u2019s assurance")+' \u00b7 No. '+(bi+1)+' of 11 \u00b7 Baba\u2019s words</span>'
+    +'<span class="sp"><button id="blessingQuote">Share</button><button data-go="assurances">All eleven</button>'
+    +'<button id="dailyDarshanOpen">Full-screen</button><button data-go="darshan">All darshan</button></span></div>'
+    +'<p class="credit">'+esc(d.title)+' \u00b7 '+esc(d.credit)+' \u00b7 <a href="'+d.source+'" target="_blank" rel="noopener noreferrer">source</a></p></div>';
+  $("dailyDarshanOpen").addEventListener("click",function(){ openDarshan(idx); });
+  var av=$("brandAvatar"); if(av&&!av.src) av.src=d.src;
+  var th=$("darshanThumbs");
+  if(th){ th.innerHTML=[0,1,2,3].map(function(k){ var j=(dayOfYear(new Date())+k)%DARSHAN.length;
+      return '<button data-thumb="'+j+'" class="'+(j===idx?"on":"")+'" aria-label="Darshan: '+esc(DARSHAN[j].title)+'"><img src="'+DARSHAN[j].src+'" alt=""></button>'; }).join("");
+    th.querySelectorAll("[data-thumb]").forEach(function(b){ b.addEventListener("click",function(){
+      darshanPick=+b.dataset.thumb; renderDailyDarshan(); }); }); }
 }
 var darshanAt=0;
 function openDarshan(i){
@@ -1663,7 +1794,7 @@ function openChapter(i){
   state.current=i; state.recent=[i].concat(state.recent.filter(function(x){return x!==i;})).slice(0,8);
   clearSearch();
   renderReader();
-  renderLists($("railFilter").value);
+  renderLists($("phoneFilter")?$("phoneFilter").value:"");
   go("read");
   var frac=state.resume[i]||0;
   requestAnimationFrame(function(){
@@ -1704,7 +1835,7 @@ function renderReader(){
   var ub=$("uncompleteBtn"); if(ub) ub.addEventListener("click",function(){
     state.completed.delete(i);
     if(i===state.todayIndex){ state.todayDone=false; }
-    renderReader(); renderLists($("railFilter").value); renderToday(); saveState(); toast("Chapter "+c.n+" marked unread");
+    renderReader(); renderLists($("phoneFilter")?$("phoneFilter").value:""); renderToday(); saveState(); toast("Chapter "+c.n+" marked unread");
   });
   $("endBellBtn").addEventListener("click",function(){ ringBell(1); });
   var pb=$("prevBtn"); if(pb) pb.addEventListener("click",function(){ openChapter(i-1); });
@@ -1724,13 +1855,13 @@ function toggleBookmark(){
   var i=state.current;
   if(state.bookmarks.has(i)){ state.bookmarks.delete(i); toast("Bookmark removed"); }
   else{ state.bookmarks.add(i); toast("Chapter "+CHAPTERS[i].n+" bookmarked"); }
-  updateBookmarkBtn(); renderLists($("railFilter").value); saveState();
+  updateBookmarkBtn(); renderLists($("phoneFilter")?$("phoneFilter").value:""); saveState();
 }
 $("bookmarkBtn").addEventListener("click",toggleBookmark);
 function toggleFavorite(){ var i=state.current;
   if(state.favorites.has(i)){ state.favorites.delete(i); toast("Removed from favourites"); }
   else{ state.favorites.add(i); toast("Chapter "+CHAPTERS[i].n+" added to favourites"); }
-  updateBookmarkBtn(); renderLists($("railFilter").value); saveState(); }
+  updateBookmarkBtn(); renderLists($("phoneFilter")?$("phoneFilter").value:""); saveState(); }
 $("favBtn").addEventListener("click",toggleFavorite);
 
 function completeChapter(i){
@@ -1747,7 +1878,7 @@ function completeChapter(i){
   $("doneNext").textContent=i<47?("Continue — Chapter "+CHAPTERS[nextIdx].n+", "+CHAPTERS[nextIdx].title):"You have finished the book";
   $("doneNext").disabled=i>=47;
   $("doneOverlay").classList.add("show");
-  renderReader(); renderLists($("railFilter").value); renderToday(); saveState();
+  renderReader(); renderLists($("phoneFilter")?$("phoneFilter").value:""); renderToday(); saveState();
 }
 $("doneNext").addEventListener("click",function(){
   $("doneOverlay").classList.remove("show");
@@ -1912,7 +2043,7 @@ function renderParayan(){
 $("startParayan").addEventListener("click",function(){
   var t=parayanTodayIdx();
   state.todayIndex=PARAYAN[t].from; state.todayDone=false;
-  renderToday(); renderLists($("railFilter").value);
+  renderToday(); renderLists($("phoneFilter")?$("phoneFilter").value:"");
   toast("Parayan begun — today: "+PARAYAN[t].label);
   go("today");
 });
@@ -1960,6 +2091,7 @@ function syncSettings(){
   document.querySelectorAll("[data-theme-set]").forEach(function(b){
     b.classList.toggle("on",b.dataset.themeSet===theme);
   });
+  var tn=$("themeName"); if(tn) tn.textContent={trueblack:"Midnight",ash:"Ash",neem:"Neem",indigo:"Indigo Night",maroon:"Maroon Black",porcelain:"Porcelain",parchment:"Parchment",dusk:"Dusk",midnight:"Midnight Shirdi",slate:"Slate"}[theme]||theme;
   document.querySelectorAll("[data-lh]").forEach(function(b){
     b.classList.toggle("on",parseFloat(b.dataset.lh)===state.lineHeight);
   });
@@ -1976,7 +2108,7 @@ function syncSettings(){
 document.querySelectorAll("[data-theme-set]").forEach(function(b){
   b.addEventListener("click",function(){
     document.documentElement.dataset.theme=b.dataset.themeSet; syncSettings(); saveState();
-    toast(b.textContent.trim()+" theme");
+    toast((b.title||b.textContent.trim())+" theme");
   });
 });
 document.querySelectorAll("[data-lh]").forEach(function(b){
@@ -1997,7 +2129,7 @@ $("currentChapterSelect").addEventListener("change",function(){
   var i=+this.value;
   state.todayIndex=i; state.current=i; state.todayDone=false;
   for(var k=0;k<i;k++) state.completed.add(k);
-  renderToday(); renderReader(); renderLists($("railFilter").value); saveState();
+  renderToday(); renderReader(); renderLists($("phoneFilter")?$("phoneFilter").value:""); saveState();
   toast("Today's chapter set to Chapter "+CHAPTERS[i].n);
 });
 $("resetSample").addEventListener("click",function(){
@@ -2248,7 +2380,9 @@ function mergeSyncState(d){
         document.documentElement.style.setProperty("--read-lh",state.lineHeight); }
       state.bell=st.bell!==false; state.reminder=st.reminder||state.reminder;
       state.autoNight=!!st.autoNight; state.fontFam=st.fontFam||state.fontFam;
-      if(st.theme) document.documentElement.dataset.theme=THEME_FROM_LEGACY[String(st.theme).toLowerCase()]||document.documentElement.dataset.theme; }
+      if(st.theme){ var _th=THEME_FROM_LEGACY[String(st.theme).toLowerCase()];
+        if(_th && !(_th==="parchment" && THEME_MIGRATED_AT && Date.now()-THEME_MIGRATED_AT<30*864e5))
+          document.documentElement.dataset.theme=_th; } }
   } else if(d.resume&&typeof d.resume==="object"){
     /* keep local place, but don't lose the other device's per-chapter marks */
     Object.keys(d.resume).forEach(function(k){
@@ -2258,7 +2392,7 @@ function mergeSyncState(d){
     state.lastReadDate=d.lastReadDate;
   state.todayDone=state.lastReadDate===todayKey()&&state.completed.has(state.todayIndex);
   state.sync.updatedAt=Math.max(state.sync.updatedAt,+d.updatedAt||0);
-  renderToday(); renderReader(); renderLists($("railFilter").value);
+  renderToday(); renderReader(); renderLists($("phoneFilter")?$("phoneFilter").value:"");
   renderParayan(); syncSettings();
   lastHash=stateHash(); saveState();
   return true;
