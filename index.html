@@ -19,13 +19,13 @@
   }
   /* Canonical themes from the previous app — every colour is a token. */
   html[data-theme="parchment"]{ /* Sacred Parchment · ivory & gold */
-    --bg:#f4ecdb; --bg2:#eadfc6; --paper:#fdf8ec; --ink:#3a2c1c; --ink2:#6d5940; --faint:#97825f;
-    --line:#ddcdaa; --accent:#a85418; --accent2:#87400f; --gold:#b8862b; --soft:#f0e4c9;
+    --bg:#f4ecdb; --bg2:#eadfc6; --paper:#fdf8ec; --ink:#3a2c1c; --ink2:#6d5940; --faint:#75603f;
+    --line:#ddcdaa; --accent:#a85418; --accent2:#87400f; --gold:#85600f; --soft:#f0e4c9;
     --mark:#f6d67c; --good:#5d7a3a; --bad:#b03a2e; --on-accent:#fff8ec; --knob:#fffdf6;
     --shadow:0 10px 30px rgba(90,60,20,.14); color-scheme:light;
   }
   html[data-theme="dusk"]{ /* Dwarakamai Dusk · lamplight brown & amber */
-    --bg:#241812; --bg2:#2e1f16; --paper:#34251a; --ink:#f0dfc2; --ink2:#cdb28c; --faint:#a08664;
+    --bg:#241812; --bg2:#2e1f16; --paper:#34251a; --ink:#f0dfc2; --ink2:#cdb28c; --faint:#b89a72;
     --line:#4d3826; --accent:#e08a3c; --accent2:#eda35c; --gold:#d9a441; --soft:#3f2c1e;
     --mark:#7a5a16; --good:#a8c078; --bad:#e88a7a; --on-accent:#2a1a0c; --knob:#f7ead2;
     --shadow:0 10px 30px rgba(0,0,0,.45); color-scheme:dark;
@@ -37,8 +37,8 @@
     --shadow:0 10px 30px rgba(0,0,0,.5); color-scheme:dark;
   }
   html[data-theme="slate"]{ /* Modern Slate · cool grey, saffron accent */
-    --bg:#eef0f2; --bg2:#e1e6ea; --paper:#ffffff; --ink:#232a31; --ink2:#55606a; --faint:#7f8b96;
-    --line:#d3dae0; --accent:#b35c1e; --accent2:#8f4512; --gold:#b07f24; --soft:#e8ecf0;
+    --bg:#eef0f2; --bg2:#e1e6ea; --paper:#ffffff; --ink:#232a31; --ink2:#55606a; --faint:#59656f;
+    --line:#d3dae0; --accent:#b35c1e; --accent2:#8f4512; --gold:#7d5a12; --soft:#e8ecf0;
     --mark:#ffe08a; --good:#4f7a45; --bad:#b03a2e; --on-accent:#ffffff; --knob:#ffffff;
     --shadow:0 10px 30px rgba(40,50,60,.12); color-scheme:light;
   }
@@ -59,14 +59,14 @@
   .offline{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--soft)}
   .offline i{width:8px;height:8px;border-radius:50%;background:var(--good);flex:none}
   .offline.off i{background:var(--gold)}
-  .iconbtn{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--ink2)}
+  .iconbtn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--ink2)}
   .iconbtn:hover{background:var(--soft);color:var(--accent)}
   .iconbtn svg{width:21px;height:21px}
   @media(max-width:560px){
     .topbar{padding:10px 12px;gap:8px}
     .brand h1{font-size:15.5px}
     .offline{padding:6px 9px;font-size:11.5px;white-space:nowrap}
-    .iconbtn{width:40px;height:40px;flex:none}
+    .iconbtn{width:44px;height:44px;flex:none}
   }
   /* ---------- layout ---------- */
   .shell{display:grid;grid-template-columns:1fr;min-height:0;flex:1}
@@ -86,7 +86,7 @@
   .rail-head p{margin:0 0 12px;font-size:12.5px;color:var(--ink2)}
   .searchbox{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:0 12px}
   .searchbox svg{width:16px;height:16px;color:var(--faint);flex:none}
-  .searchbox input{border:0;background:none;outline:none;height:42px;width:100%;font-size:14px}
+  .searchbox input{border:0;background:none;outline:none;height:44px;width:100%;font-size:16px}
   .rail-list{overflow-y:auto;padding:8px 10px 20px;flex:1}
   .ch-row{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;padding:10px;border-radius:12px;min-height:52px}
   .ch-row:hover{background:var(--soft)}
@@ -110,7 +110,7 @@
   .blessing .k{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 8px}
   .blessing blockquote{font-family:var(--serif);font-size:clamp(19px,3.4vw,24px);line-height:1.5;margin:0;font-style:italic;max-width:620px}
   .blessing cite{display:block;margin-top:10px;font-style:normal;font-size:12.5px;color:var(--faint)}
-  .today-card{background:linear-gradient(150deg,var(--accent),var(--accent2));color:var(--on-accent);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+  .today-card{background:var(--accent2);color:var(--on-accent);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
   .today-card .k{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.85;font-weight:700;margin:0 0 8px}
   .today-card h2{font-family:var(--serif);font-size:clamp(24px,4.6vw,34px);margin:0 0 6px;line-height:1.2;font-weight:600}
   .today-card p{margin:0 0 18px;opacity:.92;font-size:14.5px;line-height:1.55;max-width:560px}
@@ -159,7 +159,7 @@
   @media(min-width:920px){.reader-tools{margin:-30px -34px 0;padding:14px 34px 12px}}
   .tools-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
-  .seg button{padding:0 13px;min-height:42px;font-weight:650;color:var(--ink2);font-size:14px}
+  .seg button{padding:0 13px;min-height:44px;font-weight:650;color:var(--ink2);font-size:14px}
   .seg button.on{background:var(--accent);color:var(--on-accent)}
   .tool-search{flex:1;min-width:150px}
   .match-nav{display:none;align-items:center;gap:2px;font-size:13px;color:var(--ink2)}
@@ -230,7 +230,7 @@
   /* ---------- bottom nav ---------- */
   .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:1px solid var(--line);
     display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:var(--bottom-pad)}
-  .bottomnav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;font-size:11px;font-weight:650;color:var(--faint);min-height:56px}
+  .bottomnav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;font-size:12px;font-weight:650;color:var(--ink2);min-height:56px}
   .bottomnav button svg{width:21px;height:21px}
   .bottomnav button.on{color:var(--accent)}
   /* ---------- sheets & overlay ---------- */
@@ -286,10 +286,10 @@
   .hl-item{border-left:3px solid var(--gold);padding:6px 0 6px 12px;margin:10px 0;font-family:var(--serif);font-style:italic;line-height:1.55}
   .hl-item small{display:block;font-family:var(--sans);font-style:normal;color:var(--faint);margin-top:4px}
   .recent-row{display:flex;gap:10px;flex-wrap:wrap}
-  .recent-chip{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:9px 14px;font-weight:650;font-size:13.5px;min-height:42px}
+  .recent-chip{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:9px 14px;font-weight:650;font-size:13.5px;min-height:44px}
   .recent-chip:hover{border-color:var(--accent);color:var(--accent)}
   .countdown{font-variant-numeric:tabular-nums;font-weight:750;color:var(--accent)}
-  .quote-card{background:linear-gradient(150deg,var(--paper),var(--soft));border:1px solid var(--gold);border-radius:20px;padding:28px;text-align:center;max-width:460px;width:100%}
+  .quote-card{background:var(--paper);border:1px solid var(--gold);border-radius:20px;padding:28px;text-align:center;max-width:460px;width:100%}
   .quote-card .om-big{font-family:var(--serif);font-size:44px;color:var(--accent)}
   .quote-card blockquote{font-family:var(--serif);font-size:21px;line-height:1.55;font-style:italic;margin:14px 0}
   .quote-card cite{color:var(--faint);font-size:13px}
@@ -478,7 +478,7 @@
   #view-today .dash-tiles,#view-today .dash-grid3,#view-today .dash-grid2,#view-today>.card{display:none!important}
   .brand-home{display:flex;align-items:center;gap:12px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:4px;border-radius:14px}
   .brand-home:focus-visible,.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .thursday-banner{border:1px solid #d97706;background:linear-gradient(90deg,rgba(217,119,6,.16),rgba(245,158,11,.05));border-radius:16px;padding:13px 16px;margin:0 0 16px;color:var(--ink)}
+  .thursday-banner{border:1px solid #d97706;background:rgba(217,119,6,.12);border-radius:16px;padding:13px 16px;margin:0 0 16px;color:var(--ink)}
   .thursday-banner b{color:#b45309} html[data-theme="midnight"] .thursday-banner b,html[data-theme="dusk"] .thursday-banner b{color:#fbbf24}
   .quiet-line{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--ink2);font-size:14px;margin:14px 2px}
   .sankalp-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0;box-shadow:var(--shadow)}
