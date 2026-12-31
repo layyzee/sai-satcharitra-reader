@@ -19,8 +19,8 @@ A daily reader for **Sri Sai Satcharitra** (the life and teachings of Shirdi Sai
 - **Reading plans** — including Saptah Parayan, with finish date and a grace day for real life
 - **Journal & favourites**, Shirdi places, Baba timeline, festivals
 - **Read-aloud** with paragraph highlighting and a tanpura drone
-- **10 themes** — Midnight Black, Ash, Neem, Indigo Night, Maroon Black and Porcelain, plus the original Sacred Parchment, Dwarkamai Dusk, Midnight Shirdi and Modern Slate
-- **Reading fonts** — Literata by default, with Newsreader, Lora, Source Serif, Atkinson Hyperlegible and General Sans
+- **10 themes** in one dropdown (sidebar + Reading settings) — Midnight Black, Ash, Neem, Indigo Night, Maroon Black and Porcelain, plus the original Sacred Parchment, Dwarkamai Dusk, Midnight Shirdi and Modern Slate
+- **Reading fonts** — the original Iowan/Palatino/Charter stack by default (19px/1.82, 720px measure), with Literata, Newsreader, Lora, Source Serif, Atkinson Hyperlegible and General Sans in Reading settings
 - **All 48 reading sections** (Chapters 1–51, Epilogue & Aarti), the 4 daily aartis, and the 11 Assurances
 
 ## 📱 Get it

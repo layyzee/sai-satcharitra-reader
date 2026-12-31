@@ -13,9 +13,9 @@
 <style>
   *{box-sizing:border-box}
   :root{
-    --serif:"Literata","Iowan Old Style",Palatino,Charter,Georgia,serif;
-    --sans:"General Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-    --read-size:19px; --read-lh:1.85;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Charter,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    --read-size:19px; --read-lh:1.82;
     --bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
   /* Canonical themes from the previous app — every colour is a token. */
@@ -139,8 +139,8 @@
   .next-aarti{display:flex;align-items:center;gap:14px}
   .next-aarti .bell-ic{width:48px;height:48px;border-radius:14px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
   .next-aarti .bell-ic svg{width:24px;height:24px}
-  .sample-note{font-size:12px;color:var(--faint);text-align:center;margin:18px 0 0}
-  .sample-note button{color:var(--accent);font-weight:650;min-height:32px;padding:0 4px;text-decoration:underline}
+  .progress-note{font-size:12px;color:var(--faint);text-align:center;margin:18px 0 0}
+  .progress-note button{color:var(--accent);font-weight:650;min-height:32px;padding:0 4px;text-decoration:underline}
   /* ---------- reader ---------- */
   .reader-tools{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
     backdrop-filter:blur(10px);margin:-22px -18px 0;padding:12px 18px 10px;border-bottom:1px solid var(--line)}
@@ -163,8 +163,6 @@
   .chapter-head h2{font-family:var(--serif);font-size:clamp(27px,5vw,38px);line-height:1.22;margin:0 auto 12px;max-width:640px;font-weight:600}
   .chapter-head .subjects{color:var(--ink2);font-size:14.5px;line-height:1.6;max-width:560px;margin:0 auto}
   .chapter-head .meta{margin-top:14px;font-size:12.5px;color:var(--faint)}
-  .sample-tag{display:inline-block;margin-top:16px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-    color:var(--accent2);background:var(--soft);border:1px dashed var(--gold);border-radius:999px;padding:6px 12px}
   .prose{max-width:680px;margin:0 auto;font-family:var(--serif);font-size:var(--read-size);line-height:var(--read-lh);padding:18px 0 8px}
   .prose p{margin:0 0 1.15em;text-wrap:pretty}
   .prose p:first-of-type::first-letter{font-size:3.1em;float:left;line-height:.82;padding:6px 8px 0 0;color:var(--accent);font-weight:600}
@@ -458,7 +456,7 @@
     body{background:#fff;color:#000}.app,.shell{display:block;height:auto}.main{overflow:visible}
     .view{display:none!important;padding:0;max-width:none}#view-read{display:block!important}
     .prose{max-width:none;font-size:12pt;line-height:1.7;color:#000}
-    .chapter-head{padding-top:0}.sample-tag{display:none}
+    .chapter-head{padding-top:0}
   }
 
   /* Split · modern minimalist (approved mockup), original app underneath */
@@ -700,6 +698,145 @@
     .strip-item{border-bottom:1px solid var(--line)}
     .bottomnav{display:grid}
   }
+
+  /* ===== v2.4 Must+Should tweaks ===== */
+  :root{--mat:#efe4cf}
+  html[data-theme="porcelain"],html[data-theme="parchment"]{--mat:#ffffff}
+  body{font:400 16px/1.5 var(--sans)}
+  .btn-primary,.btn-continue{min-height:48px;font-size:15px;font-weight:650}
+  .main,.sidebar,.sheet,.theme-menu{scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+  .main::-webkit-scrollbar,.sidebar::-webkit-scrollbar,.sheet::-webkit-scrollbar,.theme-menu::-webkit-scrollbar{width:8px;height:8px}
+  .main::-webkit-scrollbar-thumb,.sidebar::-webkit-scrollbar-thumb,.sheet::-webkit-scrollbar-thumb,.theme-menu::-webkit-scrollbar-thumb{background:var(--line2);border-radius:99px}
+  .main::-webkit-scrollbar-track,.sidebar::-webkit-scrollbar-track,.sheet::-webkit-scrollbar-track,.theme-menu::-webkit-scrollbar-track{background:transparent}
+  /* Today fits one screen on desktop: photo flexes, nothing scrolls */
+  @media(min-width:920px){
+    #view-today.active{height:100%;display:flex;flex-direction:column;padding:20px 32px 20px}
+    #view-today .split{flex:1;min-height:0}
+    #view-today .darshan-card{height:100%;margin-bottom:0}
+    #view-today .darshan-card .ph{flex:1;min-height:0}
+    #view-today .darshan-card .ph img{height:100%;min-height:0;object-fit:cover;object-position:top center}
+    #view-today .bottom-strip{flex:none}
+    .split-right{min-height:0}
+  }
+  @media(min-width:920px) and (max-height:840px){
+    #view-today .today-card{padding:14px 18px;margin-top:10px}
+    #view-today .exact-box{padding:9px 13px;margin-top:8px}
+    #view-today .today-actions{margin-top:10px}
+    #view-today .week-dots{margin-top:10px}
+    #view-today .book-progress{margin-top:8px}
+    #view-today .book-line{margin-bottom:0}
+    #view-today .quiet-rows{margin-top:6px}
+    #view-today .quiet-row{min-height:46px;padding:6px 4px}
+    #view-today .bottom-strip{margin-top:10px;padding:6px 18px 10px}
+    #view-today .strip-item{min-height:46px;padding:7px 0}
+    #view-today .strip-thumbs>span{margin-top:7px}
+    #view-today .thumbs{margin-top:8px}
+    #view-today .thumbs img{height:40px}
+    #view-today .darshan-card .cap{padding:10px 16px 8px}
+    #view-today .darshan-quote{font-size:15.5px}
+  }
+  /* warm mat behind darshan photo (white only on light themes) */
+  .darshan-card .ph{background:var(--mat)}
+  .darshan-sub .all-darshan{min-height:40px;padding:8px 10px}
+  /* mobile Today: chapter/Continue before the darshan photo */
+  @media(max-width:919px){
+    #view-today .split{display:flex;flex-direction:column;gap:16px}
+    #view-today .split-right{display:contents}
+    #view-today .split-right>div:first-child{order:1}
+    #view-today #todayCard{order:2;margin-top:0}
+    #view-today #dailyDarshan{order:3;margin-bottom:0}
+    #view-today .quiet-rows{order:4;margin-top:0}
+    .side-foot{display:none}
+  }
+  /* theme dropdown (replaces 10 dots + settings grid) */
+  @media(min-width:920px){.sidebar{padding-right:15px}}
+  .side-foot{padding:12px 0 0}
+  .theme-label{padding:0 10px;margin:0 0 8px}
+  .side-note{padding:0 10px}
+  .theme-dd{position:relative}
+  .theme-trigger{display:flex;align-items:center;gap:8px;width:100%;height:42px;padding:0 9px;
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    font-size:14px;font-weight:500;color:var(--ink);text-align:left;min-height:42px;
+    transition:background .18s,border-color .18s}
+  .theme-trigger:hover{background:var(--surface2);border-color:var(--line2);--ring:var(--surface2)}
+  .theme-dd.open .theme-trigger{background:var(--surface2);border-color:var(--line2);--ring:var(--surface2)}
+  .theme-trigger .name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .theme-trigger .chev{width:16px;height:16px;flex:none;color:var(--muted);transition:transform .16s ease-out}
+  .theme-dd.open .chev{transform:rotate(180deg)}
+  .sw{width:20px;height:20px;border-radius:50%;flex:none;border:1px solid var(--line2);position:relative}
+  .sw i{position:absolute;right:-1px;bottom:-1px;width:7px;height:7px;border-radius:50%;
+        border:2px solid var(--ring,var(--surface));box-sizing:content-box}
+  .theme-menu{position:fixed;width:220px;z-index:120;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px;
+    box-shadow:var(--shadow);max-height:min(480px,calc(100dvh - 96px));overflow-y:auto;overscroll-behavior:contain;
+    opacity:0;transform:translateY(6px);transform-origin:bottom left;visibility:hidden;pointer-events:none;
+    transition:opacity .16s ease-out,transform .16s ease-out,visibility 0s linear .16s}
+  .theme-dd.open .theme-menu{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:opacity .16s ease-out,transform .16s ease-out,visibility 0s}
+  .theme-group{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted);padding:10px 9px 5px;margin:0}
+  .theme-group:first-child{padding-top:6px}
+  .theme-opt{display:flex;align-items:center;gap:10px;height:38px;padding:0 9px;border-radius:10px;
+    font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;outline:none}
+  .theme-opt:hover,.theme-opt:focus-visible{background:var(--surface2);--ring:var(--surface2)}
+  .theme-opt .name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .theme-opt .check{width:16px;height:16px;flex:none;color:var(--accent);opacity:0}
+  .theme-opt.on{font-weight:600}
+  .theme-opt.on .check{opacity:1}
+  .theme-dd--sheet .theme-trigger{height:48px;min-height:48px;padding:0 12px;border-radius:10px;font-size:15px;background:var(--bg)}
+  .theme-dd--sheet .theme-trigger:hover,.theme-dd--sheet.open .theme-trigger{background:var(--surface2)}
+  .theme-dd--sheet .sw{width:22px;height:22px}
+  .theme-dd--sheet .theme-menu{position:static;width:100%;margin-top:8px;box-shadow:none;max-height:none;overflow:visible;
+    transform:translateY(-4px);transform-origin:top left;display:none}
+  .theme-dd--sheet.open .theme-menu{display:block}
+  .theme-dd--sheet .theme-opt{height:46px;font-size:15px}
+  /* reader: restored first-build measure + calm one-row toolbar */
+  .prose{max-width:720px}
+  .prose p{margin:0 0 1.45em}
+  .chapter-head h2{font-size:clamp(28px,5vw,34px);font-weight:700;line-height:1.3}
+  .chapter-end,.notes-box,.prevnext{max-width:720px;border-radius:14px}
+  .prevnext button{border-radius:14px}
+  .reader-tools{padding-top:10px;padding-bottom:8px}
+  @media(min-width:920px){.reader-tools{margin:-24px -32px 0;padding:12px 32px 10px}}
+  @media(max-width:919px){.reader-tools{margin:-18px -16px 0;padding:10px 16px 8px}}
+  .tools-row{flex-wrap:wrap}
+  @media(min-width:920px){.tools-row{flex-wrap:nowrap}.tool-search{min-width:120px}}
+  .listen-row{margin-top:10px}
+  .listen-row[hidden]{display:none!important}
+  #listenToggle{width:42px;height:42px;min-height:42px;border-radius:10px;display:grid;place-items:center;color:var(--ink2);flex:none}
+  #listenToggle:hover,#listenToggle[aria-expanded="true"]{background:var(--soft);color:var(--ink)}
+  #listenToggle svg{width:20px;height:20px}
+  .error-tag{display:inline-block;margin-top:16px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--bad);background:var(--soft);border:1px dashed var(--bad);border-radius:999px;padding:6px 12px}
+  /* darshan grid: equal image tops, caption heights, credit pinned */
+  .gallery{align-items:stretch}
+  .g-item{display:flex;flex-direction:column;height:100%;border-radius:14px}
+  .g-item>span{display:flex;flex-direction:column;flex:1;padding:12px}
+  .g-item .credit{display:block;margin-top:auto!important;padding:8px 0 0}
+  /* More + settings: 14px cards, 10px controls, one type ladder */
+  #view-more .card,#view-more .more-link,#view-more .plan-card,#view-more .place-card,
+  #view-more .journal-item,#view-more .quote-item,#view-more .leela,#view-more .assurance,
+  #view-more .aarti-card,#view-more .parayan-day{border-radius:14px}
+  #view-more .btn,#view-more .seg,#view-more .searchbox,#view-more input,#view-more select,
+  .sheet .btn,.sheet .seg,.sheet input,.sheet select{border-radius:10px}
+  #view-more .more-link .ic{border-radius:10px}
+  #view-more .more-link b{font-size:16px}
+  #view-more .more-link span{font-size:13px}
+  #view-more .card h3{font-size:16px}
+  #view-more .card .hint{font-size:14px}
+  #view-more .place-card h3,#view-more .leela h3{font-size:16px}
+  #view-more .place-card p,#view-more .leela p,#view-more .journal-item p{font-size:14px}
+  #view-more .plan-card b{font-size:16px}
+  #view-more .plan-card span{font-size:13px}
+  #view-more .assurance p{font-size:17px}
+  #fontFamSeg button:last-child{grid-column:1/-1}
+  /* settings sheet: close visible on open, Done always reachable */
+  .sheet-head{position:sticky;top:-20px;z-index:5;display:flex;align-items:center;gap:10px;
+    margin:-20px -20px 16px;padding:16px 20px 12px;background:var(--paper);border-bottom:1px solid var(--line)}
+  .sheet-head h2{margin:0;flex:1}
+  #closeSettingsTop{width:42px;height:42px;min-height:42px;border-radius:10px;display:grid;place-items:center;
+    color:var(--ink2);font-size:20px;line-height:1;flex:none}
+  #closeSettingsTop:hover{background:var(--soft);color:var(--ink)}
+  #closeSettings{position:sticky;bottom:0;z-index:5;box-shadow:var(--shadow)}
 </style>
 <script src="data/bundle.js"></script></head>
 <body>
@@ -719,19 +856,8 @@
       <button data-nav="more"><span data-icon="more"></span>More</button>
     </nav>
     <div class="side-foot">
-      <p class="theme-label">Theme · <span id="themeName">Midnight</span></p>
-      <div class="theme-dots" role="group" aria-label="Theme">
-        <button class="theme-dot" data-theme-set="trueblack" style="background:#050505" title="Midnight Black" aria-label="Midnight Black theme"></button>
-        <button class="theme-dot" data-theme-set="ash" style="background:#17181a" title="Ash" aria-label="Ash theme"></button>
-        <button class="theme-dot" data-theme-set="neem" style="background:#0c120e" title="Neem" aria-label="Neem theme"></button>
-        <button class="theme-dot" data-theme-set="indigo" style="background:#0a0f1a" title="Indigo Night" aria-label="Indigo Night theme"></button>
-        <button class="theme-dot" data-theme-set="maroon" style="background:#130b10" title="Maroon Black" aria-label="Maroon Black theme"></button>
-        <button class="theme-dot" data-theme-set="porcelain" style="background:#f7f7f5" title="Porcelain" aria-label="Porcelain theme"></button>
-        <button class="theme-dot" data-theme-set="parchment" style="background:#f3ead9" title="Sacred Parchment" aria-label="Sacred Parchment theme"></button>
-        <button class="theme-dot" data-theme-set="dusk" style="background:#2d212b" title="Dwarakamai Dusk" aria-label="Dwarakamai Dusk theme"></button>
-        <button class="theme-dot" data-theme-set="midnight" style="background:#0a0f1a" title="Midnight Shirdi" aria-label="Midnight Shirdi theme"></button>
-        <button class="theme-dot" data-theme-set="slate" style="background:#232a33" title="Modern Slate" aria-label="Modern Slate theme"></button>
-      </div>
+      <p class="theme-label">Theme</p>
+      <div class="theme-dd" id="themeDdSide"></div>
       <p class="side-note">Progress saves on this<br>device and syncs with<br>your paired tablet.</p>
     </div>
   </aside>
@@ -755,7 +881,7 @@
         </div>
         <div class="bottom-strip">
           <button class="strip-item" data-go="aarti"><span data-icon="flame"></span><span><b id="nextAartiTitle">Next aarti</b><small id="nextAartiText"></small></span><span class="chev" aria-hidden="true">›</span></button>
-          <button class="strip-item" data-go-more="journal"><span data-icon="pen"></span><span><b>Today's sankalp</b><small id="sankalpText">Read one chapter every morning before checking my phone, for the next 48 days.</small></span><span class="chev" aria-hidden="true">›</span></button>
+          <div class="strip-item"><span data-icon="pen"></span><span><b>Today's sankalp</b><small id="sankalpText">Read one chapter every morning before checking my phone, for the next 48 days.</small></span></div>
           <div class="strip-thumbs"><span>Today's darshan</span><div class="thumbs" id="darshanThumbs"></div></div>
         </div>
       </section>
@@ -779,9 +905,10 @@
               <button id="matchClear" aria-label="Clear search"></button>
             </div>
             <span class="time-left" id="timeLeft" aria-live="off"></span><button class="iconbtn" id="favBtn" aria-label="Favourite this chapter (F)" title="Favourite (F)"></button><button class="iconbtn" id="bookmarkBtn" aria-label="Bookmark this chapter (B)" title="Bookmark (B)"></button>
+            <button class="btn btn-primary" id="ttsBtn">Listen</button>
+            <button id="listenToggle" aria-label="Listening options — speed and tanpura" aria-expanded="false" aria-controls="listenRow" title="Listening options"></button>
           </div>
-          <div class="listen-row" aria-label="Listen and ambience">
-            <button class="btn btn-primary" id="ttsBtn">Listen to chapter</button>
+          <div class="listen-row" id="listenRow" aria-label="Listen and ambience" hidden>
             <button class="btn btn-soft" id="ttsStop" hidden>Stop</button>
             <div class="seg" role="group" aria-label="Listening speed">
               <button data-tts-rate="0.85">0.85×</button><button data-tts-rate="1" class="on">1×</button><button data-tts-rate="1.15">1.15×</button>
@@ -896,7 +1023,6 @@
             <h3 id="nextAartiCardTitle">Next aarti</h3>
             <p class="hint" id="nextAartiCardText"></p>
             <div class="aarti-times" id="aartiTimes"></div>
-            <div style="margin-top:14px"><button class="btn btn-soft" data-go="aarti">All aartis</button></div>
           </div>
         </div>
 
@@ -913,11 +1039,10 @@
             <p class="hint">Pick up any chapter you opened lately.</p>
             <div class="recent-row" id="recentRow"></div>
             <p class="kept-line" id="keptSummary"></p>
-            <div style="margin-top:12px"><button class="btn btn-soft" data-go-more="journal">Open journal</button></div>
           </div>
         </div>
-        <p class="sample-note"><span id="sampleNoteText">Preview with sample progress and sample chapter text — your real text and place load from your app files.</span>
-          <button id="resetSample">Start fresh</button></p>
+        <p class="progress-note"><span id="progressNoteText">Progress saves on this device and syncs with your pairing code.</span>
+          <button id="resetProgress">Start fresh</button></p>
                 </div>
       </section>
     </main>
@@ -928,20 +1053,9 @@
 
 <div class="scrim" id="scrim"></div>
 <aside class="sheet" id="settingsSheet" aria-label="Reading settings">
-  <h2>Reading settings</h2>
+  <div class="sheet-head"><h2>Reading settings</h2><button id="closeSettingsTop" aria-label="Close settings">×</button></div>
   <div class="set-row"><span>Theme</span>
-    <div class="theme-opts" id="themeOpts">
-      <button data-theme-set="trueblack"><i style="background:#000"></i>Midnight Black</button>
-      <button data-theme-set="ash"><i style="background:#1c1a17"></i>Ash</button>
-      <button data-theme-set="neem"><i style="background:#101f16"></i>Neem</button>
-      <button data-theme-set="indigo"><i style="background:#0e1626"></i>Indigo Night</button>
-      <button data-theme-set="maroon"><i style="background:#211013"></i>Maroon Black</button>
-      <button data-theme-set="porcelain"><i style="background:#fff"></i>Porcelain</button>
-      <button data-theme-set="parchment"><i style="background:#f4ecdb"></i>Sacred Parchment</button>
-      <button data-theme-set="dusk"><i style="background:#34251a"></i>Dwarakamai Dusk</button>
-      <button data-theme-set="midnight"><i style="background:#182236"></i>Midnight Shirdi</button>
-      <button data-theme-set="slate"><i style="background:#eef0f2"></i>Modern Slate</button>
-    </div>
+    <div class="theme-dd theme-dd--sheet" id="themeDdSheet"></div>
   </div>
   <div class="set-row"><span>Text size · <b id="fontSizeLabel"></b></span>
     <input type="range" id="fontRange" min="16" max="24" step="1" aria-label="Text size">
@@ -949,7 +1063,7 @@
   <div class="set-row"><span>Line spacing</span>
     <div class="seg" id="lhSeg" style="width:100%">
       <button data-lh="1.65" style="flex:1">Compact</button>
-      <button data-lh="1.85" style="flex:1">Calm</button>
+      <button data-lh="1.82" style="flex:1">Calm</button>
       <button data-lh="2.05" style="flex:1">Spacious</button>
     </div>
   </div>
@@ -962,7 +1076,7 @@
   </div>
   
   <div class="set-row"><span>Reading typeface</span><div class="seg" id="fontFamSeg" style="width:100%">
-    <button data-fontfam="literata">Literata</button><button data-fontfam="newsreader">Newsreader</button><button data-fontfam="lora">Lora</button><button data-fontfam="sourceserif">Source Serif</button><button data-fontfam="atkinson">Atkinson</button><button data-fontfam="generalsans">General Sans</button></div></div>
+    <button data-fontfam="original">Original</button><button data-fontfam="literata">Literata</button><button data-fontfam="newsreader">Newsreader</button><button data-fontfam="lora">Lora</button><button data-fontfam="sourceserif">Source Serif</button><button data-fontfam="atkinson">Atkinson</button><button data-fontfam="generalsans">General Sans</button></div></div>
   <div class="set-row"><span>Daily reminder</span>
     <input type="time" id="reminderTime" value="07:00" style="width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 12px;font:inherit;color:var(--ink)" aria-label="Daily reminder time">
     <small style="color:var(--faint);display:block;margin-top:6px">Preview setting — the reminder itself fires from your app shell (Capacitor/PWA notifications) once wired.</small></div>
@@ -1161,19 +1275,19 @@ var PARAYAN = [
    {id,title,short_title,topics,word_count,reading_time_mins,content HTML})
    and optionally window.SAI_DEVOTIONAL ({assurances,aartis}).
    Without the bundle the labelled sample below is used — never passed off as real. */
-var SAMPLE_CHAPTERS = CHAPTERS;
+var CANONICAL_CHAPTERS = CHAPTERS;
 var HAS_REAL = false, HAS_DEVOTIONAL = false;
 function chapterNoLabel(c, i){
   var raw = c.chapter_number != null ? c.chapter_number : (c.number != null ? c.number : null);
   if(raw != null && String(raw).trim()) return String(raw).trim();
-  if(SAMPLE_CHAPTERS[i]) return SAMPLE_CHAPTERS[i].n; /* 48 sections, canonical labels (16–17 etc.) */
+  if(CANONICAL_CHAPTERS[i]) return CANONICAL_CHAPTERS[i].n; /* 48 sections, canonical labels (16–17 etc.) */
   var src = String(c.id || "") + " " + String(c.short_title || c.title || "");
   var m = src.match(/(\d{1,2})\s*[-–]\s*(\d{1,2})/) || src.match(/(?:chapter|ch\.?|section)?\s*[-_ ]?(\d{1,2})\b/i);
   if(m) return m[2] ? (m[1]+"–"+m[2]) : m[1];
-  return SAMPLE_CHAPTERS[i] ? SAMPLE_CHAPTERS[i].n : String(i+1);
+  return CANONICAL_CHAPTERS[i] ? CANONICAL_CHAPTERS[i].n : String(i+1);
 }
 function cleanTitle(c, i){
-  var canonical = (SAMPLE_CHAPTERS[i]||{}).title || null;
+  var canonical = (CANONICAL_CHAPTERS[i]||{}).title || null;
   var t = String(c.short_title || c.title || "").trim();
   t = t.replace(/^shri\s+sai\s+satcharitra\s*[:.\-–—]?\s*/i,"").trim();
   t = t.replace(/^chapter\s+[\d–-]+\s*[:.\-–—]?\s*/i,"").trim();
@@ -1186,8 +1300,8 @@ function cleanTitle(c, i){
 if(Array.isArray(window.SAI_CHAPTERS) && window.SAI_CHAPTERS.length){
   CHAPTERS = window.SAI_CHAPTERS.map(function(c,i){
     c = c || {};
-    var topics = Array.isArray(c.topics) ? c.topics.join(" · ") : String(c.topics || c.subjects || (SAMPLE_CHAPTERS[i]||{}).subjects || "");
-    var mins = +c.reading_time_mins || (c.word_count ? Math.max(1,Math.round(c.word_count/180)) : (SAMPLE_CHAPTERS[i]||{}).mins || 10);
+    var topics = Array.isArray(c.topics) ? c.topics.join(" · ") : String(c.topics || c.subjects || (CANONICAL_CHAPTERS[i]||{}).subjects || "");
+    var mins = +c.reading_time_mins || (c.word_count ? Math.max(1,Math.round(c.word_count/180)) : (CANONICAL_CHAPTERS[i]||{}).mins || 10);
     return { id: c.id != null ? String(c.id) : null, n: chapterNoLabel(c,i), title: cleanTitle(c,i),
              subjects: topics, mins: mins, wordCount: +c.word_count || null,
              content: typeof c.content === "string" && c.content.trim() ? c.content : null };
@@ -1266,8 +1380,8 @@ var state = {
   bookmarks:new Set([10]),
   resume:{12:0.38},
   parayanDone:new Set(),
-  fontSize:19, lineHeight:1.85, bell:true,
-  matches:[], matchAt:-1, favorites:new Set(), reflections:{}, lastReadDate:null, legacyImported:false, highlights:{11:[{text:'Shraddha and saburi — faith and patience',note:'The two coins Baba asked for.'}]}, notes:{}, recent:[11,10,12], reminder:'07:00', autoNight:false, wake:false, large:false, fontFam:'literata', plan:'daily', customPerDay:2, graceWeek:null, graceUsed:false, ttsRate:1
+  fontSize:19, lineHeight:1.82, bell:true,
+  matches:[], matchAt:-1, favorites:new Set(), reflections:{}, lastReadDate:null, legacyImported:false, highlights:{11:[{text:'Shraddha and saburi — faith and patience',note:'The two coins Baba asked for.'}]}, notes:{}, recent:[11,10,12], reminder:'07:00', autoNight:false, wake:false, large:false, fontFam:'original', plan:'daily', customPerDay:2, graceWeek:null, graceUsed:false, ttsRate:1
 };
 var $ = function(id){ return document.getElementById(id); };
 var main = $("main");
@@ -1351,7 +1465,7 @@ function importLegacy(){
     }
     return true;
   }
-  if(!legacy && !fav && !refl) return false; /* sample preview defaults stand */
+  if(!legacy && !fav && !refl) return false; /* first-run defaults stand */
   legacy=legacy||{};
   var daily=chapterRefToIndex(legacy.currentDailyChapter!=null?legacy.currentDailyChapter:legacy.dailyChapter);
   var active=chapterRefToIndex(legacy.activeReadingChapter!=null?legacy.activeReadingChapter:legacy.currentChapter);
@@ -1404,8 +1518,15 @@ var THEME_MIGRATED_AT=0;
 try{ THEME_MIGRATED_AT=+localStorage.getItem("sai_theme_migrated_v2")||0;
   if(!THEME_MIGRATED_AT){ THEME_MIGRATED_AT=Date.now();
     localStorage.setItem("sai_theme_migrated_v2",String(THEME_MIGRATED_AT));
-    document.documentElement.dataset.theme="trueblack"; state.fontFam="literata"; }
+    document.documentElement.dataset.theme="trueblack"; }
 }catch(e){ document.documentElement.dataset.theme="trueblack"; }
+/* One-time restore of the first-build reading font: Original stack at
+   19px/1.82, whatever size/spacing/typeface was saved before. He can
+   change it again in Reading settings and it will stick. */
+try{ if(!localStorage.getItem("sai_font_migrated_v3")){
+  localStorage.setItem("sai_font_migrated_v3",String(Date.now()));
+  state.fontFam="original"; state.fontSize=19; state.lineHeight=1.82;
+} }catch(e){}
 function chapterNumbersOf(set){
   var out=[]; set.forEach(function(i){ var parts=String(CHAPTERS[i].n).split(/[–-]/).map(Number);
     for(var n=parts[0];n<=(parts[1]||parts[0]);n++) out.push(n); });
@@ -1414,7 +1535,7 @@ function chapterNumbersOf(set){
 function firstChapterNo(i){ return parseInt(String(CHAPTERS[clampIdx(i)].n),10)||1; }
 function saveState(){
   if(!HAS_SAVED && !HAS_REAL && !(state.sync&&state.sync.lastSynced)) {
-    /* pure sample preview: don't write sample progress over a real install.
+    /* bundle missing and nothing saved: don't write preview progress over a real install.
        Once the user pairs/syncs or real data is present, saving begins. */
     if(!state.userTouched) return;
   }
@@ -1484,19 +1605,27 @@ var NAV = [
 $("bottomNav").innerHTML = NAV.map(function(n){
   return '<button data-nav="'+n[0]+'">'+ICONS[n[2]]+'<span>'+n[1]+'</span></button>';
 }).join("");
+var navOverride=null; /* "notebook" when Notebook opened the More view */
 function go(view){
   state.view=view;
+  if(view!=="more") navOverride=null;
   document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id==="view-"+view); });
   var navFor=["parayan","aarti","assurances"].indexOf(view)>-1?"more":view;
-  document.querySelectorAll("[data-nav]").forEach(function(b){ var on=b.dataset.nav===navFor;
+  document.querySelectorAll("[data-nav]").forEach(function(b){
+    var inSidebar=!!b.closest(".sidebar");
+    var on=b.dataset.nav===navFor && !(navOverride==="notebook"&&inSidebar&&b.dataset.nav==="more");
     b.classList.toggle("on",on); if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  var sn=$("sideNotebook");
+  if(sn){ var nbOn=navOverride==="notebook"&&view==="more";
+    sn.classList.toggle("on",nbOn);
+    if(nbOn) sn.setAttribute("aria-current","page"); else sn.removeAttribute("aria-current"); }
   if(view==="more"&&typeof renderMore==="function") renderMore();
   if(view!=="read"&&typeof stopTTS==="function") stopTTS();
   if(view!=="read"){ main.scrollTop=0; $("topProgress").style.width="0"; }
   if(view==="read") updateReadProgress();
 }
 document.querySelectorAll("[data-nav]").forEach(function(b){
-  b.addEventListener("click",function(){ go(b.dataset.nav); });
+  b.addEventListener("click",function(){ navOverride=null; go(b.dataset.nav); });
 });
 document.addEventListener("click",function(e){
   var g=e.target.closest("[data-go]"); if(g){ go(g.dataset.go); return; }
@@ -1504,8 +1633,7 @@ document.addEventListener("click",function(e){
   if(q){ go("darshan"); setTimeout(function(){ var h=$("quotesHead");
     if(h) h.scrollIntoView({behavior:"smooth",block:"start"}); },60); return; }
   var m=e.target.closest("[data-go-more]");
-  if(m&&m.id==="sideNotebook"){ document.querySelectorAll("[data-nav]").forEach(function(b){b.classList.remove("on");}); m.classList.add("on"); }
-  if(m){ go("more"); setTimeout(function(){ var t=$("more-"+m.dataset.goMore);
+  if(m){ navOverride=(m.dataset.goMore==="journal")?"notebook":null; go("more"); setTimeout(function(){ var t=$("more-"+m.dataset.goMore);
     if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); },60); return; }
   var sy=e.target.closest("[data-open-sync]");
   if(sy){ openSettings(); setTimeout(function(){ var sp=$("syncPanel");
@@ -1855,16 +1983,11 @@ document.addEventListener("keydown",function(e){
 });
 
 /* ============ reader ============ */
-function sampleParagraphs(c){
-  var subs=c.subjects.split("·").map(function(s){return s.trim();});
-  return [
-    "Sample preview text. In your app, this space holds Hemadpant's own words for Chapter "+c.n+" — "+c.title.toLowerCase()+" — loaded from your data files, exactly as you read them on the Mac and the tablet. What follows here is only a placeholder, set in the same type and measure, so the reading feel can be judged before the real text is wired in.",
-    "The chapter turns on "+subs[0]+(subs[1]?", and then on "+subs[1]:"")+". Devotees came to Shirdi carrying questions they could not put into words, and Baba answered most of them before they were asked — a look, a word, a handful of udi from the dhuni. This sample paragraph stands where that narration will sit, line after calm line.",
-    "Shraddha and saburi — faith and patience — run under every story in the Satcharitra like water under a road. Nothing in these chapters hurries. A devotee waits, doubts, returns, and is met exactly where he stands. The placeholder text keeps that pace: one thought at a time, generous margins, nothing competing with the words.",
-    subs.length>2 ? "Later, the chapter moves to "+subs[2]+". Hemadpant tells it plainly, the way a man tells what he himself saw, and lets the meaning arrive on its own. In the shipped reader, the real passage appears here — searchable, bookmarkable, and remembered to the exact line where you stopped." :
-      "Hemadpant tells each story plainly, the way a man tells what he himself saw, and lets the meaning arrive on its own. In the shipped reader, the real passage appears here — searchable, bookmarkable, and remembered to the exact line where you stopped.",
-    "“Listen to my stories, and think of me. That is enough.” The sample closes where the chapter's own closing will be, with the day's reading complete and tomorrow's chapter waiting quietly in its place."
-  ];
+function chapterTextError(c){
+  return '<p>Chapter '+c.n+' could not load its text. The chapter bundle '
+    +'(<i>data/bundle.js</i>) did not arrive — check your connection, then reload. '
+    +'Your place, streak and notes are untouched.</p>'
+    +'<p><button class="btn btn-primary" onclick="location.reload()">Reload the reader</button></p>';
 }
 function openChapter(i){
   state.current=i; state.recent=[i].concat(state.recent.filter(function(x){return x!==i;})).slice(0,8);
@@ -1882,10 +2005,7 @@ function openChapter(i){
 }
 function renderReader(){
   var i=state.current, c=CHAPTERS[i], done=state.completed.has(i);
-  var paras = c.content ? sanitizeChapterHtml(c.content)
-    : sampleParagraphs(c).map(function(p,idx){
-        return (idx===3?'<p class="verse">॥ Om Sai Ram ॥</p>':"")+"<p>"+esc(p)+"</p>";
-      }).join("");
+  var paras = c.content ? sanitizeChapterHtml(c.content) : chapterTextError(c);
   var prev=i>0?CHAPTERS[i-1]:null, next=i<47?CHAPTERS[i+1]:null;
   $("readerBody").innerHTML=
     '<div class="chapter-head"><div class="orn">✦ ✦ ✦</div>'
@@ -1893,7 +2013,7 @@ function renderReader(){
     +'<h2>'+esc(c.title)+'</h2><p class="subjects">'+esc(c.subjects)+'</p>'
     +'<p class="meta">About '+c.mins+' minutes · section '+(i+1)+' of '+CHAPTERS.length
     +(c.wordCount?' · '+c.wordCount.toLocaleString("en-IN")+' words':"")+(done?" · read ✓":"")+'</p>'
-    +(c.content?"":'<span class="sample-tag">Sample text — real chapter loads from your files</span>')+'</div>'
+    +(c.content?"":'<span class="error-tag">Chapter text unavailable</span>')+'</div>'
     +'<article class="prose" id="prose">'+paras+'</article>'
     +'<div class="chapter-end"><div class="om-end">ॐ</div>'
     +'<p>'+(done?"You have read this chapter. May it stay with you through the day.":"End of Chapter "+c.n+". Sit with it a moment before you mark it complete.")+'</p>'
@@ -2156,18 +2276,120 @@ function renderAssurances(){
   });
 }
 
+
+/* ============ theme dropdown (sidebar + settings) ============ */
+var THEME_GROUPS=[
+ {group:"Black themes",items:[
+  ["trueblack","Midnight Black","Midnight","#050505","#e8a33d"],
+  ["ash","Ash","Ash","#101012","#cdb488"],
+  ["neem","Neem","Neem","#050907","#a9c787"],
+  ["indigo","Indigo Night","Indigo Night","#04060c","#9db1dd"],
+  ["maroon","Maroon Black","Maroon Black","#090507","#dda08f"]]},
+ {group:"Light & original",items:[
+  ["porcelain","Porcelain","Porcelain","#f7f7f5","#9a4a08"],
+  ["parchment","Sacred Parchment","Parchment","#f3ead9","#8a4b12"],
+  ["dusk","Dwarakamai Dusk","Dusk","#231a21","#e3acbc"],
+  ["midnight","Midnight Shirdi","Midnight Shirdi","#04060c","#e0a83e"],
+  ["slate","Modern Slate","Slate","#1b2027","#a9c6e8"]]}];
+var THEME_CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+var THEME_CHECK='<svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
+function themeSw(bg,accent){ return '<span class="sw" style="background:'+bg+'" aria-hidden="true"><i style="background:'+accent+'"></i></span>'; }
+function findTheme(id){ for(var g=0;g<THEME_GROUPS.length;g++) for(var i=0;i<THEME_GROUPS[g].items.length;i++)
+  if(THEME_GROUPS[g].items[i][0]===id) return THEME_GROUPS[g].items[i]; return THEME_GROUPS[0].items[0]; }
+function updateThemeDropdowns(){
+  var t=findTheme(document.documentElement.dataset.theme);
+  document.querySelectorAll(".theme-dd").forEach(function(dd){
+    var tr=dd.querySelector(".theme-trigger"); if(!tr) return;
+    tr.querySelector(".sw").style.background=t[3];
+    tr.querySelector(".sw i").style.background=t[4];
+    tr.querySelector(".name").textContent=dd.classList.contains("theme-dd--sheet")?t[1]:t[2];
+    tr.setAttribute("aria-label","Theme: "+t[1]);
+    dd.querySelectorAll(".theme-opt").forEach(function(o){
+      var on=o.dataset.themeOpt===t[0];
+      o.classList.toggle("on",on);
+      o.setAttribute("aria-selected",on?"true":"false");
+    });
+  });
+}
+document.querySelectorAll(".theme-dd").forEach(function(dd,ddIdx){
+  var menuId="themeMenu"+(ddIdx+1), sheet=dd.classList.contains("theme-dd--sheet");
+  dd.innerHTML='<button type="button" class="theme-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="'+menuId+'">'
+    +themeSw("#050505","#e8a33d")+'<span class="name">Midnight</span>'+THEME_CHEV+'</button>'
+    +'<div class="theme-menu" id="'+menuId+'" role="listbox" aria-label="Theme">'
+    +THEME_GROUPS.map(function(g){
+        return '<p class="theme-group" aria-hidden="true">'+g.group+'</p>'
+          +g.items.map(function(t){
+              return '<div class="theme-opt" role="option" tabindex="-1" aria-selected="false" data-theme-opt="'+t[0]+'" title="'+t[1]+'">'
+                +themeSw(t[3],t[4])+'<span class="name">'+t[1]+'</span>'+THEME_CHECK+'</div>';
+            }).join("");
+      }).join("")
+    +'</div>';
+  var trigger=dd.querySelector(".theme-trigger"), menu=dd.querySelector(".theme-menu");
+  menu.inert=true;
+  var opts=Array.prototype.slice.call(menu.querySelectorAll(".theme-opt"));
+  function setOpen(open,focusCurrent){
+    if(open&&!sheet){ /* fixed menu escapes the sidebar's overflow clipping */
+      var r=trigger.getBoundingClientRect();
+      menu.style.left=Math.max(8,Math.min(r.left,window.innerWidth-228))+"px";
+      menu.style.bottom=(window.innerHeight-r.top+8)+"px";
+    }
+    dd.classList.toggle("open",open);
+    menu.inert=!open;
+    trigger.setAttribute("aria-expanded",open?"true":"false");
+    if(open&&focusCurrent){
+      var cur=menu.querySelector(".theme-opt.on")||opts[0];
+      requestAnimationFrame(function(){ cur.focus({preventScroll:true}); });
+    }
+  }
+  dd._setOpen=setOpen;
+  trigger.addEventListener("click",function(){
+    var willOpen=!dd.classList.contains("open");
+    document.querySelectorAll(".theme-dd.open").forEach(function(o){ if(o!==dd) o._setOpen(false); });
+    setOpen(willOpen,true);
+  });
+  trigger.addEventListener("keydown",function(e){
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); setOpen(true,true); }
+    else if(e.key==="Escape"&&dd.classList.contains("open")){ e.preventDefault(); setOpen(false); }
+  });
+  menu.addEventListener("keydown",function(e){
+    var i=opts.indexOf(document.activeElement);
+    if(e.key==="ArrowDown"){ e.preventDefault(); opts[(i+1)%opts.length].focus(); }
+    else if(e.key==="ArrowUp"){ e.preventDefault(); opts[(i-1+opts.length)%opts.length].focus(); }
+    else if(e.key==="Home"){ e.preventDefault(); opts[0].focus(); }
+    else if(e.key==="End"){ e.preventDefault(); opts[opts.length-1].focus(); }
+    else if(e.key==="Enter"||e.key===" "){ e.preventDefault(); if(i>=0) opts[i].click(); }
+    else if(e.key==="Escape"){ e.preventDefault(); setOpen(false); trigger.focus(); }
+    else if(e.key==="Tab"){ setOpen(false); }
+  });
+  opts.forEach(function(o){
+    o.addEventListener("click",function(){
+      document.documentElement.dataset.theme=o.dataset.themeOpt;
+      syncSettings(); saveState();
+      toast(o.title+" theme");
+      setOpen(false); trigger.focus();
+    });
+  });
+});
+document.addEventListener("pointerdown",function(e){
+  document.querySelectorAll(".theme-dd.open").forEach(function(dd){
+    if(!dd.contains(e.target)) dd._setOpen(false);
+  });
+});
+window.addEventListener("resize",function(){
+  document.querySelectorAll(".theme-dd.open").forEach(function(dd){
+    if(!dd.classList.contains("theme-dd--sheet")) dd._setOpen(false);
+  });
+});
+
 /* ============ settings ============ */
-function openSettings(){ $("settingsSheet").classList.add("show"); $("scrim").classList.add("show"); syncSettings(); }
+function openSettings(){ var sh=$("settingsSheet"); sh.classList.add("show"); $("scrim").classList.add("show"); sh.scrollTop=0; syncSettings(); }
 function closeSettings(){ $("settingsSheet").classList.remove("show"); $("scrim").classList.remove("show"); }
 $("settingsBtn").addEventListener("click",openSettings);
 $("closeSettings").addEventListener("click",closeSettings);
+$("closeSettingsTop").addEventListener("click",closeSettings);
 $("scrim").addEventListener("click",closeSettings);
 function syncSettings(){
-  var theme=document.documentElement.dataset.theme;
-  document.querySelectorAll("[data-theme-set]").forEach(function(b){
-    b.classList.toggle("on",b.dataset.themeSet===theme);
-  });
-  var tn=$("themeName"); if(tn) tn.textContent={trueblack:"Midnight",ash:"Ash",neem:"Neem",indigo:"Indigo Night",maroon:"Maroon Black",porcelain:"Porcelain",parchment:"Parchment",dusk:"Dusk",midnight:"Midnight Shirdi",slate:"Slate"}[theme]||theme;
+  updateThemeDropdowns();
   document.querySelectorAll("[data-lh]").forEach(function(b){
     b.classList.toggle("on",parseFloat(b.dataset.lh)===state.lineHeight);
   });
@@ -2181,12 +2403,6 @@ function syncSettings(){
       el.setAttribute("aria-checked",pair[1]?"true":"false"); } });
   setFont(state.fontSize);
 }
-document.querySelectorAll("[data-theme-set]").forEach(function(b){
-  b.addEventListener("click",function(){
-    document.documentElement.dataset.theme=b.dataset.themeSet; syncSettings(); saveState();
-    toast((b.title||b.textContent.trim())+" theme");
-  });
-});
 document.querySelectorAll("[data-lh]").forEach(function(b){
   b.addEventListener("click",function(){
     state.lineHeight=parseFloat(b.dataset.lh);
@@ -2208,7 +2424,7 @@ $("currentChapterSelect").addEventListener("change",function(){
   renderToday(); renderReader(); renderLists($("phoneFilter")?$("phoneFilter").value:""); saveState();
   toast("Today's chapter set to Chapter "+CHAPTERS[i].n);
 });
-$("resetSample").addEventListener("click",function(){
+$("resetProgress").addEventListener("click",function(){
   state.completed.clear(); state.todayIndex=0; state.current=0; state.todayDone=false;
   state.streak=0; state.calDone.clear(); state.resume={}; state.bookmarks.clear(); state.parayanDone.clear();
   renderToday(); renderReader(); renderLists(""); renderParayan();
@@ -2292,7 +2508,8 @@ $("quoteCopy").addEventListener("click",function(){
 });
 document.addEventListener("click",function(e){ if(e.target.id==="blessingQuote"){ var bi=dayOfYear(new Date())%11; showQuote(ASSURANCES[bi],"Shri Sai Baba's Eleven Assurances, No. "+(bi+1)); } });
 /* settings extras */
-var FONT_FAMS={literata:'"Literata","Iowan Old Style",Palatino,Georgia,serif',
+var FONT_FAMS={original:'"Iowan Old Style","Palatino Linotype",Palatino,Charter,Georgia,serif',
+  literata:'"Literata","Iowan Old Style",Palatino,Georgia,serif',
   newsreader:'"Newsreader",Georgia,serif', lora:'"Lora",Georgia,serif',
   sourceserif:'"Source Serif 4",Georgia,serif', atkinson:'"Atkinson Hyperlegible",Arial,sans-serif',
   generalsans:'"General Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif',
@@ -2756,7 +2973,8 @@ var tts={paras:[],at:0,playing:false,paused:false};
 function ttsVoice(){ try{ var vs=speechSynthesis.getVoices();
   return vs.filter(function(v){return /^en[-_]IN/i.test(v.lang);})[0]
       || vs.filter(function(v){return /^en/i.test(v.lang);})[0] || null; }catch(e){ return null; } }
-function ttsUI(){ $("ttsBtn").innerHTML=tts.playing?(tts.paused?ICONS.play+" Resume listening":ICONS.pause+" Pause listening"):ICONS.play+" Listen to chapter";
+function ttsUI(){ $("ttsBtn").innerHTML=tts.playing?(tts.paused?ICONS.play+" Resume":ICONS.pause+" Pause"):ICONS.play+" Listen";
+  if(tts.playing) setListenRow(true);
   $("ttsStop").hidden=!tts.playing;
   $("ttsStatus").textContent=tts.playing?("Listening · part "+(tts.at+1)+" of "+tts.paras.length+" · "+state.ttsRate+"×"):"";
   document.querySelectorAll("[data-tts-rate]").forEach(function(b){
@@ -2801,6 +3019,19 @@ document.querySelectorAll("[data-tts-rate]").forEach(function(b){
     toast("Listening speed "+state.ttsRate+"×"+(tts.playing?" — applies from the next part":"")); }); });
 if("speechSynthesis" in window && speechSynthesis.onvoiceschanged!==undefined)
   speechSynthesis.onvoiceschanged=function(){};
+
+/* listening options (speed + tanpura) behind the toolbar overflow */
+function setListenRow(open){
+  var row=$("listenRow"), btn=$("listenToggle");
+  if(!row||!btn) return;
+  row.hidden=!open;
+  btn.setAttribute("aria-expanded",open?"true":"false");
+}
+(function(){
+  var btn=$("listenToggle");
+  if(btn){ btn.innerHTML=ICONS.more||"";
+    btn.addEventListener("click",function(){ setListenRow($("listenRow").hidden); }); }
+})();
 
 /* ============ tanpura drone (Web Audio, gentle) ============ */
 var tanpura=null;
@@ -2937,18 +3168,21 @@ function renderMore(){
     +'<input id="customPace" type="number" min="1" max="12" value="'+state.customPerDay+'" style="width:120px;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 12px;font:inherit;color:var(--ink)">'
     +'<p class="hint" style="margin:14px 0 0">At <b>'+pace+' section'+(pace>1?"s":"")+' a day</b>, you finish on <b>'+finishStr+'</b>'+(remaining?' ('+daysLeft+' reading day'+(daysLeft>1?"s":"")+' left)':"")+'. Today\'s target: '+target.join(", ")+'.</p></div>'
 
-    +'<div class="page-head" id="more-journal"><h2>Reflection journal</h2><p>Your per-chapter reflections — including any carried over from the old app — favourite chapters and favourite passages, in one place.</p></div>'
-    +(journal.length?journal.map(function(i){
-        return '<button class="journal-item" data-journal-ch="'+i+'"><b>Chapter '+CHAPTERS[i].n+' — '+esc(CHAPTERS[i].title)+'</b><p>'+esc(state.notes[i])+'</p></button>'; }).join("")
-      :'<div class="card" style="margin-bottom:12px"><p class="hint" style="margin:0">No reflections yet. At the end of any chapter, write what stayed with you — it will be kept here.</p></div>')
-    +'<div class="card" style="margin-bottom:12px"><h3>Favourite chapters</h3>'
-    +(state.favorites.size?'<div class="recent-row" style="margin-top:10px">'+Array.from(state.favorites).sort(function(a,b){return a-b;}).map(function(i){
-        return '<button class="recent-chip" data-journal-ch="'+i+'">♥ Ch '+CHAPTERS[i].n+' · '+esc(CHAPTERS[i].title)+'</button>'; }).join("")+'</div>'
-      :'<p class="hint" style="margin:6px 0 0">Tap the heart while reading (or press F) to keep a chapter here.</p>')+'</div>'
-    +'<div class="card" style="margin-bottom:22px"><h3>Favourite passages</h3>'
-    +(favPassages.length?favPassages.map(function(f){
-        return '<div class="hl-item">“'+esc(f.text)+'”<small>Chapter '+CHAPTERS[f.ch].n+' · '+esc(CHAPTERS[f.ch].title)+'</small></div>'; }).join("")
-      :'<p class="hint" style="margin:6px 0 0">Highlight a passage while reading, then mark it a favourite passage.</p>')+'</div>'
+    +'<div class="page-head" id="more-journal"><h2>Notebook</h2><p>Your per-chapter reflections — including any carried over from the old app — favourite chapters and favourite passages, in one place.</p></div>'
+    +((!journal.length&&!state.favorites.size&&!favPassages.length)
+      ? '<div class="card" style="margin-bottom:22px"><h3>Nothing kept yet</h3>'
+        +'<p class="hint" style="margin:0">At the end of any chapter, write what stayed with you. Tap the heart while reading (or press F) to keep a chapter, and highlight a passage to keep its line — all of it will live here.</p></div>'
+      : (journal.length?journal.map(function(i){
+          return '<button class="journal-item" data-journal-ch="'+i+'"><b>Chapter '+CHAPTERS[i].n+' — '+esc(CHAPTERS[i].title)+'</b><p>'+esc(state.notes[i])+'</p></button>'; }).join("")
+        :'<div class="card" style="margin-bottom:12px"><p class="hint" style="margin:0">No reflections yet. At the end of any chapter, write what stayed with you — it will be kept here.</p></div>')
+        +'<div class="card" style="margin-bottom:12px"><h3>Favourite chapters</h3>'
+        +(state.favorites.size?'<div class="recent-row" style="margin-top:10px">'+Array.from(state.favorites).sort(function(a,b){return a-b;}).map(function(i){
+            return '<button class="recent-chip" data-journal-ch="'+i+'">♥ Ch '+CHAPTERS[i].n+' · '+esc(CHAPTERS[i].title)+'</button>'; }).join("")+'</div>'
+          :'<p class="hint" style="margin:6px 0 0">Tap the heart while reading (or press F) to keep a chapter here.</p>')+'</div>'
+        +'<div class="card" style="margin-bottom:22px"><h3>Favourite passages</h3>'
+        +(favPassages.length?favPassages.map(function(f){
+            return '<div class="hl-item">“'+esc(f.text)+'”<small>Chapter '+CHAPTERS[f.ch].n+' · '+esc(CHAPTERS[f.ch].title)+'</small></div>'; }).join("")
+          :'<p class="hint" style="margin:6px 0 0">Highlight a passage while reading, then mark it a favourite passage.</p>')+'</div>')
 
     +'<div class="page-head" id="more-places"><h2>Places of Shirdi</h2><p>The rooms and lanes of Baba\'s sixty years — facts as the Satcharitra and the temple record give them.</p></div>'
     +'<div class="place-grid">'+PLACES.map(function(pl){
@@ -2994,12 +3228,13 @@ renderDarshan(); renderMore(); ttsUI();
 setFont(state.fontSize||19);
 syncSettings();
 (function(){
-  var note=$("sampleNoteText"), btn=$("resetSample");
+  var note=$("progressNoteText"), btn=$("resetProgress");
   if(HAS_REAL||HAS_SAVED){
-    note.textContent=(HAS_REAL?"Real chapter text loaded from your app files. ":"")
-      +(state.legacyImported?"Your saved place was carried over from the previous version. ":"")
+    note.textContent=(state.legacyImported?"Your saved place was carried over from the previous version. ":"")
       +"Progress saves on this device and syncs with your pairing code.";
     if(btn) btn.style.display="none";
+  } else if(note){
+    note.textContent="Chapter text could not load — check your connection and reload. Progress saves on this device.";
   }
   if(state.autoNight) applyAutoNight();
 })();
