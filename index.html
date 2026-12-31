@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
-<title>Shri Sai Satcharitra — Daily Reader</title>
+<link rel="icon" href="assets/icon-192.png">
+<meta name="description" content="One chapter a day, quietly — Shri Sai Satcharitra with darshan, exact-line resume and Mac-tablet sync.">
+<meta name="theme-color" content="#b45309">
+<link rel="manifest" href="manifest.json">
+<title>Shri Sai Satcharitra — One Chapter, Quietly</title>
 <style>
   *{box-sizing:border-box}
   :root{
@@ -469,17 +472,34 @@
     .prose{max-width:none;font-size:12pt;line-height:1.7;color:#000}
     .chapter-head{padding-top:0}.sample-tag{display:none}
   }
+
+  /* One Chapter, Quietly (2026-12-31): decluttered Today, creative but calm */
+  #view-today{max-width:1040px}
+  #view-today .dash-tiles,#view-today .dash-grid3,#view-today .dash-grid2,#view-today>.card{display:none!important}
+  .brand-home{display:flex;align-items:center;gap:12px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:4px;border-radius:14px}
+  .brand-home:focus-visible,.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .thursday-banner{border:1px solid #d97706;background:linear-gradient(90deg,rgba(217,119,6,.16),rgba(245,158,11,.05));border-radius:16px;padding:13px 16px;margin:0 0 16px;color:var(--ink)}
+  .thursday-banner b{color:#b45309} html[data-theme="midnight"] .thursday-banner b,html[data-theme="dusk"] .thursday-banner b{color:#fbbf24}
+  .quiet-line{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--ink2);font-size:14px;margin:14px 2px}
+  .sankalp-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0;box-shadow:var(--shadow)}
+  .sankalp-card h3{font-family:var(--serif);margin:0 0 6px}.sankalp-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+  .sankalp-row p{flex:1;margin:0}.sankalp-row.answered p{text-decoration:line-through;color:var(--faint)}
+  .sankalp-form{display:flex;gap:8px;margin-top:12px}.sankalp-form input{flex:1;min-width:0;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 12px;font:inherit;color:var(--ink)}
+  .notebook-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.notebook-item{display:block;width:100%;text-align:left;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:13px;margin:0 0 10px;color:var(--ink);font:inherit;cursor:pointer}
+  .search-hit{display:block;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px;margin:0 0 10px;color:var(--ink);font:inherit;cursor:pointer}
+  .search-hit small{color:var(--faint)} .backup-warning{border:1px solid #d97706;border-radius:12px;padding:11px 12px;background:rgba(217,119,6,.1);color:var(--ink);font-size:13.5px;line-height:1.5}
+  .reader-tools{backdrop-filter:blur(10px)} .aa-btn{font-family:var(--serif);font-weight:700}
+  @media(max-width:640px){.sankalp-form{flex-direction:column}.sankalp-form .btn{justify-content:center}.offline{display:none}}
 </style>
 <script src="data/bundle.js"></script></head>
 <body>
 <div id="topProgress" aria-hidden="true"></div>
 <div class="app">
   <header class="topbar">
-    <div class="om" aria-hidden="true">ॐ</div>
-    <div class="brand">
-      <h1>Shri Sai Satcharitra</h1>
-      <p>One chapter a day</p>
-    </div>
+    <button class="brand-home" id="homeBtn" aria-label="Sai Satcharitra — back to Today">
+      <span class="om" aria-hidden="true">ॐ</span>
+      <span class="brand"><h1>Shri Sai Satcharitra</h1><p>One chapter, quietly</p></span>
+    </button>
     <div class="top-actions">
       <span class="offline" id="offlinePill"><i></i><span id="offlineText">Offline ready</span></span>
       <button class="iconbtn" id="bellBtn" aria-label="Ring the temple bell" title="Temple bell"></button>
@@ -492,14 +512,14 @@
       <div class="rail-head">
         <nav class="rail-nav" aria-label="Main">
           <button data-nav="today"><span data-icon="home"></span>Today</button>
-          <button data-nav="read"><span data-icon="book"></span>Read</button>
+          <button data-nav="notebook"><span data-icon="pen"></span>Notebook</button>
           <button data-nav="darshan"><span data-icon="image"></span>Darshan</button>
           <button data-nav="more"><span data-icon="list"></span>More</button>
         </nav>
         <h2>Chapters</h2>
         <p id="railProgress"></p>
         <label class="searchbox"><span data-icon="search"></span>
-          <input id="railFilter" type="search" placeholder="Find a chapter…" aria-label="Find a chapter">
+          <input id="railFilter" type="search" placeholder="Search book — try “udi”…" aria-label="Search book">
         </label>
       </div>
       <div class="rail-list" id="railList"></div>
@@ -519,6 +539,7 @@
           </button>
         </div>
 
+        <div class="thursday-banner" id="thursdayBanner" hidden><b>Thursday — Baba's day.</b> Read slowly, keep one sankalp, and let the chapter stay with you.</div>
         <div class="dash-hero">
           <div class="darshan-card dash-darshan" id="dailyDarshan"></div>
           <div class="dash-stack">
@@ -535,6 +556,13 @@
           </div>
         </div>
 
+        <div class="quiet-line" id="quietLine" aria-live="polite"></div>
+        <section class="sankalp-card" aria-labelledby="sankalpTitle">
+          <h3 id="sankalpTitle">Today's sankalp</h3>
+          <p class="hint">One private intention for today. It syncs with your reading place and stays in your Notebook.</p>
+          <div id="todaySankalps"></div>
+          <form class="sankalp-form" id="sankalpForm"><input id="sankalpInput" maxlength="240" placeholder="Baba, today I place this before you…" aria-label="Today's sankalp"><button class="btn btn-primary" type="submit">Keep sankalp</button></form>
+        </section>
         <nav class="dash-tiles" aria-label="Everything in the app">
           <button class="tile" data-go="chapters"><span class="ic" data-icon="list"></span><b>Chapters</b><span class="sub">All 48 sections</span></button>
           <button class="tile" data-go="darshan"><span class="ic" data-icon="image"></span><b>Darshan</b><span class="sub">13 archival photos</span></button>
@@ -614,7 +642,7 @@
               <button id="matchNext" aria-label="Next match"></button>
               <button id="matchClear" aria-label="Clear search"></button>
             </div>
-            <span class="time-left" id="timeLeft" aria-live="off"></span><button class="iconbtn" id="favBtn" aria-label="Favourite this chapter (F)" title="Favourite (F)"></button><button class="iconbtn" id="bookmarkBtn" aria-label="Bookmark this chapter (B)" title="Bookmark (B)"></button>
+            <button class="iconbtn aa-btn" id="aaBtn" aria-label="Reading appearance (Aa)" title="Aa — text, spacing and theme">Aa</button><span class="time-left" id="timeLeft" aria-live="off"></span><button class="iconbtn" id="favBtn" aria-label="Favourite this chapter (F)" title="Favourite (F)"></button><button class="iconbtn" id="bookmarkBtn" aria-label="Bookmark this chapter (B)" title="Bookmark (B)"></button>
           </div>
           <div class="listen-row" aria-label="Listen and ambience">
             <button class="btn btn-primary" id="ttsBtn">Listen to chapter</button>
@@ -637,9 +665,9 @@
           <p id="chaptersSub"></p>
         </div>
         <label class="searchbox" style="margin-bottom:14px"><span data-icon="search"></span>
-          <input id="phoneFilter" type="search" placeholder="Find a chapter…" aria-label="Find a chapter">
+          <input id="phoneFilter" type="search" placeholder="Search chapters and full text — try “udi”…" aria-label="Search chapters and full text">
         </label>
-        <p class="search-count" id="searchCount"></p><div class="phone-chapters" id="phoneList"></div>
+        <p class="search-count" id="searchCount"></p><div id="globalSearchResults" aria-live="polite"></div><div class="phone-chapters" id="phoneList"></div>
       </section>
 
       <!-- PARAYAN -->
@@ -690,6 +718,11 @@
         </div>
         <div id="assuranceList"></div>
       </section>
+      <!-- NOTEBOOK -->
+      <section class="view" id="view-notebook">
+        <div class="page-head"><h2>Notebook</h2><p>Your sankalps, reflections, highlights and favourite chapters — together, quietly.</p></div>
+        <div id="notebookBody"></div>
+      </section>
       <!-- MORE -->
       <section class="view" id="view-more">
         <div class="page-head">
@@ -738,7 +771,7 @@
     <button data-fontfam="palatino" style="flex:1">Palatino</button><button data-fontfam="georgia" style="flex:1">Georgia</button><button data-fontfam="charter" style="flex:1">Charter</button></div></div>
   <div class="set-row"><span>Daily reminder</span>
     <input type="time" id="reminderTime" value="07:00" style="width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 12px;font:inherit;color:var(--ink)" aria-label="Daily reminder time">
-    <small style="color:var(--faint);display:block;margin-top:6px">Preview setting — the reminder itself fires from your app shell (Capacitor/PWA notifications) once wired.</small></div>
+    <small style="color:var(--faint);display:block;margin-top:6px">Honest limit: web/Pake reminders are not reliable. The Android app shell must fire this; until then, treat it as your chosen time, not a guaranteed alarm.</small></div>
   <div class="set-row switch-row"><p>Auto night theme<small>Night between 7 PM and 6 AM</small></p>
     <button class="switch" id="autoNightSwitch" role="switch" aria-checked="false" aria-label="Auto night theme"></button></div>
   <div class="set-row switch-row"><p>Keep screen awake<small id="wakeStatus">While reading, if your device allows it</small></p>
@@ -746,6 +779,8 @@
   <div class="set-row switch-row"><p>Large text<small>Bigger interface text and touch targets</small></p>
     <button class="switch" id="largeSwitch" role="switch" aria-checked="false" aria-label="Large text"></button></div>
   
+  <div class="set-row switch-row"><p>Hide streak<small>Keep the habit gentle — no streak number on Today</small></p>
+    <button class="switch" id="hideStreakSwitch" role="switch" aria-checked="false" aria-label="Hide streak"></button></div>
   <div class="set-row" id="syncPanel"><span>Sync · Mac &amp; tablet</span>
     <p class="sync-status" style="margin:0 0 12px">Continue where you left off on either device. Only reading progress syncs — chapter, place, streak, bookmarks, highlights, notes and settings. No account, no password.</p>
     <div class="sync-banner idle" id="syncBanner" role="status" aria-live="polite">Checking pairing…</div>
@@ -771,7 +806,7 @@
 <div class="set-row"><span>Your progress</span>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-soft" id="exportBtn">Export JSON</button>
     <label class="btn btn-soft" style="cursor:pointer">Import JSON<input type="file" id="importFile" accept="application/json,.json" hidden></label></div>
-    <small style="color:var(--faint);display:block;margin-top:6px">Completed chapters, bookmarks, highlights, notes and settings.</small></div>
+    <p class="backup-warning"><b>Before any Android APK update:</b> export this backup first. The current APK is debug-signed and the persistent-keystore fix is still parked, so an update may require uninstalling and could wipe tablet progress. Import this file afterwards to restore.</p><small style="color:var(--faint);display:block;margin-top:6px">Completed chapters, exact line, bookmarks, highlights, notes, sankalps and settings.</small></div>
 <button class="btn btn-primary" id="closeSettings" style="width:100%;justify-content:center">Done</button>
 </aside>
 
@@ -783,8 +818,9 @@
     <p class="streak-line" id="doneStreak"></p>
     <div class="done-actions">
       <button class="btn btn-primary" id="doneNext"></button>
-      <button class="btn btn-soft" id="doneHome">Back to today</button>
-    </div>
+      <button class="btn btn-soft" id="doneHome">Back to today</button></div>
+    <form id="doneReflectForm" style="margin-top:16px;text-align:left"><label for="doneReflect" style="font-size:13px;color:var(--ink2)">One line to carry into tomorrow (optional)</label>
+    <div class="sankalp-form"><input id="doneReflect" maxlength="240" placeholder="What stayed with you?"><button class="btn btn-soft" type="submit">Save reflection</button></div></form>
   </div>
 </div>
 
@@ -806,6 +842,11 @@
     <button class="btn" id="darshanClose">Close</button>
   </div></figure>
 </div>
+<div class="overlay" id="conflictOverlay" role="dialog" aria-modal="true" aria-labelledby="conflictTitle">
+  <div class="done-card" style="text-align:left"><h2 id="conflictTitle">Two exact lines, one chapter</h2>
+  <p id="conflictText"></p><p class="hint">Nothing has been overwritten. Choose the place to keep; completed chapters, notes and highlights from both devices are already combined.</p>
+  <div class="done-actions"><button class="btn btn-primary" id="conflictMine">Keep this device's line</button>
+  <button class="btn btn-soft" id="conflictOther">Use the other device's line</button></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data:application/javascript;base64,LyogU2FpIFNhdGNoYXJpdHJhIGRhdGEgYnVuZGxlIHBsYWNlaG9sZGVyLgogICBBdCBzaGlwIHRpbWUgdGhlIGFwcCBzaGVsbCByZXBsYWNlcyB0aGlzIGZpbGUgd2l0aCB0aGUgcmVhbCBidW5kbGU6CiAgICAgd2luZG93LlNBSV9DSEFQVEVSUyA9IFsge2lkLHRpdGxlLHNob3J0X3RpdGxlLHRvcGljcyx3b3JkX2NvdW50LHJlYWRpbmdfdGltZV9taW5zLGNvbnRlbnR9LCAuLi4gNDggc2VjdGlvbnMgXTsKICAgICB3aW5kb3cuU0FJX0RFVk9USU9OQUwgPSB7IGFzc3VyYW5jZXM6IFsuLi4xMV0sIGFhcnRpczogWy4uLl0gfTsKICAgVW50aWwgdGhlbiB0aGVzZSBzdGF5IHVuc2V0IGFuZCB0aGUgcmVhZGVyIHNob3dzIGl0cyBsYWJlbGxlZCBzYW1wbGUgdGV4dC4gKi8Kd2luZG93LlNBSV9DSEFQVEVSUyA9IHdpbmRvdy5TQUlfQ0hBUFRFUlMgfHwgbnVsbDsKd2luZG93LlNBSV9ERVZPVElPTkFMID0gd2luZG93LlNBSV9ERVZPVElPTkFMIHx8IG51bGw7Cg=="></script>
@@ -1039,7 +1080,7 @@ var state = {
   resume:{12:0.38},
   parayanDone:new Set(),
   fontSize:19, lineHeight:1.85, bell:true,
-  matches:[], matchAt:-1, favorites:new Set(), reflections:{}, lastReadDate:null, legacyImported:false, highlights:{11:[{text:'Shraddha and saburi — faith and patience',note:'The two coins Baba asked for.'}]}, notes:{}, recent:[11,10,12], reminder:'07:00', autoNight:false, wake:false, large:false, fontFam:'palatino', plan:'daily', customPerDay:2, graceWeek:null, graceUsed:false, ttsRate:1
+  matches:[], matchAt:-1, favorites:new Set(), reflections:{}, lastReadDate:null, legacyImported:false, highlights:{11:[{text:'Shraddha and saburi — faith and patience',note:'The two coins Baba asked for.'}]}, notes:{}, recent:[11,10,12], reminder:'07:00', autoNight:false, wake:false, large:false, fontFam:'palatino', plan:'daily', customPerDay:2, graceWeek:null, graceUsed:false, ttsRate:1, exact:null, sankalps:[], hideStreak:false, pendingConflict:null
 };
 var $ = function(id){ return document.getElementById(id); };
 var main = $("main");
@@ -1114,6 +1155,7 @@ function importLegacy(){
       state.autoNight=!!st.autoNight; state.fontFam=st.fontFam||state.fontFam;
       state.large=!!st.large; state.wake=!!st.wake; state.plan=st.plan||state.plan; state.customPerDay=+st.customPerDay||2; state.graceWeek=st.graceWeek||null; state.graceUsed=!!st.graceUsed; state.ttsRate=+st.ttsRate||1;
       if(st.theme) document.documentElement.dataset.theme=THEME_FROM_LEGACY[String(st.theme).toLowerCase()]||"parchment"; }
+    state.exact=revamp.exact||null; state.sankalps=Array.isArray(revamp.sankalps)?revamp.sankalps:[]; if(revamp.settings) state.hideStreak=!!revamp.settings.hideStreak;
     state.savedSync=revamp.sync||null;
     state.legacyImported=!!legacy;
     if(legacy){ /* old build may have been used since: union, never lose */
@@ -1187,11 +1229,11 @@ function saveState(){
     bookmarks:Array.from(state.bookmarks),favorites:Array.from(state.favorites),
     resume:state.resume,streak:state.streak,calDone:Array.from(state.calDone),
     parayanDone:Array.from(state.parayanDone),highlights:state.highlights,notes:state.notes,
-    reflections:state.reflections,recent:state.recent,todayDone:state.todayDone,
+    reflections:state.reflections,recent:state.recent,todayDone:state.todayDone,exact:state.exact,sankalps:state.sankalps,
     lastReadDate:state.lastReadDate,
     settings:{fontSize:state.fontSize,lineHeight:state.lineHeight,bell:state.bell,
       reminder:state.reminder,autoNight:state.autoNight,fontFam:state.fontFam,
-      large:state.large,wake:state.wake,plan:state.plan,customPerDay:state.customPerDay,graceWeek:state.graceWeek,graceUsed:state.graceUsed,ttsRate:state.ttsRate,theme:document.documentElement.dataset.theme},
+      large:state.large,wake:state.wake,hideStreak:state.hideStreak,plan:state.plan,customPerDay:state.customPerDay,graceWeek:state.graceWeek,graceUsed:state.graceUsed,ttsRate:state.ttsRate,theme:document.documentElement.dataset.theme},
     sync:state.sync?{code:state.sync.code,device:state.sync.device,auto:state.sync.auto,
       paired:!!state.sync.paired,peer:state.sync.peer||null,
       lastSynced:state.sync.lastSynced,updatedAt:state.sync.updatedAt,
@@ -1242,7 +1284,7 @@ $("bellBtn").addEventListener("click",function(){ ringBell(1); toast("Om Sai Ram
 
 /* ============ navigation ============ */
 var NAV = [
- ["today","Today","home"],["read","Read","book"],["chapters","Chapters","list"],
+ ["today","Today","home"],["chapters","Chapters","list"],["notebook","Notebook","pen"],
  ["darshan","Darshan","image"],["more","More","list"]
 ];
 $("bottomNav").innerHTML = NAV.map(function(n){
@@ -1255,6 +1297,7 @@ function go(view){
   document.querySelectorAll("[data-nav]").forEach(function(b){ var on=b.dataset.nav===navFor;
     b.classList.toggle("on",on); if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
   if(view==="more"&&typeof renderMore==="function") renderMore();
+  if(view==="notebook"&&typeof renderNotebook==="function") renderNotebook();
   if(view!=="read"&&typeof stopTTS==="function") stopTTS();
   if(view!=="read"){ main.scrollTop=0; $("topProgress").style.width="0"; }
   if(view==="read") updateReadProgress();
@@ -1262,6 +1305,8 @@ function go(view){
 document.querySelectorAll("[data-nav]").forEach(function(b){
   b.addEventListener("click",function(){ go(b.dataset.nav); });
 });
+$("homeBtn").addEventListener("click",function(){ go("today"); });
+$("aaBtn").addEventListener("click",function(){ openSettings(); toast("Aa — text size, spacing, typeface and theme"); });
 document.addEventListener("click",function(e){
   var g=e.target.closest("[data-go]"); if(g){ go(g.dataset.go); return; }
   var q=e.target.closest("[data-go-quotes]");
@@ -1294,6 +1339,16 @@ function renderLists(filter){
   $("railList").innerHTML=html;
   $("phoneList").innerHTML=html;
   var sc=$("searchCount"); if(sc) sc.textContent=q?((html.match(/data-chapter/g)||[]).length+" chapter(s) match \u201c"+filter+"\u201d across titles & topics"):"Search across all 48 sections by title or topic — try \u201cudi\u201d, \u201csnake\u201d, \u201cdakshina\u201d.";
+  var gs=$("globalSearchResults");
+  if(gs){ if(q.length>=3){ var hits=[];
+      CHAPTERS.forEach(function(c,i){ var text=String(c.content||"").replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<[^>]+>/g," ").replace(/\s+/g," ");
+        var at=text.toLowerCase().indexOf(q); if(at>-1) hits.push({i:i,snippet:text.slice(Math.max(0,at-70),at+130)}); });
+      gs.innerHTML='<h3 style="font-family:var(--serif)">In the book · '+hits.length+' section'+(hits.length===1?"":"s")+'</h3>'
+        +(hits.slice(0,20).map(function(h){ return '<button class="search-hit" data-search-hit="'+h.i+'"><b>Chapter '+CHAPTERS[h.i].n+' — '+esc(CHAPTERS[h.i].title)+'</b><br><small>…'+esc(h.snippet)+'…</small></button>'; }).join("")
+        ||'<p class="hint">No full-text match for “'+esc(filter)+'”. Try a shorter word.</p>');
+      gs.querySelectorAll("[data-search-hit]").forEach(function(b){ b.addEventListener("click",function(){ openChapter(+b.dataset.searchHit);
+        setTimeout(function(){ $("chapterSearch").value=filter; $("chapterSearch").dispatchEvent(new Event("input",{bubbles:true})); },80); }); });
+    } else gs.innerHTML=""; }
   $("railProgress").textContent=state.completed.size+" of 48 sections read";
   $("chaptersSub").textContent=state.completed.size+" of 48 sections read · Chapters 16–17, 18–19 and 43–44 are read together.";
   document.querySelectorAll("[data-chapter]").forEach(function(b){
@@ -1346,7 +1401,12 @@ function renderToday(){
     cal+='<i class="'+(isDone?"done":"")+(i===27?" today":"")+'" title="'+d.toLocaleDateString("en-IN",{day:"numeric",month:"short"})+'">'+d.getDate()+'</i>';
   }
   $("streakCal").innerHTML=cal;
-  renderWeekStrip(); renderNextAarti(); renderDailyDarshan(); renderDashExtras();
+  $("thursdayBanner").hidden = now.getDay()!==4;
+  $("quietLine").innerHTML = '<span>'+state.completed.size+' of 48 sections read</span>'
+    +(state.hideStreak?'':'<span>'+state.streak+'-day gentle streak</span>')
+    +'<span id="quietAarti"></span><span>Exact line saved on this device</span>';
+  renderSankalps();
+  renderWeekStrip(); renderNextAarti(); renderDailyDarshan(); renderDashExtras(); var qa=$("quietAarti"); if(qa&&$("nextAartiText")) qa.textContent=$("nextAartiTitle").textContent+" · "+$("nextAartiText").textContent;
 }
 
 /* dashboard: quote of the day, aarti times, weekly summary, kept things */
@@ -1614,9 +1674,12 @@ function openChapter(i){
   go("read");
   var frac=state.resume[i]||0;
   requestAnimationFrame(function(){
-    var max=main.scrollHeight-main.clientHeight;
-    main.scrollTop = frac>0.03 ? max*frac : 0;
-    if(frac>0.03) toast("Resumed Chapter "+CHAPTERS[i].n+" where you left off · "+Math.round(frac*100)+"%");
+    var exact=(state.exact&&state.exact.chapter===i)?state.exact:null;
+    var paras=document.querySelectorAll("#prose p,#prose h2,#prose h3,#prose h4,#prose blockquote,#prose li");
+    if(exact&&paras[exact.para]){ main.scrollTop=Math.max(0,paras[exact.para].offsetTop-110);
+      toast("Resumed Chapter "+CHAPTERS[i].n+" at paragraph "+(exact.para+1)+" — your exact line"); }
+    else { var max=main.scrollHeight-main.clientHeight; main.scrollTop = frac>0.03 ? max*frac : 0;
+      if(frac>0.03) toast("Resumed Chapter "+CHAPTERS[i].n+" where you left off · "+Math.round(frac*100)+"%"); }
     updateReadProgress();
   });
 }
@@ -1683,7 +1746,7 @@ $("favBtn").addEventListener("click",toggleFavorite);
 function completeChapter(i){
   var wasToday=(i===state.todayIndex&&!state.todayDone);
   state.completed.add(i);
-  delete state.resume[i];
+  delete state.resume[i]; if(state.exact&&state.exact.chapter===i) state.exact=null;
   if(wasToday){ state.todayDone=true; state.streak+=1; state.lastReadDate=todayKey(); state.calDone.add(27); }
   if(state.bell) ringBell(2);
   var bi=dayOfYear(new Date())%11;
@@ -1715,7 +1778,10 @@ main.addEventListener("scroll",function(){
     var max=main.scrollHeight-main.clientHeight;
     var frac=max>0?Math.min(1,main.scrollTop/max):0;
     $("readProgress").style.width=(frac*100)+"%"; $("topProgress").style.width=(frac*100)+"%"; updateTimeLeft(frac);
-    if(!state.completed.has(state.current)) state.resume[state.current]=frac;
+    if(!state.completed.has(state.current)){ state.resume[state.current]=frac;
+      var paras=document.querySelectorAll("#prose p,#prose h2,#prose h3,#prose h4,#prose blockquote,#prose li"), best=0;
+      paras.forEach(function(el,idx){ if(el.offsetTop<=main.scrollTop+140) best=idx; });
+      state.exact={chapter:state.current,para:best,frac:frac,updatedAt:Date.now()}; }
   });
 });
 function updateReadProgress(){
@@ -1915,7 +1981,7 @@ function syncSettings(){
   $("currentChapterSelect").value=String(state.todayIndex);
   document.querySelectorAll("[data-fontfam]").forEach(function(b){b.classList.toggle("on",b.dataset.fontfam===state.fontFam);});
   var rt=$("reminderTime"); if(rt) rt.value=state.reminder;
-  [["autoNightSwitch",state.autoNight],["wakeSwitch",state.wake],["largeSwitch",state.large]]
+  [["autoNightSwitch",state.autoNight],["wakeSwitch",state.wake],["largeSwitch",state.large],["hideStreakSwitch",state.hideStreak]]
     .forEach(function(pair){ var el=$(pair[0]); if(el){ el.classList.toggle("on",!!pair[1]);
       el.setAttribute("aria-checked",pair[1]?"true":"false"); } });
   setFont(state.fontSize);
@@ -2058,13 +2124,16 @@ $("largeSwitch").addEventListener("click",function(){ state.large=!state.large;
   this.classList.toggle("on",state.large); this.setAttribute("aria-checked",state.large);
   document.documentElement.classList.toggle("large-text",state.large);
   if(state.large&&state.fontSize<21) setFont(21); toast(state.large?"Large text on":"Large text off"); });
+$("hideStreakSwitch").addEventListener("click",function(){ state.hideStreak=!state.hideStreak;
+  this.classList.toggle("on",state.hideStreak); this.setAttribute("aria-checked",state.hideStreak);
+  saveState(); renderToday(); toast(state.hideStreak?"Streak hidden — read gently":"Streak shown"); });
 /* export / import */
 $("exportBtn").addEventListener("click",function(){
   var data={app:"sai-satcharitra-reader",version:1,exportedAt:new Date().toISOString(),
     completed:Array.from(state.completed),bookmarks:Array.from(state.bookmarks),favorites:Array.from(state.favorites),
     reflections:state.reflections,resume:state.resume,parayanDone:Array.from(state.parayanDone),
     calDone:Array.from(state.calDone),lastReadDate:state.lastReadDate,todayIndex:state.todayIndex,
-    streak:state.streak,highlights:state.highlights,notes:state.notes,recent:state.recent,
+    streak:state.streak,highlights:state.highlights,notes:state.notes,recent:state.recent,exact:state.exact,sankalps:state.sankalps,
     settings:{fontSize:state.fontSize,lineHeight:state.lineHeight,bell:state.bell,reminder:state.reminder,autoNight:state.autoNight,fontFam:state.fontFam,theme:document.documentElement.dataset.theme}};
   var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
   var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="sai-satcharitra-progress.json"; a.click();
@@ -2081,7 +2150,7 @@ $("importFile").addEventListener("change",function(){
       if(d.settings.theme) document.documentElement.dataset.theme=d.settings.theme; }
     state.favorites=new Set(d.favorites||[]); state.reflections=d.reflections||state.notes;
     state.resume=d.resume||{}; state.parayanDone=new Set(d.parayanDone||[]);
-    state.calDone=new Set(d.calDone||[]); state.lastReadDate=d.lastReadDate||null;
+    state.calDone=new Set(d.calDone||[]); state.lastReadDate=d.lastReadDate||null; state.exact=d.exact||null; state.sankalps=Array.isArray(d.sankalps)?d.sankalps:[]; renderSankalps();
     state.todayDone=state.completed.has(state.todayIndex); saveState();
     renderToday(); renderReader(); renderLists(""); syncSettings(); closeSettings();
     toast("Progress imported — "+state.completed.size+" sections read");
@@ -2127,7 +2196,7 @@ function syncSnapshot(){
     resume:state.resume,completed:Array.from(state.completed),streak:state.streak,
     bookmarks:Array.from(state.bookmarks),favorites:Array.from(state.favorites),
     highlights:state.highlights,notes:state.notes,reflections:state.notes,
-    recent:state.recent,parayanDone:Array.from(state.parayanDone),
+    recent:state.recent,parayanDone:Array.from(state.parayanDone),exact:state.exact,sankalps:state.sankalps,
     calDone:Array.from(state.calDone),todayDone:state.todayDone,
     lastReadDate:state.lastReadDate,
     settings:{fontSize:state.fontSize,lineHeight:state.lineHeight,bell:state.bell,
@@ -2176,14 +2245,24 @@ function mergeSyncState(d){
   (d.recent||[]).forEach(function(i){ i=clampIdx(i);
     if(state.recent.indexOf(i)===-1) state.recent.push(i); });
   state.recent=state.recent.slice(0,8);
-  /* position + settings: newest change wins */
-  if(remotePosAt>state.sync.positionUpdatedAt){
+  /* sankalps: union by id, answered wins */
+  if(Array.isArray(d.sankalps)) d.sankalps.forEach(function(sk){ if(!sk||!sk.id||!sk.text) return;
+    var found=null; state.sankalps.forEach(function(x){ if(x.id===sk.id) found=x; });
+    if(!found) state.sankalps.push(sk); else if(sk.answered) found.answered=true; });
+  /* exact-line conflict: both devices moved since last sync -> ask, never overwrite silently */
+  var localMoved=state.sync.positionUpdatedAt>(state.sync.lastSynced||0);
+  var remoteMoved=remotePosAt>(state.sync.lastSynced||0);
+  if(!state.acceptRemoteOnce && localMoved && remoteMoved && d.exact && state.exact &&
+     (d.exact.chapter!==state.exact.chapter || d.exact.para!==state.exact.para)){
+    state.pendingConflict=d; showConflict(d);
+  } else if(remotePosAt>state.sync.positionUpdatedAt){
     if(d.currentChapter!=null) state.current=clampIdx(d.currentChapter);
     else if(d.activeReadingChapter!=null) state.current=chapterRefToIndex(d.activeReadingChapter);
     if(d.todayIndex!=null) state.todayIndex=clampIdx(d.todayIndex);
     else if(d.currentDailyChapter!=null) state.todayIndex=chapterRefToIndex(d.currentDailyChapter);
     if(d.resume&&typeof d.resume==="object") state.resume=d.resume;
     else if(d.scrollPct!=null){ state.resume[state.current]=Math.min(1,+d.scrollPct/100); }
+    if(d.exact) state.exact=d.exact;
     state.sync.positionUpdatedAt=remotePosAt;
     if(d.settings){ var st=d.settings;
       if(st.fontSize) setFont(+st.fontSize);
@@ -2310,9 +2389,13 @@ function syncNow(manual){
   return syncFetch("GET").then(function(d){
     var remote=hasRemoteState(d);
     if(remote){ if(d.device) state.sync.peer=d.device; mergeSyncState(remote); }
+    if(state.pendingConflict){ state.sync.syncing=false; renderSync();
+      setSyncBanner("error","<b>Exact-line conflict.</b> Choose which device's line to keep — nothing was overwritten.");
+      return false; }
     var snap=syncSnapshot();
     return syncFetch("POST",{state:snap,updatedAt:snap.updatedAt,device:state.sync.device});
-  }).then(function(){
+  }).then(function(result){
+    if(result===false&&state.pendingConflict) return false;
     state.sync.syncing=false; state.sync.paired=true; state.sync.lastError=null;
     state.sync.lastSynced=Date.now(); state.sync.queue=0;
     lastHash=stateHash(); saveState();
@@ -2370,8 +2453,8 @@ function pairWithCode(){
     var remote=hasRemoteState(d);
     if(!remote){ var nf=new Error("not found"); nf.pairNotFound=true; throw nf; }
     var peer=(d&&d.device)||"your other device";
-    state.sync.code=raw; state.sync.peer=peer;
-    mergeSyncState(remote); /* applies the other device's place here */
+    state.sync.code=raw; state.sync.peer=peer; state.acceptRemoteOnce=true;
+    mergeSyncState(remote); state.acceptRemoteOnce=false; /* applies the other device's place here */
     var snap=syncSnapshot();
     return syncFetch("POST",{state:snap,updatedAt:snap.updatedAt,device:state.sync.device},raw)
       .then(function(){ return peer; },
@@ -2464,6 +2547,70 @@ window.addEventListener("offline",renderSync);
 renderSync();
 if(state.sync.paired) syncNow(false); /* pull + merge + push on open */
 
+
+
+/* ============ One Chapter, Quietly: sankalps, notebook, conflict ============ */
+function sankalpRow(sk){
+  return '<div class="sankalp-row'+(sk.answered?" answered":"")+'"><p>'+esc(sk.text)+'<br><small style="color:var(--faint)">'
+    +new Date(sk.created||Date.now()).toLocaleDateString("en-IN",{day:"numeric",month:"short"})+(sk.answered?" · answered":"")+'</small></p>'
+    +(sk.answered?"":'<button class="btn btn-soft" data-sankalp-answered="'+esc(sk.id)+'">Answered</button>')
+    +'<button class="btn btn-soft" data-sankalp-delete="'+esc(sk.id)+'" aria-label="Delete sankalp">Delete</button></div>';
+}
+function bindSankalps(root){
+  root.querySelectorAll("[data-sankalp-answered]").forEach(function(b){ b.addEventListener("click",function(){
+    state.sankalps.forEach(function(x){ if(x.id===b.dataset.sankalpAnswered) x.answered=true; });
+    state.userTouched=true; saveState(); renderSankalps(); if(state.view==="notebook") renderNotebook(); toast("Sankalp marked answered · Om Sai Ram"); }); });
+  root.querySelectorAll("[data-sankalp-delete]").forEach(function(b){ b.addEventListener("click",function(){
+    state.sankalps=state.sankalps.filter(function(x){ return x.id!==b.dataset.sankalpDelete; });
+    state.userTouched=true; saveState(); renderSankalps(); if(state.view==="notebook") renderNotebook(); toast("Sankalp deleted"); }); });
+}
+function renderSankalps(){
+  var box=$("todaySankalps"); if(!box) return;
+  var active=state.sankalps.filter(function(x){ return !x.answered; }).slice(-3).reverse();
+  box.innerHTML=active.length?active.map(sankalpRow).join(""):'<p class="hint">No sankalp yet today.</p>';
+  bindSankalps(box);
+}
+$("sankalpForm").addEventListener("submit",function(e){ e.preventDefault();
+  var text=$("sankalpInput").value.trim(); if(!text){ toast("Write one line for your sankalp"); return; }
+  state.sankalps.push({id:"sk-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),text:text,created:Date.now(),answered:false});
+  $("sankalpInput").value=""; state.userTouched=true; saveState(); renderSankalps(); toast("Sankalp kept · Shraddha and saburi"); });
+function renderNotebook(){
+  var notes=Object.keys(state.notes).filter(function(i){ return state.notes[i]; });
+  var highlights=[]; Object.keys(state.highlights||{}).forEach(function(i){ (state.highlights[i]||[]).forEach(function(h){ highlights.push({i:+i,h:h}); }); });
+  var favs=Array.from(state.favorites);
+  $("notebookBody").innerHTML='<div class="notebook-grid">'
+    +'<section class="card"><h3>Sankalps</h3>'+(state.sankalps.length?state.sankalps.slice().reverse().map(sankalpRow).join(""):'<p class="hint">No sankalps yet. Add today\'s from Today.</p>')+'</section>'
+    +'<section class="card"><h3>Reflections</h3>'+(notes.length?notes.map(function(i){ return '<button class="notebook-item" data-notebook-chapter="'+i+'"><b>Chapter '+CHAPTERS[i].n+' — '+esc(CHAPTERS[i].title)+'</b><br>'+esc(state.notes[i])+'</button>'; }).join(""):'<p class="hint">No reflections yet. Finish a chapter and leave one line.</p>')+'</section>'
+    +'<section class="card"><h3>Highlights</h3>'+(highlights.length?highlights.map(function(x){ return '<button class="notebook-item" data-notebook-chapter="'+x.i+'"><b>Chapter '+CHAPTERS[x.i].n+'</b><br>“'+esc(x.h.text)+'”'+(x.h.note?'<br><small>'+esc(x.h.note)+'</small>':"")+'</button>'; }).join(""):'<p class="hint">Select text while reading and tap Highlight.</p>')+'</section>'
+    +'<section class="card"><h3>Favourite chapters</h3>'+(favs.length?favs.map(function(i){ return '<button class="notebook-item" data-notebook-chapter="'+i+'"><b>Chapter '+CHAPTERS[i].n+' — '+esc(CHAPTERS[i].title)+'</b></button>'; }).join(""):'<p class="hint">Tap the heart while reading to keep a chapter here.</p>')+'</section></div>';
+  bindSankalps($("notebookBody"));
+  $("notebookBody").querySelectorAll("[data-notebook-chapter]").forEach(function(b){
+    b.addEventListener("click",function(){ openChapter(+b.dataset.notebookChapter); }); });
+}
+function exactLabel(ex){ if(!ex) return "no exact line"; var c=CHAPTERS[clampIdx(ex.chapter)];
+  return "Chapter "+c.n+" — "+c.title+", paragraph "+((+ex.para||0)+1); }
+function showConflict(remote){
+  $("conflictText").innerHTML="This device: <b>"+esc(exactLabel(state.exact))+"</b>.<br>Other device: <b>"+esc(exactLabel(remote.exact))+"</b>.";
+  $("conflictOverlay").classList.add("show");
+}
+$("conflictMine").addEventListener("click",function(){
+  state.pendingConflict=null; $("conflictOverlay").classList.remove("show");
+  state.sync.positionUpdatedAt=Date.now(); state.userTouched=true; saveState(); toast("Kept this device's exact line"); syncNow(true); });
+$("conflictOther").addEventListener("click",function(){
+  var d=state.pendingConflict; state.pendingConflict=null; $("conflictOverlay").classList.remove("show");
+  if(d){ if(d.currentChapter!=null) state.current=clampIdx(d.currentChapter);
+    if(d.todayIndex!=null) state.todayIndex=clampIdx(d.todayIndex);
+    if(d.resume) state.resume=d.resume; if(d.exact) state.exact=d.exact;
+    state.sync.positionUpdatedAt=Math.max(Date.now(),+d.positionUpdatedAt||0); }
+  state.userTouched=true; saveState(); renderToday(); renderReader(); renderLists($("railFilter").value);
+  toast("Using the other device's exact line"); syncNow(true); });
+$("doneReflectForm").addEventListener("submit",function(e){ e.preventDefault();
+  var text=$("doneReflect").value.trim(); if(!text){ toast("Write one line, or tap Back to today"); return; }
+  state.notes[state.current]=text; state.reflections[state.current]=text; $("doneReflect").value="";
+  state.userTouched=true; saveState(); toast("Reflection saved in your Notebook"); });
+if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener("load",function(){ navigator.serviceWorker.register("service-worker.js").catch(function(){ /* offline shell optional */ }); });
+}
 
 /* ============ polish round 2: darshan slideshow & wallpaper ============ */
 var slideshowTimer=null;
