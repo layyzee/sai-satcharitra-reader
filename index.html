@@ -1,16 +1,20 @@
 <!doctype html>
-<html lang="en" data-theme="parchment">
+<html lang="en" data-theme="trueblack">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 <title>Shri Sai Satcharitra — Daily Reader</title>
 <style>
   *{box-sizing:border-box}
   :root{
-    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Charter,Georgia,serif;
-    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --serif:"Literata","Iowan Old Style",Palatino,Charter,Georgia,serif;
+    --sans:"General Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
     --read-size:19px; --read-lh:1.85;
     --bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
@@ -39,6 +43,13 @@
     --mark:#ffe08a; --good:#4f7a45; --bad:#b03a2e; --on-accent:#ffffff; --knob:#ffffff;
     --shadow:0 10px 30px rgba(40,50,60,.12); color-scheme:light;
   }
+
+  html[data-theme="trueblack"]{--bg:#000;--bg2:#070707;--paper:#0d0d0d;--ink:#f5f1e8;--ink2:#c9c2b4;--faint:#9b9588;--line:#262626;--accent:#d9a441;--accent2:#e8bc66;--gold:#d9a441;--soft:#161616;--mark:#6b5518;--good:#9cc184;--bad:#e88a7a;--on-accent:#171106;--knob:#f5f1e8;--shadow:none;color-scheme:dark}
+  html[data-theme="ash"]{--bg:#11100f;--bg2:#171512;--paper:#1c1a17;--ink:#f2ede3;--ink2:#c8beb0;--faint:#a19789;--line:#332f29;--accent:#d9a441;--accent2:#e8bc66;--gold:#d9a441;--soft:#24211d;--mark:#6b5518;--good:#9cc184;--bad:#e88a7a;--on-accent:#171106;--knob:#f2ede3;--shadow:none;color-scheme:dark}
+  html[data-theme="neem"]{--bg:#07110c;--bg2:#0b1811;--paper:#101f16;--ink:#edf3e9;--ink2:#bcc9b8;--faint:#93a48f;--line:#24382a;--accent:#d9a441;--accent2:#e8bc66;--gold:#d9a441;--soft:#17291d;--mark:#5d5718;--good:#9cc184;--bad:#e88a7a;--on-accent:#171106;--knob:#edf3e9;--shadow:none;color-scheme:dark}
+  html[data-theme="indigo"]{--bg:#050914;--bg2:#090f1d;--paper:#0e1626;--ink:#eef1f6;--ink2:#c0c8d6;--faint:#98a3b5;--line:#22304a;--accent:#d9a441;--accent2:#e8bc66;--gold:#d9a441;--soft:#162238;--mark:#6b5518;--good:#9cc184;--bad:#e88a7a;--on-accent:#171106;--knob:#eef1f6;--shadow:none;color-scheme:dark}
+  html[data-theme="maroon"]{--bg:#120607;--bg2:#1a0a0c;--paper:#211013;--ink:#f6ece8;--ink2:#d2beb8;--faint:#aa948e;--line:#3d2226;--accent:#e0aa4e;--accent2:#efc06c;--gold:#e0aa4e;--soft:#2c171a;--mark:#6b4a18;--good:#9cc184;--bad:#f0a08f;--on-accent:#1b1105;--knob:#f6ece8;--shadow:none;color-scheme:dark}
+  html[data-theme="porcelain"]{--bg:#f7f5f0;--bg2:#efede7;--paper:#fff;--ink:#1c1b18;--ink2:#57534b;--faint:#7c776d;--line:#dedbd2;--accent:#9a5a12;--accent2:#7c460d;--gold:#9a741f;--soft:#f0eee8;--mark:#f6d67c;--good:#4f7a45;--bad:#b03a2e;--on-accent:#fff;--knob:#fff;--shadow:none;color-scheme:light}
   html,body{height:100%}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:40px}
@@ -469,6 +480,42 @@
     .prose{max-width:none;font-size:12pt;line-height:1.7;color:#000}
     .chapter-head{padding-top:0}.sample-tag{display:none}
   }
+
+  /* Split · modern minimalist (approved mockup), original app underneath */
+  body{font-size:15px;line-height:1.5}
+  .view{max-width:1040px;padding-top:20px}
+  .greeting{font-size:clamp(26px,4vw,34px)}
+  .subline{font-size:14.5px;margin-bottom:16px}
+  .dash-head{margin-bottom:14px}
+  .dash-hero{gap:14px;align-items:stretch}
+  .dash-hero .dash-darshan{order:1}.dash-hero .today-card{order:2}.dash-hero .blessing{order:3}
+  .darshan-card,.today-card,.blessing{border-radius:16px;box-shadow:none}
+  .today-card{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:20px;margin-bottom:0;display:flex;flex-direction:column;justify-content:center}
+  .today-card .k{color:var(--accent);opacity:1}
+  .today-card h2{font-size:clamp(23px,3.6vw,30px)}
+  .today-card p{color:var(--ink2);opacity:1}
+  .btn{min-height:42px;padding:0 15px;font-size:14px;border-radius:11px}
+  .btn-light{background:var(--accent);color:var(--on-accent)}
+  .btn-ghostlight{border-color:var(--line);color:var(--ink)}
+  .blessing{padding:16px 18px;margin-bottom:0}
+  .blessing blockquote{font-size:clamp(18px,2.8vw,21px)}
+  .dash-darshan .cap{padding:14px 16px 16px}
+  .dash-darshan img{height:300px}
+  .theme-opts{grid-template-columns:repeat(2,1fr)}
+  .theme-opts button{min-height:56px;padding:9px 5px;font-size:13px}
+  .theme-opts button i{width:22px;height:22px;margin-bottom:5px}
+  #fontFamSeg{display:grid!important;grid-template-columns:repeat(3,1fr)}
+  #fontFamSeg button{min-height:44px;padding:6px 4px;font-size:13px}
+  @media(min-width:860px){
+    .dash-hero{grid-template-columns:1fr 1fr}
+    .dash-hero .blessing{grid-column:1/-1}
+    .dash-darshan img{height:360px}
+  }
+  @media(max-width:560px){
+    .view{padding:16px 14px calc(92px + var(--bottom-pad))}
+    .dash-darshan img{height:280px}
+    .today-card{padding:18px}
+  }
 </style>
 <script src="data/bundle.js"></script></head>
 <body>
@@ -710,6 +757,12 @@
   <h2>Reading settings</h2>
   <div class="set-row"><span>Theme</span>
     <div class="theme-opts" id="themeOpts">
+      <button data-theme-set="trueblack"><i style="background:#000"></i>Midnight Black</button>
+      <button data-theme-set="ash"><i style="background:#1c1a17"></i>Ash</button>
+      <button data-theme-set="neem"><i style="background:#101f16"></i>Neem</button>
+      <button data-theme-set="indigo"><i style="background:#0e1626"></i>Indigo Night</button>
+      <button data-theme-set="maroon"><i style="background:#211013"></i>Maroon Black</button>
+      <button data-theme-set="porcelain"><i style="background:#fff"></i>Porcelain</button>
       <button data-theme-set="parchment"><i style="background:#f4ecdb"></i>Sacred Parchment</button>
       <button data-theme-set="dusk"><i style="background:#34251a"></i>Dwarakamai Dusk</button>
       <button data-theme-set="midnight"><i style="background:#182236"></i>Midnight Shirdi</button>
@@ -734,8 +787,8 @@
     <select id="currentChapterSelect" aria-label="Set your current chapter"></select>
   </div>
   
-  <div class="set-row"><span>Serif typeface</span><div class="seg" id="fontFamSeg" style="width:100%">
-    <button data-fontfam="palatino" style="flex:1">Palatino</button><button data-fontfam="georgia" style="flex:1">Georgia</button><button data-fontfam="charter" style="flex:1">Charter</button></div></div>
+  <div class="set-row"><span>Reading typeface</span><div class="seg" id="fontFamSeg" style="width:100%">
+    <button data-fontfam="literata">Literata</button><button data-fontfam="newsreader">Newsreader</button><button data-fontfam="lora">Lora</button><button data-fontfam="sourceserif">Source Serif</button><button data-fontfam="atkinson">Atkinson</button><button data-fontfam="generalsans">General Sans</button></div></div>
   <div class="set-row"><span>Daily reminder</span>
     <input type="time" id="reminderTime" value="07:00" style="width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 12px;font:inherit;color:var(--ink)" aria-label="Daily reminder time">
     <small style="color:var(--faint);display:block;margin-top:6px">Preview setting — the reminder itself fires from your app shell (Capacitor/PWA notifications) once wired.</small></div>
@@ -1039,7 +1092,7 @@ var state = {
   resume:{12:0.38},
   parayanDone:new Set(),
   fontSize:19, lineHeight:1.85, bell:true,
-  matches:[], matchAt:-1, favorites:new Set(), reflections:{}, lastReadDate:null, legacyImported:false, highlights:{11:[{text:'Shraddha and saburi — faith and patience',note:'The two coins Baba asked for.'}]}, notes:{}, recent:[11,10,12], reminder:'07:00', autoNight:false, wake:false, large:false, fontFam:'palatino', plan:'daily', customPerDay:2, graceWeek:null, graceUsed:false, ttsRate:1
+  matches:[], matchAt:-1, favorites:new Set(), reflections:{}, lastReadDate:null, legacyImported:false, highlights:{11:[{text:'Shraddha and saburi — faith and patience',note:'The two coins Baba asked for.'}]}, notes:{}, recent:[11,10,12], reminder:'07:00', autoNight:false, wake:false, large:false, fontFam:'literata', plan:'daily', customPerDay:2, graceWeek:null, graceUsed:false, ttsRate:1
 };
 var $ = function(id){ return document.getElementById(id); };
 var main = $("main");
@@ -1090,8 +1143,8 @@ function refListToSet(list){
   list.forEach(function(v){ var i=chapterRefToIndex(v,assumeIndex); if(i!=null) out.add(i); });
   return out;
 }
-var THEME_FROM_LEGACY={parchment:"parchment",sepia:"parchment",dusk:"dusk",midnight:"midnight",dark:"midnight",night:"midnight",slate:"slate",light:"slate"};
-var THEME_TO_LEGACY={parchment:"parchment",dusk:"dusk",midnight:"midnight",slate:"slate"};
+var THEME_FROM_LEGACY={parchment:"parchment",sepia:"parchment",dusk:"dusk",midnight:"midnight",dark:"trueblack",night:"trueblack",slate:"slate",light:"slate",trueblack:"trueblack",ash:"ash",neem:"neem",indigo:"indigo",maroon:"maroon",porcelain:"porcelain"};
+var THEME_TO_LEGACY={parchment:"parchment",dusk:"dusk",midnight:"midnight",slate:"slate",trueblack:"trueblack",ash:"ash",neem:"neem",indigo:"indigo",maroon:"maroon",porcelain:"porcelain"};
 function todayKey(d){ d=d||new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function importLegacy(){
   var legacy=lsGet(LS_LEGACY), fav=lsGet(LS_FAV), refl=lsGet(LS_REFL), revamp=lsGet(LS_REVAMP);
@@ -1204,7 +1257,7 @@ function saveState(){
   legacy.bookmarks=chapterNumbersOf(state.bookmarks);
   legacy.streak=state.streak;
   legacy.lastReadDate=state.lastReadDate;
-  legacy.theme=THEME_TO_LEGACY[document.documentElement.dataset.theme]||"parchment";
+  legacy.theme=THEME_TO_LEGACY[document.documentElement.dataset.theme]||"trueblack";
   legacy.fontSize=state.fontSize;
   legacy.scrollPct=Math.round((state.resume[state.current]||0)*100);
   lsSet(LS_LEGACY,legacy);
@@ -2031,15 +2084,19 @@ $("quoteCopy").addEventListener("click",function(){
 });
 document.addEventListener("click",function(e){ if(e.target.id==="blessingQuote"){ var bi=dayOfYear(new Date())%11; showQuote(ASSURANCES[bi],"Shri Sai Baba's Eleven Assurances, No. "+(bi+1)); } });
 /* settings extras */
-var FONT_FAMS={palatino:'"Iowan Old Style","Palatino Linotype",Palatino,Charter,Georgia,serif',
-  georgia:'Georgia,"Times New Roman",serif', charter:'Charter,"Bitstream Charter",Georgia,serif'};
+var FONT_FAMS={literata:'"Literata","Iowan Old Style",Palatino,Georgia,serif',
+  newsreader:'"Newsreader",Georgia,serif', lora:'"Lora",Georgia,serif',
+  sourceserif:'"Source Serif 4",Georgia,serif', atkinson:'"Atkinson Hyperlegible",Arial,sans-serif',
+  generalsans:'"General Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif',
+  palatino:'"Literata","Iowan Old Style",Palatino,Georgia,serif',
+  georgia:'"Literata",Georgia,serif', charter:'"Literata",Charter,Georgia,serif'};
 document.querySelectorAll("[data-fontfam]").forEach(function(b){ b.addEventListener("click",function(){
   state.fontFam=b.dataset.fontfam; document.documentElement.style.setProperty("--serif",FONT_FAMS[state.fontFam]);
   document.querySelectorAll("[data-fontfam]").forEach(function(x){x.classList.toggle("on",x===b);});
-  toast(b.textContent+" typeface"); }); });
+  toast(b.textContent+" typeface"); saveState(); }); });
 $("reminderTime").addEventListener("change",function(){ state.reminder=this.value; toast("Daily reminder set for "+this.value+" (fires in your app shell)"); });
 function applyAutoNight(){ if(!state.autoNight) return; var h=new Date().getHours();
-  document.documentElement.dataset.theme=(h>=19||h<6)?"midnight":"parchment"; syncSettings(); }
+  document.documentElement.dataset.theme=(h>=19||h<6)?"trueblack":"porcelain"; syncSettings(); }
 $("autoNightSwitch").addEventListener("click",function(){ state.autoNight=!state.autoNight;
   this.classList.toggle("on",state.autoNight); this.setAttribute("aria-checked",state.autoNight);
   if(state.autoNight){ applyAutoNight(); toast("Auto night on — Midnight Shirdi 7 PM to 6 AM"); } else toast("Auto night off"); });
@@ -2078,7 +2135,7 @@ $("importFile").addEventListener("change",function(){
     state.todayIndex=d.todayIndex||0; state.current=state.todayIndex; state.streak=d.streak||0;
     state.highlights=d.highlights||{}; state.notes=d.notes||{}; state.recent=d.recent||[];
     if(d.settings){ setFont(d.settings.fontSize||19); state.bell=d.settings.bell!==false;
-      if(d.settings.theme) document.documentElement.dataset.theme=d.settings.theme; }
+      if(d.settings.theme&&THEME_FROM_LEGACY[String(d.settings.theme).toLowerCase()]) document.documentElement.dataset.theme=THEME_FROM_LEGACY[String(d.settings.theme).toLowerCase()]; }
     state.favorites=new Set(d.favorites||[]); state.reflections=d.reflections||state.notes;
     state.resume=d.resume||{}; state.parayanDone=new Set(d.parayanDone||[]);
     state.calDone=new Set(d.calDone||[]); state.lastReadDate=d.lastReadDate||null;
