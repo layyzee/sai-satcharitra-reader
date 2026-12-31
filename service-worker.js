@@ -1,5 +1,5 @@
-const CACHE='sai-satcharitra-v3.0.2';
-const CORE=['./','./index.html','./data/bundle.js','./manifest.json','./assets/icon-192.png'];
+const CACHE='sai-satcharitra-v2.0.0';
+const CORE=['./','./index.html','./data/bundle.js','./manifest.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
@@ -8,12 +8,4 @@ self.addEventListener('fetch',e=>{
   if(url.origin!==location.origin)return;
   if(url.pathname.endsWith('/data/bundle.js')){e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));return;}
   e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c));return r;}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./index.html'))));
-});
-
-self.addEventListener('notificationclick',e=>{
-  e.notification.close();
-  e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{
-    for(const c of list){ if('focus' in c) return c.focus(); }
-    return clients.openWindow('./');
-  }));
 });
